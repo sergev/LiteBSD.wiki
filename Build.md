@@ -51,3 +51,8 @@ A build directory sys/compile/GENERIC.pic32 will be created.
     $ bmake depend
     $ bmake
     
+A binary file vminux will be created:
+
+    /usr/local/pic32-tools/bin/pic32-size vmunix
+       text	   data	    bss	    dec	    hex	filename
+     494512	  13896	  16168	 524576	  80120	vmunix
