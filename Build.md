@@ -5,9 +5,9 @@
     $ cd $HOME
     $ git clone https://github.com/sergev/Tilden.git
 
-(2) Download and install GCC toolkit for MIPS. You can use either [chipKIT C++ package](https://github.com/chipKIT32/chipKIT-cxx/downloads) (Linux, Mac OS X, Win32) or [Mentor Sourcery CodeBench Lite toolchain](https://sourcery.mentor.com/GNUToolchain/release2641) (Linux, Win32). 
+**(2)** Download and install GCC toolkit for MIPS. You can use either [chipKIT C++ package](https://github.com/chipKIT32/chipKIT-cxx/downloads) (Linux, Mac OS X, Win32) or [Mentor Sourcery CodeBench Lite toolchain](https://sourcery.mentor.com/GNUToolchain/release2641) (Linux, Win32). 
 
-(3) Setup shell environment.
+**(3)** Setup shell environment.
 
     BSDSRC=$HOME/Tilden
     MIPS_GCC_PREFIX=/usr/local/pic32-tools/bin/pic32-
