@@ -19,7 +19,7 @@ BSDSRC is a path to Tilden source directory. MIPS_GCC_PREFIX contains a full pre
 **(4)** Install a BSD make utility. For Ubuntu Linux, use:
 
     $ sudo apt-get install pmake
-    $ alias bmake pmake
+    $ alias bmake="pmake -B"
 
 For Mac OS X:
 
@@ -29,7 +29,6 @@ BSD make can have a different name on your system. Use bmake alias for compatibi
 
 **(5)** Create DESTDIR and install /usr/include files.
 
-    $ mkdir -p $DESTDIR
     $ cd $BSDSRC/include
     $ bmake install
 
