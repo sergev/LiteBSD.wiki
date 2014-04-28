@@ -44,7 +44,7 @@ BSD make can have a different name on your system. Use bmake alias for compatibi
 
 A build directory sys/compile/GENERIC.pic32 will be created.
 
-**(8)** Compile the kernel.
+**(8)** Compile the kernel. Don't forget to run "bmake depend".
 
     $ cd $BSDSRC/sys/compile/GENERIC.pic32
     $ bmake depend
