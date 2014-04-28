@@ -1,6 +1,6 @@
 ### How to build a kernel
 
-(1) Get the Tilden sources.
+**(1)** Get the Tilden sources.
 
     $ cd $HOME
     $ git clone https://github.com/sergev/Tilden.git
