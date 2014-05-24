@@ -19,6 +19,6 @@ To block interrupt routines at and below a certain priority level, a critical se
      ...                 /* manipulate tty */
     splx(s);             /* reset priority level to previous value */
 
-On PIC32 microcontroller, bits 17..10 of COP0 Status register contain the current IPL. An interrupt will be signalled only if the requested IPL is higher than this value. Requested IPL values for specific interrupts are programmed via fields IP0..IP3 of IPCx registers. 
+On PIC32 microcontroller, bits 18,16..10 of COP0 Status register contain the current IPL. An interrupt will be signalled only if the requested IPL is higher than this value. Requested IPL values for specific interrupts are programmed via fields IP0..IP3 of IPCx registers. 
 
 Bit 0 of COP0 Status register contains a global Interrupt Enable flag. When 0, all interrupts are disabled.
