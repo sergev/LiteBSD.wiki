@@ -3,3 +3,4 @@ When the top half of the kernel accesses resources that are shared with the bott
 x | y 
 --|--
 1 | 2 
+3 | 4
