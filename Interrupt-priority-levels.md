@@ -2,7 +2,7 @@
 
 When the top half of the kernel accesses resources that are shared with the bottom half of the kernel, it must prevent the bottom half from running while it is using the resource. Although interrupt priorities are machine dependent, most implementations of 4.4BSD order them according to the table:
 
-Name           | Blocks                          | Status                   | 
+Name           | Blocks                          | COP0 Status register     | 
 ---------------|---------------------------------|---------------------------
 spl0()         | nothing (normal operating mode) | `00 0000 00-- ---- ---1` |
 splsoftclock() | low-priority clock processing   | `00 0000 01-- ---- ---1` |
@@ -18,3 +18,7 @@ To block interrupt routines at and below a certain priority level, a critical se
     s = spltty();        /* raise priority to block tty processing */
      ...                 /* manipulate tty */
     splx(s);             /* reset priority level to previous value */
+
+On PIC32 microcontroller, bits 17..10 of COP0 Status register contain the current IPL. An interrupt will be signalled only if the requested IPL is higher than this value. Requested IPL values for specific interrupts are programmed via fields IP0..IP3 of IPCx registers. 
+
+Bit 0 of COP0 Status register contains a global Interrupt Enable flag. When 0, all interrupts are disabled.
