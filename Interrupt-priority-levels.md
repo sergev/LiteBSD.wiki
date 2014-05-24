@@ -8,5 +8,5 @@ splnet()       | network protocol processing     | `00 0000 10-- ---- ---1` |
 splbio()       | disk controllers                | `00 0000 11-- ---- ---1` |
 splimp()       | network device controllers      | `00 0001 00-- ---- ---1` |
 spltty()       | terminal multiplexers           | `00 0001 01-- ---- ---1` |
-splclock()     | high-priority clock processing  | `00 0000 10-- ---- ---1` |
+splclock()     | high-priority clock processing  | `00 0001 10-- ---- ---1` |
 splhigh()      | all interrupt activity          | `-- ---- ---- ---- ---0` |
