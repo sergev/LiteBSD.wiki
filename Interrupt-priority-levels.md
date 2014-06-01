@@ -4,14 +4,14 @@ When the top half of the kernel accesses resources that are shared with the bott
 
 Name           | Blocks                          | COP0 Status register     | 
 ---------------|---------------------------------|---------------------------
-spl0()         | nothing (normal operating mode) | `00 0000 00-- ---- ---1` |
-splsoftclock() | low-priority clock processing   | `00 0000 01-- ---- ---1` |
-splnet()       | network protocol processing     | `00 0000 10-- ---- ---1` |
-splbio()       | disk controllers                | `00 0000 11-- ---- ---1` |
-splimp()       | network device controllers      | `00 0001 00-- ---- ---1` |
-spltty()       | terminal multiplexers           | `00 0001 01-- ---- ---1` |
-splclock()     | high-priority clock processing  | `00 0001 10-- ---- ---1` |
-splhigh()      | all interrupt activity          | `-- ---- ---- ---- ---0` |
+spl0()         | nothing (normal operating mode) | `0-0 0000 00-- ---- ---1` |
+splsoftclock() | low-priority clock processing   | `0-0 0000 01-- ---- ---1` |
+splnet()       | network protocol processing     | `0-0 0000 10-- ---- ---1` |
+splbio()       | disk controllers                | `0-0 0000 11-- ---- ---1` |
+splimp()       | network device controllers      | `0-0 0001 00-- ---- ---1` |
+spltty()       | terminal multiplexers           | `0-0 0001 01-- ---- ---1` |
+splclock()     | high-priority clock processing  | `0-0 0001 10-- ---- ---1` |
+splhigh()      | all interrupt activity          | `--- ---- ---- ---- ---0` |
 
 To block interrupt routines at and below a certain priority level, a critical section must make an appropriate _set-priority-level_ call. All the set-priority-level calls return  the previous priority level. When the critical section is done, the priority is returned to its previous level using `splx()`. For example, when a process needs to manipulate a terminal's data queue, the code that accesses the queue is written in the following style:
 
