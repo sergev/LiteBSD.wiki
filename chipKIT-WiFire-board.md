@@ -11,11 +11,11 @@ Features:
  * PIC32MZ microcontroller 200 MHz (MIPS architecture, DSP)
  * 43 available i/o pins, 5V tolerant
  * 12 analog inputs, 0V to 3.3V voltage range
- * Microchip MRF24WG0MA WiFi module
- * Micro SD card connector
+ * Microchip MRF24WG0MA WiFi module at SPI4
+ * Micro SD card connector at SPI3
  * On-board oscillator 24 MHz
  * USB 2.0 OTG controller with USB and micro-USB connectors
- * Mini-USB connector with FTDI convertor to UART1
+ * Mini-USB connector with FTDI convertor to UART4
  * Four user LEDs
  * Two user buttons
  * Reset button
