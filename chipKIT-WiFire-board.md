@@ -40,9 +40,9 @@ Function | PIC32     | Signal | Signal | PIC32     | Function
 ---------|-----------|--------|--------|-----------|---------
          |           |        |  SCL   | RA2  (59) | SCL2
          |           |        |  SDA   | RA3  (60) | SDA2
-         | RA9  (28) |   41   |  AREF  | RA10 (29) |
+         | RA9  (28) |   41   |  42/A  | RA10 (29) | AREF
 SCK6     | RD15 (48) |   40   |  GND   |  --       |
-         | RD14 (47) |   39   |  13    | RG6  (10) | SCK2
+         | RD14 (47) |   39   |  13    | RG6  (10) | SCK2, LED1
          | RD12 (79) |   38   |  12    | RF0  (85) |
 SCL2     | RA2  (59) |   37   |  11    | RD11 (70) |
          | RF1  (86) |   36   |  10    | RG9  (16) |
@@ -60,9 +60,33 @@ SCL2     | RA2  (59) |   37   |  11    | RD11 (70) |
 ### Connector J8
 Function | PIC32     | Signal | Signal | PIC32     | Function
 ---------|-----------|--------|--------|-----------|---------
-         | RB5  (20) |   A0   |   A6   | RB3  (22) |
-         | RB9  (33) |   A1   |   A7   | RB2  (23) |
-         | RC2  (7)  |   A2   |   A8   | RB4  (21) |
-         | RB15 (44) |   A3   |   A9   | RB1  (24) |
-SDA4     | RG7  (11) |   A4   |   A10  | RB8  (32) |
-SCL4     | RG8  (12) |   A5   |   A11  | RB0  (25) |
+         | RB5  (20) | 14/A0  | 20/A6  | RB3  (22) |
+         | RB9  (33) | 15/A1  | 21/A7  | RB2  (23) |
+         | RC2  (7)  | 16/A2  | 22/A8  | RB4  (21) |
+         | RB15 (44) | 17/A3  | 23/A9  | RB1  (24) |
+SDA4     | RG7  (11) | 18/A4  | 24/A10 | RB8  (32) |
+SCL4     | RG8  (12) | 19/A5  | 25/A11 | RB0  (25) |
+
+### Peripheral control
+Signal | PIC32     | Function
+-------|-----------|---------
+  13   | RG6  (10) | LED1
+  43   | RD4  (81) | LED2
+  44   | RB11 (35) | LED3
+  45   | RG15 (1)  | LED4
+  46   | RA5  (2)  | Button 1
+  47   | RA4  (61) | Button 2
+48/A12 | RB13 (42) | Potentiometer
+49/A13 | RB12 (41) | 1/11 of input voltage
+  50   | RD13 (80) | 5V power enable
+  51   | RB14 (43) | SD card SCK3
+  52   | RC3  (8)  | SD card SS3
+  53   | RB10 (34) | SD card SDI3
+  54   | RC4  (9)  | SD card SDO3
+  55   | RD10 (69) | WiFi SCK4
+  56   | RD9  (68) | WiFi SS4
+  57   | RF5  (65) | WiFi SDI4
+  58   | RG0  (88) | WiFi SDO4
+  59   | RA15 (67) | WiFi INT4
+  60   | RG1  (87) | WiFi hibernate
+  61   | RF04 (64) | WiFi reset
