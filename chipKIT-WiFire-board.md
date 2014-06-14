@@ -89,4 +89,4 @@ Signal | PIC32     | Function
   58   | RG0  (88) | WiFi SDO4
   59   | RA15 (67) | WiFi INT4
   60   | RG1  (87) | WiFi hibernate
-  61   | RF04 (64) | WiFi reset
+  61   | RF4  (64) | WiFi reset
