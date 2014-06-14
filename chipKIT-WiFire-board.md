@@ -57,7 +57,7 @@ SCL2     | RA2  (59) |   37   |  11    | RD11 (70) |
          | RE1  (94) |   27   |  1     | RF8  (58) | SCL3
          | RE0  (91) |   26   |  0     | RF2  (57) | SDA3
 
-### Analog connector
+### Connector J8
 Function | PIC32     | Signal | Signal | PIC32     | Function
 ---------|-----------|--------|--------|-----------|---------
          | RB5  (20) |   A0   |   A6   | RB3  (22) |
