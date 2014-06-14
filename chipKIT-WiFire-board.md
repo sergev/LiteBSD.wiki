@@ -33,7 +33,7 @@ A rich set of peripheral functions is available: UART, SPI, I2C, I2S, ADC, timer
 Two internal oscillators available: 8 MHz and 32 kHz.
 
 # Signals
-![Pinout](http://retrobsd.googlecode.com/svn/wiki/images/max32-pinout.png)
+![Pinout](https://raw.githubusercontent.com/wiki/sergev/Tilden/wifire-pinout.png)
 
 ### PWM/Digital connector
 || *Function*              || *PIC32* || *Signal*|| *Signal*|| *PIC32* || *Function*              ||
