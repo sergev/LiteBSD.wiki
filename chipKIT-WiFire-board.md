@@ -1,4 +1,4 @@
-![WiFire](https://digilentinc.com/Data/Products/CHIPKIT-WIFIRE/chipKIT-WiFIRE-obl-600.png)
+![WiFire](https://raw.githubusercontent.com/wiki/sergev/Tilden/chipkit-wifire-board.png)
 
 WF32 board ([schematics](https://digilentinc.com/Data/Products/CHIPKIT-WIFIRE/chipKIT-WiFire_sch.pdf),
 [manual](https://digilentinc.com/Data/Products/CHIPKIT-WIFIRE/chipKIT-WiFire_RM_RevB.pdf),
