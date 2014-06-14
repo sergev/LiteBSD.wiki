@@ -20,6 +20,7 @@ Features:
  * Two user buttons
  * Reset button
  * Potentiometer
+ * JTAG and ICSP ports
  * 3.3V operating voltage
  * Power select switch: from mini-USB, from USB OTG or from external source
  * External power connector, 7V to 15V input voltage recommended, 30V max
