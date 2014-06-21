@@ -9,10 +9,10 @@
 
 **(3)** Setup shell environment.
 
-    BSDSRC=$HOME/Tilden
-    MIPS_GCC_PREFIX=/usr/local/pic32-tools/bin/pic32-
-    DESTDIR=$BSDSRC/DESTDIR
-    MAKESYSPATH=$BSDSRC/share/mk-pic32
+    export BSDSRC=$HOME/Tilden
+    export MIPS_GCC_PREFIX=/usr/local/pic32-tools/bin/pic32-
+    export DESTDIR=$BSDSRC/DESTDIR
+    export MAKESYSPATH=$BSDSRC/share/mk-pic32
 
 BSDSRC is a path to Tilden source directory. MIPS_GCC_PREFIX contains a full prefix of the installed GCC toolkit. DESTDIR is a place for the resulting target root filesystem. MAKESYSPATH selects a PIC32-specific set of mk files for BSD make utility.
 
