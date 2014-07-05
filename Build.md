@@ -7,10 +7,13 @@
 
 **(2)** Download and install GCC toolkit for MIPS. You can use [Mentor Sourcery CodeBench Lite toolchain](https://sourcery.mentor.com/GNUToolchain/release2774) (Linux, Win32). 
 
+    wget https://sourcery.mentor.com/GNUToolchain/package12725/public/mips-sde-elf/mips-2014.05-24-mips-sde-elf-i686-pc-linux-gnu.tar.bz2
+    tar xvjf mips-2014.05-24-mips-sde-elf-i686-pc-linux-gnu.tar.bz2 -C /usr/local
+
 **(3)** Setup shell environment.
 
     export BSDSRC=$HOME/Tilden
-    export MIPS_GCC_PREFIX=/usr/local/pic32-tools/bin/pic32-
+    export MIPS_GCC_PREFIX=/usr/local/mips-2014.05/bin/mips-sde-elf-
     export DESTDIR=$BSDSRC/DESTDIR
     export MAKESYSPATH=$BSDSRC/share/mk-pic32
 
