@@ -40,21 +40,21 @@ BSD make can have a different name on your system. Use bmake alias for compatibi
     $ cd $BSDSRC/usr.sbin/config
     $ bmake
 
-**(7)** Configure PIC32 kernel. 
+**(7)** Configure PIC32 kernel for chipKIT Wi-Fire board. 
 
     $ cd $BSDSRC/sys/mips/conf
-    $ ../../../usr.sbin/config/config GENERIC.pic32
+    $ ../../../usr.sbin/config/config WIFIRE.pic32
 
-A build directory sys/compile/GENERIC.pic32 will be created.
+A build directory sys/compile/WIFIRE.pic32 will be created.
 
 **(8)** Compile the kernel. Don't forget to run "bmake depend".
 
-    $ cd $BSDSRC/sys/compile/GENERIC.pic32
+    $ cd $BSDSRC/sys/compile/WIFIRE.pic32
     $ bmake depend
     $ bmake
     
 A binary file vminux will be created:
 
-    /usr/local/pic32-tools/bin/pic32-size vmunix
+    /usr/local/mips-2014.05/bin/mips-sde-elf-size vmunix
        text	   data	    bss	    dec	    hex	filename
      494512	  13896	  16168	 524576	  80120	vmunix
