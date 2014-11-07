@@ -5,7 +5,7 @@ PIC32MZ is a MIPS32 processor with MMU with paging support, and 512kbytes of on-
 Wiki pages:
   * [How to build a kernel](Build)
   * [Interrupt priority levels](Interrupt-priority-levels)
-  * [chipKIT WiFire board](chipKIT WiFire board)
+  * [chipKIT WiFire board, connectors and signals](chipKIT WiFire board)
   * [Memory map of PIC32MZ microcontroller](PIC32MZ memory map)
-  * [System calls](Syscalls)
-  * [Software signals](Signals)
+  * [Table of system calls](Syscalls)
+  * [Table of software signals](Signals)
