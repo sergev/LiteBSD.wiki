@@ -14,3 +14,9 @@ Names from kvm_proc.c:
 Names from kvm_mips.c:
  * Sysmap
  * Sysmapsize
+
+Names from bin/ps/nlist.c:
+ * _fscale
+ * _ccpu
+ * _avail_start
+ * _avail_end
