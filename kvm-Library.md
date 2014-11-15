@@ -23,4 +23,4 @@ usr.bin/systat/vmstat.c     | _cp_time <br> _cnt <br> _total <br> _dk_busy <br> 
 usr.bin/vmstat/vmstat.c     | _cp_time <br> _dk_ndrive <br> _cnt <br> _boottime <br> _dk_xfer <br> _hz <br> _stathz <br> _nchstats <br> _intrnames <br> _eintrnames <br> _intrcnt <br> _eintrcnt <br> _kmemstats <br> _bucket <br> _scsi_dinit
 usr.sbin/iostat/iostat.c    | _dk_time <br> _dk_xfer <br> _dk_wds <br> _tk_nin <br> _tk_nout <br> _dk_seek <br> _cp_time <br> _dk_wpms <br> _hz <br> _stathz <br> _dk_ndrive <br> _scsi_dinit <br>
 usr.sbin/kgmon/kgmon.c      | __gmonparam <br> _profhz
-usr.sbin/pstat/pstat.c      | _swapmap <br> _nswapmap <br> _swdevt <br> _nswap <br> _nswdev <br> _dmmax <br> _mountlist <br> _numvnodes <br> _nfiles <br> _maxfiles <br> _niswap <br> _niswdev <br> _cons <br> _pt_tty <br> _npty <br> _dc_tty <br> _dc_cnt
+usr.sbin/pstat/pstat.c      | _swapmap <br> _nswapmap <br> _swdevt <br> _nswap <br> _nswdev <br> _dmmax <br> _mountlist <br> _numvnodes <br> _nfiles <br> _maxfiles <br> _niswap <br> _niswdev <br> _cons <br> _pt_tty <br> _npty <br> _uart_tty <br> _uart_cnt
