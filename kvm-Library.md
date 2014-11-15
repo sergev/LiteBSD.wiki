@@ -10,7 +10,7 @@ lib/libkvm/kvm_proc.c       | _nprocs <br> _allproc <br> _zombproc
 lib/libkvm/kvm_mips.c       | Sysmap <br> Sysmapsize
 lib/libkvm/bin/ps/nlist.c   | _fscale <br> _ccpu <br> _avail_start <br> _avail_end
 sbin/dmesg/dmesg.c          | _msgbufp
-usr.bin/netstat/main.c      | tp <br> cltp <br> clnp <br> esis
+usr.bin/netstat/main.c      | _clnp_stat <br> _cltb <br> _cltpstat <br> _esis_stat <br> _file <br> _icmpstat <br> _idpstat <br> _ifnet <br> _igmpstat <br> _imp_softc <br> _ip_mrtproto <br> _ipstat <br> _mbstat <br> _mrtstat <br> _mrttable <br> _nfile <br> _nimp <br> _ns_errstat <br> _nspcb <br> _rtstat <br> _rt_tables <br> _spp_istat <br> _tcb <br> _tcpstat <br> _tp_inpcb <br> _tp_refinfo <br> _tp_stat <br> _udb <br> _udpstat <br> _unixsw <br> _viftable
 usr.bin/nfsstat/nfsstat.c   | _nfsstats
 usr.bin/systat/disks.c      | _dk_ndrive <br> _dk_wpms <br> _scsi_dinit
 usr.bin/systat/iostat.c     | _dk_busy <br> _dk_time <br> _dk_xfer <br> _dk_wds <br> _dk_seek <br> _cp_time
