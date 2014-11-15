@@ -86,9 +86,63 @@ usr.bin/systat/vmstat.c:
  * _eintrcnt
 
 usr.bin/vmstat/vmstat.c:        
+ * _cp_time
+ * _dk_ndrive
+ * _cnt
+ * _boottime
+ * _dk_xfer
+ * _hz
+ * _stathz
+ * _nchstats
+ * _intrnames
+ * _eintrnames
+ * _intrcnt
+ * _eintrcnt
+ * _kmemstats
+ * _bucket
+ * _scsi_dinit
 
 usr.sbin/iostat/iostat.c:       
+ * _dk_time
+ * _dk_xfer
+ * _dk_wds
+ * _tk_nin
+ * _tk_nout
+ * _dk_seek
+ * _cp_time
+ * _dk_wpms
+ * _hz
+ * _stathz
+ * _dk_ndrive
+ * _scsi_dinit
 
 usr.sbin/kgmon/kgmon.c: 
+ * __gmonparam
+ * _profhz
 
 usr.sbin/pstat/pstat.c:
+ * _swapmap
+ * _nswapmap
+ * _swdevt
+ * _nswap
+ * _nswdev
+ * _dmmax
+ * _mountlist
+ * _numvnodes
+ * _nfiles
+ * _maxfiles
+ * _niswap
+ * _niswdev
+ * _cons
+ * _pt_tty
+ * _npty
+ * _dca_tty
+ * _ndca
+ * _dcm_tty
+ * _ndcm
+ * _dcl_tty
+ * _ndcl
+ * _ite_tty
+ * _nite
+ * _dc_tty
+ * _dc_cnt
