@@ -12,7 +12,7 @@ Known bugs:
 
 1. After "du", see "vmstat -m" -- too much memory allocated to vnodes and FFS nodes.
 
-1. After "ls -lR", see "vmstst -s" -- 57 pages wired down. It's almost half of the physical memory. Need to reduce and limit it somehow.
+1. After "ls -lR", see "vmstat -s" -- 57 pages wired down. It's almost half of the physical memory. Need to reduce and limit it somehow.
 
 ## ps
     # ps alx
