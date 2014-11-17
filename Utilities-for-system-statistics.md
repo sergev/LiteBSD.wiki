@@ -14,6 +14,34 @@ Known bugs:
 
 1. After "ls -lR", see "vmstat -s" -- 57 pages wired down. It's almost half of the physical memory. Need to reduce and limit it somehow.
 
+
+## dmesg
+    # dmesg
+    Copyright (c) 1982, 1986, 1989, 1991, 1993
+            The Regents of the University of California.  All rights reserved.
+    
+    4.4BSD-Lite build 19 compiled 2014-11-16
+        vak@kucha:Tilden/sys/compile/WIFIRE.pic32
+    cpu: PIC32MZ2048ECG100 rev A4, 200 MHz
+    oscillator: system PLL div 1:6 mult x50
+    real mem = 512 kbytes
+    avail mem = 336 kbytes
+    using 16 buffers containing 49152 bytes of memory
+    spi1 at pins sdi=F1/sdo=C1/sck=D1
+    spi2 at pins sdi=F0/sdo=D11/sck=G6
+    spi3 at pins sdi=B10/sdo=C4/sck=B14
+    spi4 at pins sdi=F5/sdo=G0/sck=D10
+    uart1 at pins rx=D14/tx=D15, interrupts 112/113/114
+    uart4 at pins rx=F2/tx=F8, interrupts 170/171/172, console
+    sd0 at port spi3, pin cs=C3
+    sd0: type I, size 679936 kbytes, speed 12 Mbit/sec
+    sd0a: partition type b7, sector 2, size 204800 kbytes
+    sd0b: partition type b8, sector 409602, size 32768 kbytes
+    sd0c: partition type b7, sector 475138, size 102400 kbytes
+    bpf: lo0 attached
+    WARNING: preposterous clock chip time -- CHECK AND RESET THE DATE!
+
+
 ## ps
     # ps alx
       UID   PID  PPID CPU PRI NI   VSZ  RSS WCHAN  STAT TT       TIME COMMAND
@@ -32,6 +60,7 @@ Known bugs:
     0            0  0.0  0.0     0    0 ??  DLs  10:57PM    0:00.00 (swapper)
     0            1  0.0  0.0   128    0 ??  Ss   10:57PM    0:00.00 /sbin/init -s
     0            7  0.0  0.0   208    0 ??  R+   10:57PM    0:00.00 (ps)
+
 
 ## uptime
     # uptime
@@ -183,33 +212,6 @@ Known bugs:
     PID -1069483309 (kernel fault at pc=9d00de5c, badvaddr=00000005
     panic: trap
     syncing disks... done
-
-
-## dmesg
-    # dmesg
-    Copyright (c) 1982, 1986, 1989, 1991, 1993
-            The Regents of the University of California.  All rights reserved.
-    
-    4.4BSD-Lite build 19 compiled 2014-11-16
-        vak@kucha:Tilden/sys/compile/WIFIRE.pic32
-    cpu: PIC32MZ2048ECG100 rev A4, 200 MHz
-    oscillator: system PLL div 1:6 mult x50
-    real mem = 512 kbytes
-    avail mem = 336 kbytes
-    using 16 buffers containing 49152 bytes of memory
-    spi1 at pins sdi=F1/sdo=C1/sck=D1
-    spi2 at pins sdi=F0/sdo=D11/sck=G6
-    spi3 at pins sdi=B10/sdo=C4/sck=B14
-    spi4 at pins sdi=F5/sdo=G0/sck=D10
-    uart1 at pins rx=D14/tx=D15, interrupts 112/113/114
-    uart4 at pins rx=F2/tx=F8, interrupts 170/171/172, console
-    sd0 at port spi3, pin cs=C3
-    sd0: type I, size 679936 kbytes, speed 12 Mbit/sec
-    sd0a: partition type b7, sector 2, size 204800 kbytes
-    sd0b: partition type b8, sector 409602, size 32768 kbytes
-    sd0c: partition type b7, sector 475138, size 102400 kbytes
-    bpf: lo0 attached
-    WARNING: preposterous clock chip time -- CHECK AND RESET THE DATE!
 
 
 ## netstat
