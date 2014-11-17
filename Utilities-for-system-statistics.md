@@ -1,11 +1,17 @@
 # Utilities for system status and statistics
 
 Known bugs:
+
 1 /var/run/dev.db: No such file or directory
+
 1 "vmstat 1" crashes when started right after reboot. Kernel fault at user PC address 00400ed0, badvaddr=00423006/ Looks like division by zero. 
+
 1 Same for "vmstat -i".
+
 1 systat crashes. PID -1069483309 (kernel fault at pc=9d00de5c, badvaddr=00000005
+
 1 After "du", see "vmstat -m" -- too much memory allocated to vnodes and FFS nodes.
+
 1 After "ls -lR", see "vmstst -s" -- 57 pages wired down. It's almost half of the physical memory. Need to reduce and limit it somehow.
 
 ## ps
