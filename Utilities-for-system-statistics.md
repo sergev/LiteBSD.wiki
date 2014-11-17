@@ -2,9 +2,9 @@
 
 Known bugs:
 
-1 /var/run/dev.db: No such file or directory
+1. /var/run/dev.db: No such file or directory
 
-1 "vmstat 1" crashes when started right after reboot. Kernel fault at user PC address 00400ed0, badvaddr=00423006/ Looks like division by zero. 
+1. "vmstat 1" crashes when started right after reboot. Kernel fault at user PC address 00400ed0, badvaddr=00423006/ Looks like division by zero. 
 
 1 Same for "vmstat -i".
 
