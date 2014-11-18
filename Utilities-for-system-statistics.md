@@ -8,8 +8,6 @@ Known bugs:
 
 1. Same for "vmstat -i".
 
-1. systat crashes. PID -1069483309 (kernel fault at pc=9d00de5c, badvaddr=00000005
-
 1. After "du", see "vmstat -m" -- too much memory allocated to vnodes and FFS nodes.
 
 1. After "ls -lR", see "vmstat -s" -- 57 pages wired down. It's almost half of the physical memory. Need to reduce and limit it somehow.
@@ -208,10 +206,14 @@ Known bugs:
 
 
 ## systat
+    # TERM=xterm
     # systat
-    PID -1069483309 (kernel fault at pc=9d00de5c, badvaddr=00000005
-    panic: trap
-    syncing disks... done
+                        /0   /1   /2   /3   /4   /5   /6   /7   /8   /9   /10
+         Load Average   
+    
+                        /0   /10  /20  /30  /40  /50  /60  /70  /80  /90  /100
+    0        pagedaemon XXXXXXXXXXXXX
+    0                sh XXX
 
 
 ## netstat
