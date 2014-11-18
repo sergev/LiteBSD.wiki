@@ -65,13 +65,6 @@
      r b w   avm   fre  flt  re  pi  po  fr  sr s0 ?1 ?2 ?3   in   sy  cs us sy id
      0 0 0 12956    16  294  38 120  26   0 144  0  0  0  0  259  148 405  2  3 95
 
-    # vmstat 1          --- division by zero?
-     procs   memory     page                    disks         faults      cpu
-     r b w   avm   fre  flt  re  pi  po  fr  sr s0 ?1 ?2 ?3   in   sy  cs us sy id
-    kernel fault at pc=00400ed0, badvaddr=00423006
-    panic: trap
-    syncing disks... done
-
     # vmstat 1
      procs   memory     page                    disks         faults      cpu
      r b w   avm   fre  flt  re  pi  po  fr  sr s0 ?1 ?2 ?3   in   sy  cs us sy id
@@ -85,7 +78,9 @@
 
     # vmstat -i
     interrupt      total      rate
-    kernel fault at pc=00401544, badvaddr=004099b0
+    uart              137      137
+    clock               7        7
+    Total             144      144
 
     # vmstat -s
           319 cpu context switches
