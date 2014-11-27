@@ -30,31 +30,22 @@ For Mac OS X:
 
 BSD make can have a different name on your system. Use bmake alias for compatibility.
 
-**(5)** Create DESTDIR and install /usr/include files.
+**(5)** Compile the kernel. Don't forget to run "bmake depend".
 
-    $ cd $BSDSRC/include
-    $ bmake install
-
-**(6)** Build a kernel config utility.
-
-    $ cd $BSDSRC/usr.sbin/config
-    $ bmake
-
-**(7)** Configure PIC32 kernel for chipKIT Wi-Fire board. 
-
-    $ cd $BSDSRC/sys/mips/conf
-    $ ../../../usr.sbin/config/config WIFIRE.pic32
-
-A build directory sys/compile/WIFIRE.pic32 will be created.
-
-**(8)** Compile the kernel. Don't forget to run "bmake depend".
-
-    $ cd $BSDSRC/sys/compile/WIFIRE.pic32
-    $ bmake depend
-    $ bmake
+    $ cd $BSDSRC
+    $ bmake kernel
     
 A binary file vminux will be created:
 
-    /usr/local/mips-2014.05/bin/mips-sde-elf-size vmunix
+    /usr/local/mips-2014.05/bin/mips-sde-elf-size sys/compile/WIFIRE.pic32/vmunix
        text	   data	    bss	    dec	    hex	filename
-     494512	  13896	  16168	 524576	  80120	vmunix
+     496208	  13816	  18472	 528496	  81070	sys/compile/WIFIRE.pic32/vmunix
+
+HEX file for programming into the board is located as sys/compile/WIFIRE.pic32/vmunix.hex .
+
+**(6)** Build the SD card image.
+
+    $ cd $BSDSRC
+    $ bmake fs
+
+The resulting file is sdcard.img .
