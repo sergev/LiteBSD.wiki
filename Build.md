@@ -1,4 +1,4 @@
-### How to build a kernel
+### How to build a kernel and SD card image
 
 **(1)** Get the Tilden sources.
 
@@ -30,7 +30,7 @@ For Mac OS X:
 
 BSD make can have a different name on your system. Use bmake alias for compatibility.
 
-**(5)** Compile the kernel. Don't forget to run "bmake depend".
+**(5)** Compile the kernel.
 
     $ cd $BSDSRC
     $ bmake kernel
