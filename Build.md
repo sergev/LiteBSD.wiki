@@ -19,10 +19,9 @@
 
 BSDSRC is a path to Tilden source directory. MIPS_GCC_PREFIX contains a full prefix of the installed GCC toolkit. DESTDIR is a place for the resulting target root filesystem. MAKESYSPATH selects a PIC32-specific set of mk files for BSD make utility.
 
-**(4)** Install a BSD make utility. For Ubuntu Linux, use:
+**(4)** Install a BSD make utility. For Ubuntu or Debian Linux, use:
 
-    $ sudo apt-get install pmake
-    $ alias bmake="pmake -B"
+    $ sudo apt-get install bmake
 
 For Mac OS X:
 
