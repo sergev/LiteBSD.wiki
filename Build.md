@@ -13,11 +13,11 @@
 **(3)** Setup shell environment.
 
     export BSDSRC=$HOME/Tilden
-    export MIPS_GCC_PREFIX=/usr/local/mips-2014.05/bin/mips-sde-elf-
+    export MIPS_GCC_ROOT=/usr/local/mips-2014.05
     export DESTDIR=$BSDSRC/DESTDIR
     export MAKESYSPATH=$BSDSRC/share/mk-pic32
 
-BSDSRC is a path to Tilden source directory. MIPS_GCC_PREFIX contains a full prefix of the installed GCC toolkit. DESTDIR is a place for the resulting target root filesystem. MAKESYSPATH selects a PIC32-specific set of mk files for BSD make utility.
+BSDSRC is a path to Tilden source directory. MIPS_GCC_ROOT contains the installation root of the installed GCC toolkit. DESTDIR is a place for the resulting target root filesystem. MAKESYSPATH selects a PIC32-specific set of mk files for BSD make utility.
 
 **(4)** Install a BSD make utility. For Ubuntu or Debian Linux, use:
 
