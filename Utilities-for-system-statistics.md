@@ -200,15 +200,17 @@
 
 
 ## netstat
-    # netstat -i
+    # netstat -in
     Name  Mtu   Network     Address            Ipkts Ierrs    Opkts Oerrs  Coll
-    lo0*  1536  <Link>                             0     0        0     0     0
+    lo0   1536  <Link>                             0     0        0     0     0
+    lo0   1536  127         127.0.0.1              0     0        0     0     0
 
     # netstat -rn
     Routing tables
 
     Internet:
     Destination      Gateway            Flags     Refs     Use  Interface
+    127.0.0.1        127.0.0.1          UH          0        2  lo0
 
     # netstat -m
     0 mbufs in use:
