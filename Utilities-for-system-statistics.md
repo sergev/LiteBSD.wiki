@@ -393,8 +393,7 @@
 
     # pstat -s
     Device      1K-blocks     Used    Avail Capacity  Type
-    pstat: warning: /var/run/dev.db: No such file or directory
-    /dev/??         32768      212    32556     1%    Interleaved
+    /dev/sd0b       32768      452    32316     1%    Interleaved
 
     # pstat -t
     5 uart lines
