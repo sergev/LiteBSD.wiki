@@ -32,20 +32,22 @@
     # ps alx
       UID   PID  PPID CPU PRI NI   VSZ  RSS WCHAN  STAT TT       TIME COMMAND
         0     0     0   0 -18  0     0    0 schedu DLs  ??    0:00.00 (swapper)
-        0     1     0   0  10  0   128    0 wait   Ss   ??    0:00.00 /sbin/init -s
-        0     2     0   0 -18  0     0    0 -      RL   ??    0:00.00 (pagedaemon)
-    ps: warning: /var/run/dev.db: No such file or directory
-        0     3     1   1  10  0   332    0 wait   Ss   ??    0:00.05 -sh (sh)
-        0     5     3   0  28  0   208    0 -      R+   ??    0:00.00 (ps)
+        0     1     0   0  10  0   172    0 wait   IWs  ??    0:00.02 /sbin/init
+        0     2     0   3 -18  0     0    0 -      RL   ??    0:00.76 (pagedaemon)
+        0    22     1   0   2  0   144    0 select Ss   ??    0:00.03 syslogd
+        0    33     1   0  18  0    20    0 pause  IWs  ??    0:00.00 update
+        0    40     1   0  10  0   244    0 wait   Ss    4    0:00.16 -sh (sh)
+        0    61    40   0  28  0   200    0 -      R+    4    0:00.00 (ps)
 
     # ps aux
     USER       PID %CPU %MEM   VSZ  RSS TT  STAT STARTED       TIME COMMAND
-    0            2  2.1  0.0     0    0 ??  RL   10:57PM    0:00.05 (pagedaemon)
-    ps: warning: /var/run/dev.db: No such file or directory
-    0            3  2.1  0.0   336    0 ??  Ss   10:57PM    0:00.05 -sh (sh)
-    0            0  0.0  0.0     0    0 ??  DLs  10:57PM    0:00.00 (swapper)
-    0            1  0.0  0.0   128    0 ??  Ss   10:57PM    0:00.00 /sbin/init -s
-    0            7  0.0  0.0   208    0 ??  R+   10:57PM    0:00.00 (ps)
+    root         2  1.3  0.0     0    0 ??  RL    5:32PM    0:00.79 (pagedaemon)
+    root         1  0.0  0.0   172    0 ??  IWs   5:32PM    0:00.02 /sbin/init
+    root         0  0.0  0.0     0    0 ??  DLs   5:32PM    0:00.00 (swapper)
+    root        33  0.0  0.0    20    0 ??  SWs   5:32PM    0:00.01 update
+    root        40  0.1  0.0   244    0  4  Ss    5:32PM    0:00.17 -sh (sh)
+    root        62  0.0  0.0   200    0  4  R+    5:32PM    0:00.00 (ps)
+    root        22  0.0  0.0   144    0 ??  Ss    5:32PM    0:00.03 syslogd
 
 
 ## uptime
@@ -320,36 +322,66 @@
 ## fstat
     # fstat
     USER     CMD          PID   FD MOUNT      INUM MODE         SZ|DV R/W
-    0        fstat          6   wd /             2 drwxr-xr-x     512  r
-    fstat: warning: /var/run/dev.db: No such file or directory
-    0        fstat          6    0 /         12355 crw-rw-r--    0,0  rw
-    0        fstat          6    1 /         12355 crw-rw-r--    0,0  rw
-    0        fstat          6    2 /         12355 crw-rw-r--    0,0  rw
-    0        fstat          6    3 /         12357 crw-r-----    2,0   r
-    0        fstat          6    4 /         12358 crw-r-----    2,1   r
-    0        fstat          6    5 /         12361 crw-r-----    3,0   r
-    0        sh             3   wd /             2 drwxr-xr-x     512  r
-    0        sh             3    0 /         12355 crw-rw-r--    0,0  rw
-    0        sh             3    1 /         12355 crw-rw-r--    0,0  rw
-    0        sh             3    2 /         12355 crw-rw-r--    0,0  rw
-    0        pagedaemon     2   wd /             2 drwxr-xr-x     512  r
-    0        init           1   wd /             2 drwxr-xr-x     512  r
-    0        swapper        0   wd /             2 drwxr-xr-x     512  r
+    root     fstat         63   wd /         24704 drwxrwxr-x     512  r
+    root     fstat         63    0 /         12385 crw-------    tty4 rw
+    root     fstat         63    1 /         12385 crw-------    tty4 rw
+    root     fstat         63    2 /         12385 crw-------    tty4 rw
+    root     fstat         63    3 /         12357 crw-r-----     mem  r
+    root     fstat         63    4 /         12358 crw-r-----    kmem  r
+    root     fstat         63    5 /         12361 crw-r-----    drum  r
+    root     fstat         63    6 /         18759 -rw-------   40960  r
+    root     sh            40   wd /         24704 drwxrwxr-x     512  r
+    root     sh            40    0 /         12385 crw-------    tty4 rw
+    root     sh            40    1 /         12385 crw-------    tty4 rw
+    root     sh            40    2 /         12385 crw-------    tty4 rw
+    root     update        33   wd /             2 drwxr-xr-x     512  r
+    root     update        33    0 /         12359 crw-rw-rw-    null rw
+    root     update        33    1 /         12359 crw-rw-rw-    null rw
+    root     update        33    2 /         12359 crw-rw-rw-    null rw
+    root     syslogd       22   wd /             2 drwxr-xr-x     512  r
+    root     syslogd       22    0 /         12359 crw-rw-rw-    null rw
+    root     syslogd       22    1 /         12359 crw-rw-rw-    null rw
+    root     syslogd       22    2 /         12359 crw-rw-rw-    null rw
+    root     syslogd       22    3* unix dgram c0410f94
+    root     syslogd       22    4* internet dgram udp c0410a00
+    root     syslogd       22    5 /         12362 crw-------    klog  r
+    root     syslogd       22    7 -         -        none    -
+    root     syslogd       22    8 /          6374 -r--r--r--    1638  w
+    root     syslogd       22    9 /          6375 -r--r-----       0  w
+    root     syslogd       22   10 /          6372 -r--r--r--       0  w
+    root     syslogd       22   11 /          6373 -r--r--r--       0  w
+    root     syslogd       22   12 /         18757 -r--r--r--       0  w
+    root     syslogd       22   13 /          6370 -r--r--r--       0  w
+    root     pagedaemon     2   wd /             2 drwxr-xr-x     512  r
+    root     init           1   wd /             2 drwxr-xr-x     512  r
+    root     swapper        0   wd /             2 drwxr-xr-x     512  r
 
 
 ## pstat
     # pstat -T
-      4/242 files
-         24 vnodes
+     16/ 64 files
+         52 vnodes
     0M/32M swap space
 
     # pstat -f
-    4/242 open files
+    16/64 open files
        LOC   TYPE    FLG     CNT  MSG    DATA    OFFSET
-    c0402600 inode       RW    6    0  c0405880  191
-    c040e1c0 inode        R    1    0  c0405000  0
-    c040e280 inode        R    1    0  c0405080  2684355188
-    c040e200 inode        R    1    0  c0405100  0
+    c04126c0 inode       RW    6    0  c0410600  20351
+    c0416300 inode        R    1    0  c0410a80  0
+    c0416580 inode        R    1    0  c0410700  2684355220
+    c04162c0 inode        R    1    0  c0410000  0
+    c0412200 inode       RW    3    0  c0410c00  0
+    c040de40 inode       RW    3    0  c0410c00  0
+    c0412ac0 inode       WA    1    0  c0413e00  0
+    c0412b40 inode       WA    1    0  c0413e80  0
+    c0412bc0 inode       WA    1    0  c0413f00  0
+    c0412c40 inode       WA    1    0  c0413f80  0
+    c0412cc0 inode       WA    1    0  c0410580  0
+    c0412d80 inode       WA    1    0  c0405080  1638
+    c0412dc0 inode       WA    1    0  c0405780  0
+    c0412f00 inode        R    1    0  c0410400  957
+    c0402580 socket      RW    1    0  c0411700  0
+    c040d840 socket      RW    1    0  c040e100  0
 
     # pstat -s
     Device      1K-blocks     Used    Avail Capacity  Type
@@ -362,8 +394,7 @@
           0  0   0   0    0   0       0 -             0     0 term
           1  0   0   0    0   0       0 -             0     0 term
           2  0   0   0    0   0       0 -             0     0 term
-    pstat: warning: /var/run/dev.db: No such file or directory
-          3  0   0   0 2080 256       0 OC     c0403e60     8 term
+       tty4  0   0   0 2048 256       0 OC     c0403dc0    67 term
           4  0   0   0    0   0       0 -             0     0 term
     4 pty lines
       LINE RAW CAN OUT  HWT LWT     COL STATE  SESS      PGID DISC
@@ -373,29 +404,61 @@
           3  0   0   0    0   0       0 -             0     0 term
 
     # pstat -v
-    19 active vnodes
-    *** MOUNT ufs root_device on / (rdonly,local,rootfs)
+    52 active vnodes
+    *** MOUNT ufs /dev/sd0a on / (local,rootfs)
     ADDR     TYP VFLAG  USE HOLD FILEID IFLAG RDEV|SZ
-    c0411c80 dir     -    0    1  12635     -     512
-    c0405300 dir     -    0    0    353     -     512
-    c0405380 dir     -    0    1   6179     -     512
-    pstat: warning: /var/run/dev.db: No such file or directory
-    c0405000 chr     -    1    0  12361     -    3,0
-    c0405080 chr     -    1    0  12358     A    2,1
-    c0405100 chr     -    1    0  12357     -    2,0
-    c0405280 reg     T    1    7  18596  UACM  146046
-    c0405400 reg     T    1    0   6206    AM   93538
-    c0405480 dir     -    0    0  18530     -    1024
-    c0405500 dir     -    0    0  24705     -     512
-    c0405580 reg     -    0    0     72     -     285
-    c0405600 dir     -    0    0  18528     -    1024
-    c0405680 reg     T    1    2   6204    AM  369200
-    c0405700 dir     -    0    0   6176     -     512
-    c0405880 chr          2    0  12355   UCM    0,0
-    c0405900 dir     -    0    0  12352     -    1536
-    c0405a00 reg     T    1    0   6221    AM  173439
-    c0405a80 dir     -    0    0   6177     -    1024
-    c0405c80 dir     R    6    0      2     -     512
+    c0410e00 chr     -    1    0  12361     -    drum
+    c0410a80 chr     -    1    0  12358     A    kmem
+    c0410700 chr     -    1    0  12357     -     mem
+    c0410000 dir     -    0    1 -559038737 UACMSE    1536
+    c0410100 dir     -    0    0 -559038737 UACMSE    1024
+    c0410780 dir     -    0    0 -559038737 UACMSE     512
+    c0405380 reg     T    1    4  18594    AM  146766
+    c0410480 reg     T    1    0    118    AM  164047
+    c0410b80 reg     T    1    0    207     -  136688
+    c0410080 reg     T    1    0   6194     -  169332
+    c0405800 reg     T    1    0   6241     -  103569
+    c0410200 reg     T    1    0   6181     -   66953
+    c0405600 reg     T    1    0    159     -  133978
+    c0413a00 reg     T    1    0   6198     A  198200
+    c0405480 reg     T    1    0   6187     -   83391
+    c0405200 reg     T    1    0    225     -   92593
+    c0405500 dir     -    2    0  24704     -     512
+    c0410980 reg     T    1    0    140     -  176032
+    c0410600 chr          2    0  12385   UCM    tty4
+    c0413d80 reg     T    1    0  12523     -  166413
+    c0410900 reg     T    1    0   6185     -   94515
+    c0405000 reg     T    1    0  18608     -   17305
+    c0405300 reg     T    1    0    111     -  181783
+    c0410d80 reg     T    1    0   6182     -   91136
+    c0405980 reg     T    1    0  18595     -  131795
+    c0405b00 blk     -    1    0  12422     -    sd0b
+    c0413b00 reg     T    1    0  18581     -  122508
+    c0413e00 reg     -    1    0   6370     -       0
+    c0413e80 reg     -    1    0  18757     -       0
+    c0413f00 reg     -    1    0   6373     -       0
+    c0413f80 reg     -    1    0   6372     -       0
+    c0410580 reg     -    1    0   6375     -       0
+    c0405080 reg     -    1    0   6374     -    1638
+    c0410400 chr     -    1    0  12362     -    klog
+    c0410f00 soc     -    1    0  12636     -       0
+    c0410280 reg     T    1    0  18603     -  111120
+    c0410800 reg     T    1    0    128     -  154326
+    c0410500 reg     T    1    0   6220     -   94661
+    c0410680 reg     T    1    0   6191     -   58310
+    c0410880 reg     T    1    0   6201     -  163382
+    c0410b00 reg     T    1    0   6223     -  174526
+    c0410c00 chr     -    2    0  12359     -    null
+    c0410d00 reg     T    1    0   6256     -  122881
+    c0410e80 reg     T    1    0   6254     -   76703
+    c0405180 reg     T    1    0   6218     -  207554
+    c0405c00 blk     -   53    1  12421     -    sd0a
+    c0405100 reg     T    1    0   6217     -   89524
+    c0405280 reg     T    1    0   6180     -   76551
+    c0405400 reg     T    1    0   6206     -   93534
+    c0405580 reg     T    1    0   6204     A  261866
+    c0405900 reg     T    1    0   6221     -  178559
+    c0405b80 dir     R    6    1      2     -     512
 
 
 ## kgmon
