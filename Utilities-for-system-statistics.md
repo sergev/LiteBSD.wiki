@@ -61,6 +61,14 @@
     USER    TTY FROM              LOGIN@  IDLE WHAT
 
 
+## last
+    # last
+    root      tty4                      Fri Nov 28 17:32   still logged in
+    reboot    ~                         Fri Nov 28 17:32 
+    
+    wtmp begins Fri Nov 28 17:32
+
+
 ##vmstat
     # vmstat
      procs   memory     page                    disks         faults      cpu
