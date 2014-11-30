@@ -208,6 +208,31 @@
     0        pagedaemon XXXXXXXXXXXXX
     0                sh XXX
 
+    # systat -vmstat
+        1 users    Load  0.09  0.03  0.01                  Sat Nov 29 22:37
+    
+    Mem:KB  REAL        VIRTUAL                 PAGING   SWAPPING      Interrupts
+          Tot Share    Tot  Share  Free         in  out   in  out      1051 total
+    Act    64    48   4408   4160    16 count   10    3                1001 uart
+    All   344   312  26156  14860       pages   10    3                  50 clock
+    
+    Proc:r  p  d  s  w    Csw  Trp  Sys  Int  Sof  Flt        cow
+                           33   23    6 1051        17        objlk
+                                                              objht
+       6.6% Sys   1.8% User   0.0% Nice  91.6% Idle           zfod
+    |    |    |    |    |    |    |    |    |    |    |       nzfod
+    ===>                                                      %zfod
+                                                              kern
+    Namei         Sys-cache     Proc-cache                172 wire
+        Calls     hits    %     hits     %                132 act
+                                                           32 inact
+                                                           16 free
+    Discs                                                  10 daefr
+    seeks                                                     prcfr
+    xfers                                                     react
+     blks                                                  12 scan
+     msps                                                   8 hdrev
+
 
 ## netstat
     # netstat -in
