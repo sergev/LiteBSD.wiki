@@ -1,6 +1,6 @@
-![WiFire](https://raw.githubusercontent.com/wiki/sergev/Tilden/chipkit-wifire-board.png)
+![WiFire](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/chipkit-wifire-board.png)
 
-[Digilent chipKIT WF32 board](https://www.digilentinc.com/Products/Detail.cfm?NavPath=2,719,1265&Prod=CHIPKIT-WIFIRE) 
+[Digilent chipKIT WF32 board](https://www.digilentinc.com/Products/Detail.cfm?NavPath=2,719,1265&Prod=CHIPKIT-WIFIRE)
 ([schematics](https://digilentinc.com/Data/Products/CHIPKIT-WIFIRE/chipKIT-WiFire_sch.pdf),
 [manual](https://digilentinc.com/Data/Products/CHIPKIT-WIFIRE/chipKIT-WiFire_RM_RevB.pdf),
 [Eagle files](https://digilentinc.com/Data/Products/CHIPKIT-WIFIRE/chipKIT-WiFire.zip))
@@ -35,7 +35,7 @@ A rich set of peripheral functions is available: UART, SPI, I2C, I2S, ADC, timer
 Two internal oscillators available: 8 MHz and 32 kHz.
 
 # Signals
-![Pinout](https://raw.githubusercontent.com/wiki/sergev/Tilden/wifire-pinout.png)
+![Pinout](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/wifire-pinout.png)
 
 ### Connectors J6, J7, J10
 Function | PIC32     | Signal | Signal | PIC32     | Function

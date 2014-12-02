@@ -1,6 +1,6 @@
-Project Tilden is an experimental port of 4.4BSD Lite2 operating system to Microchip PIC32MZ microcontroller.
+Project LiteBSD is variant of 4.4BSD operating system for microcontrollers. Currently, only Microchip PIC32MZ family is supported.
 
-PIC32MZ is a MIPS32 processor with MMU with paging support, and 512kbytes of on-chip RAM. These resources should be enough to run 4.4BSD.
+PIC32MZ is a MIPS32 processor with MMU with paging support, and 512kbytes of on-chip RAM. These resources are enough to run 4.4BSD.
 
 Wiki pages:
   * [How to build a kernel and SD card image](Build)

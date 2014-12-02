@@ -5,9 +5,9 @@
     # dmesg
     Copyright (c) 1982, 1986, 1989, 1991, 1993
             The Regents of the University of California.  All rights reserved.
-    
+
     4.4BSD-Lite build 19 compiled 2014-11-16
-        vak@kucha:Tilden/sys/compile/WIFIRE.pic32
+        vak@kucha:LiteBSD/sys/compile/WIFIRE.pic32
     cpu: PIC32MZ2048ECG100 rev A4, 200 MHz
     oscillator: system PLL div 1:6 mult x50
     real mem = 512 kbytes
@@ -64,8 +64,8 @@
 ## last
     # last
     root      tty4                      Fri Nov 28 17:32   still logged in
-    reboot    ~                         Fri Nov 28 17:32 
-    
+    reboot    ~                         Fri Nov 28 17:32
+
     wtmp begins Fri Nov 28 17:32
 
 
@@ -202,20 +202,20 @@
     # TERM=xterm
     # systat
                         /0   /1   /2   /3   /4   /5   /6   /7   /8   /9   /10
-         Load Average   
-    
+         Load Average
+
                         /0   /10  /20  /30  /40  /50  /60  /70  /80  /90  /100
     0        pagedaemon XXXXXXXXXXXXX
     0                sh XXX
 
     # systat -vmstat
         1 users    Load  0.09  0.03  0.01                  Sat Nov 29 22:37
-    
+
     Mem:KB  REAL        VIRTUAL                 PAGING   SWAPPING      Interrupts
           Tot Share    Tot  Share  Free         in  out   in  out      1051 total
     Act    64    48   4408   4160    16 count   10    3                1001 uart
     All   344   312  26156  14860       pages   10    3                  50 clock
-    
+
     Proc:r  p  d  s  w    Csw  Trp  Sys  Int  Sof  Flt        cow
                            33   23    6 1051        17        objlk
                                                               objht
