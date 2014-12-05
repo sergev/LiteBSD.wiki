@@ -41,7 +41,7 @@ Address    | Size       | Data              | Description
 `a000cf60` | 5600 bytes | Sysmap            | 1400 entries
 `a000e540` | 1356 bytes | pv_table          | 113 entries
 `a000f000` | 1 page     | vm_page_buckets   | 128 entries, 1024 bytes
-`a0010000` | 8 pages    | kentry_data       | 10 entries by 136 bytes, plus 500 entries by 56 bytes
+`a0010000` | 8 pages    | kentry_data       | 10 entries by 136 bytes, <br> plus 500 entries by 56 bytes
 `a0018000` | 1 page     | vm_page_array     | 102 entries, 4080 bytes
 `a0019000` | 102 pages  | avail_start       | User memory
 `a007f000` | 1 page     | msgbufp           | Message buffer
