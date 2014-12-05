@@ -39,4 +39,4 @@ a000c280 | 384 bytes  | swapmap           | 48 entries
 a000c400 | 896 bytes  | swbuf             | 8 entries
 a000c780 | 2016 bytes | buf               | 18 entries
 a000cf60 | 5600 bytes | Sysmap            | 1400 entries
-a000e540 | 1356 bytes | pv_table          | 113 entries
+`a000e540` | 1356 bytes | pv_table          | 113 entries
