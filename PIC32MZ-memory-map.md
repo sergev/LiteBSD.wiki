@@ -33,7 +33,7 @@ Address    | Size       | Data              | Description
 `a0003xxx` | 4 pages    | _edata            | Start of .bss section
 `a0007xxx` |            | _end              | End of .bss section
 `a0008000` | 2 pages    | firstaddr         | U area for process 0
-`a000a000` | 2 pages    |                   | U area for null process
+`a000a000` | 2 pages    | nullproc.p_addr   | U area for null process
 `a000c000` | 640 bytes  | callout           | 40 entries
 `a000c280` | 384 bytes  | swapmap           | 48 entries
 `a000c400` | 896 bytes  | swbuf             | 8 entries
