@@ -18,12 +18,12 @@ Physical memory map:
 
 Address                    | Region
 ---------------------------|---------------------------
-`33FFFFFF <br> `30000000 | External memory via SQI
-`23FFFFFF <br> `20000000 | External memory via EBI
-`1FC73FFF <br> `1FC00000 | Boot Flash area
-`1F8FFFFF <br> `1F800000 | Special function registers
-`1D1FFFFF <br> `1D000000 | 2 Mbytes of program Flash memory
-`0007FFFF <br> `00000000 | 512 kbytes of physical RAM
+`33FFFFFF` <br> `30000000` | External memory via SQI
+`23FFFFFF` <br> `20000000` | External memory via EBI
+`1FC73FFF` <br> `1FC00000` | Boot Flash area
+`1F8FFFFF` <br> `1F800000` | Special function registers
+`1D1FFFFF` <br> `1D000000` | 2 Mbytes of program Flash memory
+`0007FFFF` <br> `00000000` | 512 kbytes of physical RAM
 
 Kernel virtual memory map:
 
