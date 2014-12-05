@@ -27,16 +27,16 @@ Address                    | Region
 
 Kernel virtual memory map:
 
-Address  | Size       | Data              | Description
----------|------------|-------------------|-----------------
-a0000000 | 4 pages    | __data_start, _gp | Start of .data section
-a0003xxx | 4 pages    | _edata            | Start of .bss section
-a0007xxx |            | _end              | End of .bss section
-a0008000 | 2 pages    | firstaddr         | U area for process 0
-a000a000 | 2 pages    |                   | U area for null process
-a000c000 | 640 bytes  | callout           | 40 entries
-a000c280 | 384 bytes  | swapmap           | 48 entries
-a000c400 | 896 bytes  | swbuf             | 8 entries
-a000c780 | 2016 bytes | buf               | 18 entries
-a000cf60 | 5600 bytes | Sysmap            | 1400 entries
+Address    | Size       | Data              | Description
+-----------|------------|-------------------|-----------------
+`a0000000` | 4 pages    | __data_start, _gp | Start of .data section
+`a0003xxx` | 4 pages    | _edata            | Start of .bss section
+`a0007xxx` |            | _end              | End of .bss section
+`a0008000` | 2 pages    | firstaddr         | U area for process 0
+`a000a000` | 2 pages    |                   | U area for null process
+`a000c000` | 640 bytes  | callout           | 40 entries
+`a000c280` | 384 bytes  | swapmap           | 48 entries
+`a000c400` | 896 bytes  | swbuf             | 8 entries
+`a000c780` | 2016 bytes | buf               | 18 entries
+`a000cf60` | 5600 bytes | Sysmap            | 1400 entries
 `a000e540` | 1356 bytes | pv_table          | 113 entries
