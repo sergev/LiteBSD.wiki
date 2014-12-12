@@ -1,7 +1,7 @@
 ![WiFire](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/microchip-meb-ii-board.png)
 
 [Microchip Multimedia Expansion Board II](http://www.microchip.com/Developmenttools/ProductDetails.aspx?PartNO=DM320005-2)
-([manual and schematics](http://ww1.microchip.com/downloads/en/DeviceDoc/70005148B.pdf)
+([manual and schematics](http://ww1.microchip.com/downloads/en/DeviceDoc/70005148B.pdf))
 is a flexible development platform, which works with
 [PIC32MZ EC Starter Kit](http://www.microchip.com/Developmenttools/ProductDetails.aspx?PartNO=Dm320006).
 
