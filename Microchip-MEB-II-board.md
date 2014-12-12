@@ -3,7 +3,8 @@
 [Microchip Multimedia Expansion Board II](http://www.microchip.com/Developmenttools/ProductDetails.aspx?PartNO=DM320005-2)
 ([manual and schematics](http://ww1.microchip.com/downloads/en/DeviceDoc/70005148B.pdf))
 is a flexible development platform, which works with
-[PIC32MZ EC Starter Kit](http://www.microchip.com/Developmenttools/ProductDetails.aspx?PartNO=Dm320006).
+[PIC32MZ EC Starter Kit](http://www.microchip.com/Developmenttools/ProductDetails.aspx?PartNO=Dm320006)
+([manual and schematics](http://ww1.microchip.com/downloads/en/DeviceDoc/70005147B.pdf)).
 
 Features of MZ Starter Kit:
  * PIC32MZ microcontroller 200 MHz (MIPS architecture, DSP, 2Mb Flash and 512Kb RAM)
