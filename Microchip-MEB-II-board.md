@@ -106,7 +106,7 @@ Signal         | PIC32 Pin                  | Type | SK Pin | Function
 ---------------|----------------------------|------|--------|-----------
 SS1            | TDO/RF12                   | O    | 1      | Left-Right Clock
 RH3            | RH3                        | O    | 64     | Audio Power Down
-SDA2           | SDA2/RA3                   | I/O  | 82     | I 2 C Data
+SDA2           | SDA2/RA3                   | I/O  | 82     | I2C Data
 SDI1           | AN32/AETXD0/RPD14/RD14     | I    | 94     | Audio Serial Data Output
 REFCLKO1       | AN33/RPD15/SCK6/RD15       | O    | 96     | External Master Clock Input
 SCL2           | SCL2/RA2                   | I/O  | 112    | Serial Clock
