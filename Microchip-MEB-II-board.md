@@ -125,7 +125,7 @@ RB4            | AN4/C1INB/RB4              | O    | 103    | Data Enable
 RH9            | ERXD3/RH9                  | O    | 108    | Vertical Sync
 RH13           | ECRS/RH12                  | O    | 116    | Stand-by
 EBID15         | EBID15/PMD15               | I/O  | 131    | R0
-LCD_B7         | EBID4/PMD4                 | I/O  | 132    | B7
+LCD_B7         | (EBID4/PMD4)               | I/O  | 132    | B7
 LCD_R1         | (EBID15/PMD15)             | I/O  | 133    | R1
 EBID3          | EBID3/PMD3                 | I/O  | 134    | B6
 LCD_R2         | (EBID15/PMD15)             | I/O  | 135    | R2
@@ -135,7 +135,7 @@ EBID1          | EBID1/PMD1                 | I/O  | 138    | B4
 EBID12         | EBID12/PMD12               | I/O  | 139    | R4
 EBID0          | EBID0/PMD0                 | I/O  | 140    | B3
 EBID13         | EBID13/PMD13               | I/O  | 141    | R5
-EBID4          | (EBID4/PMD4)               | I/O  | 142    | B2
+EBID4          | EBID4/PMD4                 | I/O  | 142    | B2
 EBID14         | EBID14/PMD14               | I/O  | 143    | R6
 LCD_B1         | (EBID4/PMD4)               | I/O  | 144    | B1
 LCD_R7         | (EBID15/PMD15)             | I/O  | 145    | R7
@@ -158,6 +158,7 @@ MCLR           | ICSP_MCLR_VPP_TARGET       | I/O  | 13     | Touch Controller R
 RH10           | ECOL/RH10                  | O    | 110    | Touch Wake-up
 SCL1           | RPA14/SCL1/RA14            | I/O  | 124    | Serial Clock
 SDA1           | RPA15/SDA1/RA15            | I/O  | 126    | Serial Data
+INT1           | AN25/RPE8/RE8              | I    | 93     | Touch Interrupt
 
 ## mTouch button
 
@@ -166,30 +167,31 @@ Signal         | PIC32 Pin                  | Type | SK Pin | Function
 AN42           | AN42/ERXD2/RH6             | I    | 92     | Touch Button B1
 AN28           | VREF+/RA10                 | I    | 111    | Touch Button B2
 
-## VGA Camera
+## Camera
 
 Signal         | PIC32 Pin                  | Type | SK Pin | Function
 ---------------|----------------------------|------|--------|-----------
-RJ7            | EBICS3/RJ7                 | O    | 80     | Power Down
-RA9            | EBIRDY3/RJ2                | I    | 86     | Vertical Sync
+RB0            | PGED1/AN0/RPB0/RB0         | O    | 5      | LDO Shutdown
 OC5            | AN10/RPB15/OCFB/RB15       | O    | 90     | System Input Clock
-SDA3           | SDA3/RPF2/RF2              | I/O  | 104    | Serial Data
+RJ7            | EBICS3/RJ7                 | O    | 80     | Power Down
 SCL3           | SCL3/RPF8/RF8              | I/O  | 106    | Serial Clock
-INT2           | SQICS0/RPD4/RD4            | I    | 19     | VGA Camera Pixel
-RE8            | AN25/RPE8/RE8              | O    | 93     | Shutdown
+SDA3           | SDA3/RPF2/RF2              | I/O  | 104    | Serial Data
+INT2           | SQICS0/RPD4/RD4            | I    | 19     | Camera Pixel Clock
+RA1            | TCK/RA1                    | I    | 2      | Horizontal Sync
+RA9            | EBIRDY3/RJ2                | I    | 86     | Vertical Sync
 
 ## EBI-SRAM
 
 Signal         | PIC32 Pin                  | Type | SK Pin | Function
 ---------------|----------------------------|------|--------|-----------
-EBIA1/RK1      | EBIA1/PMA1                 | I/O  | 27     | Address 1/VGA Camera Data 1
-EBIA3/RK2      | EBIA3/PMA3                 | I/O  | 31     | Address 3/VGA Camera Data 2
-EBIA16/RK0     | EBIA16/RK0                 | I/O  | 61     | Address 16/VGA Camera Data 0
-EBIA17/RK3     | EBIA17/RK3                 | I/O  | 63     | Address 17/VGA Camera Data 3
-EBIA18/RK4     | EBIA18/RK4                 | I/O  | 65     | Address 17/VGA Camera Data 4
-EBIA19/RK5     | EBIA19/RK5                 | I/O  | 67     | Address 17/VGA Camera Data 5
-EBIA20/RK6     | EBIA20/RK6                 | I/O  | 73     | Address 17/VGA Camera Data 6
-EBIA21/RK7     | EBIA21/RK7                 | I/O  | 75     | Address 17/VGA Camera Data 7
+EBIA1/RK1      | EBIA1/PMA1                 | I/O  | 27     | Address 1/Camera Data 1
+EBIA3/RK2      | EBIA3/PMA3                 | I/O  | 31     | Address 3/Camera Data 2
+EBIA16/RK0     | EBIA16/RK0                 | I/O  | 61     | Address 16/Camera Data 0
+EBIA17/RK3     | EBIA17/RK3                 | I/O  | 63     | Address 17/Camera Data 3
+EBIA18/RK4     | EBIA18/RK4                 | I/O  | 65     | Address 17/Camera Data 4
+EBIA19/RK5     | EBIA19/RK5                 | I/O  | 67     | Address 17/Camera Data 5
+EBIA20/RK6     | EBIA20/RK6                 | I/O  | 73     | Address 17/Camera Data 6
+EBIA21/RK7     | EBIA21/RK7                 | I/O  | 75     | Address 17/Camera Data 7
 EBIA0          | EBIA0/PMA0/RJ15            | O    | 25     | Address 0
 EBIA2          | EBIA2/PMA2/RG9             | O    | 29     | Address 2
 EBIA4          | EBIA4/PMA4                 | O    | 33     | Address 4
@@ -223,7 +225,7 @@ J2 | PIC32 Pin                | Function
 10 | AN3/C2INA/RPB3/RB3       | WIFI_SDI
 11 | AN14/C1IND/RPG6/SCK2/RG6 | BT_TX, SD_CLK
 12 | RPD10/SCK4/RD10          | WIFI_SCK
-13 | ??                       | SS2
+13 | RPF3/USBID/RF3           | SS2
 14 | TDO/RF12                 | AUDIO_LRCK
 15 | AN32/AETXD0/RPD14/RD14   | AUDIO_SDTO
 16 | RPD10/SCK4/RD10          | WIFI_SCK
