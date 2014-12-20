@@ -35,8 +35,8 @@ Memory:
  * 2 Mbytes of program Flash memory
  * 512 kbytes of RAM
  * 160 kbytes of boot Flash memory
- * 4 Mbytes of additional SQI Flash on Starter Kit board
- * Optional 2 Mbytes of EBI SRAM on MEB-II board
+ * 4 Mbytes of external SQI Flash on Starter Kit board
+ * 2 Mbytes of external EBI SRAM on MEB-II board
 
 A rich set of peripheral functions is available: UART, SPI, I2C, I2S, ADC, timers.
 Two internal oscillators available: 8 MHz and 32 kHz.
