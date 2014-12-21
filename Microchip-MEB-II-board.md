@@ -73,16 +73,16 @@ RJ5            | EBICS1/RJ5                 | I    | 76     | Mechanical Card De
 
 Signal         | PIC32 Pin                  | Type | PHY Pin | Function
 ---------------|----------------------------|------|---------|-----------
-ETXEN          | ETXEN/RPD6/RD6             | O    | 1       | Enable
-ETXD0          | AN35/ETXD0/RJ8             | O    | 2       | 
-ETXD1          | AN36/ETXD1/RJ9             | O    | 3       | 
-ERXD1          | AN41/ERXD1/RH5             | I    | 15      | 
-ERXD0          | ERXD0/RH8                  | I    | 16      | 
-ERXERR         | AN40/ERXERR/RH4            | I    | 17      | 
-ECRS/RH13      | ERXDV/ECRSV/AECRSDV/RH13   | I    | 18      | 
-EMDC           | EMDC/AEMDC/RPD11/RD11      | O    | 19      | 
-EMDIO          | EMDIO/AEMDIO/RJ1           | I/O  | 20      | 
-SOSCI/RC13     | SOSCI/RPC13/RC13           | I    | 21      | 
+ETXEN          | ETXEN/RPD6/RD6             | O    | 1       | Transmit enable
+ETXD0          | AN35/ETXD0/RJ8             | O    | 2       | Transmit data 0
+ETXD1          | AN36/ETXD1/RJ9             | O    | 3       | Transmit data 1
+ERXD1          | AN41/ERXD1/RH5             | I    | 15      | Receive data 1
+ERXD0          | ERXD0/RH8                  | I    | 16      | Receive data 0
+ERXERR         | AN40/ERXERR/RH4            | I    | 17      | Receive error
+ECRS/RH13      | ERXDV/ECRSV/AECRSDV/RH13   | I    | 18      | Receive data valid
+EMDC           | EMDC/AEMDC/RPD11/RD11      | O    | 19      | SMI Clock
+EMDIO          | EMDIO/AEMDIO/RJ1           | I/O  | 20      | SMI Data
+SOSCI/RC13     | SOSCI/RPC13/RC13           | I    | 21      | Interrupt request
 
 ## Wi-Fi
 
