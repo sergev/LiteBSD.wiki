@@ -27,6 +27,7 @@ Features of MEB-II:
  * 24-bit stereo audio codec
  * mTouch sensing buttons
  * Analog temperature sensor
+ * Analog accelerometer
  * VGA camera
  * Micro SD card connector
  * PICtail connector
