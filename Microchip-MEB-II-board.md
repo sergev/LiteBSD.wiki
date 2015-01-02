@@ -83,7 +83,7 @@ ERXERR         | AN40/ERXERR/RH4            | I    | 17      | Receive error
 ECRS/RH13      | ERXDV/ECRSV/AECRSDV/RH13   | I    | 18      | Receive data valid
 EMDC           | EMDC/AEMDC/RPD11/RD11      | O    | 19      | SMI Clock
 EMDIO          | EMDIO/AEMDIO/RJ1           | I/O  | 20      | SMI Data
-SOSCI/RC13     | SOSCI/RPC13/RC13           | I    | 21      | Interrupt request
+SOSCI/RC13     | SOSCI/RPC13/RC13           | I    | 21      | PHY interrupt request
 
 ## Wi-Fi
 
