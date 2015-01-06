@@ -258,6 +258,16 @@ J2 | PIC32 Pin                | Function
 27 | TDO/RF12                 | AUDIO_LRCK
 28 | ---                      | GND
 
+For LiteBSD console, I use an external TTL-to-USB adapter wired to three pins of PICtail connector:
+
+![USB-to-Serial](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/usb-to-serial-adapter.png)
+
+J2 | PIC32 Pin | Function | TTL-to-USB adapter
+---|-----------|----------|-------------------
+4  | RA14      | U1RX     | TX
+6  | RA15      | U1TX     | RX
+28 | ---       | GND      | GND
+
 ## Default configuration words
 ```
 Programmer for Microchip PIC32 microcontrollers, Version 1.118M
