@@ -258,6 +258,8 @@ J2 | PIC32 Pin                | Function
 27 | TDO/RF12                 | AUDIO_LRCK
 28 | ---                      | GND
 
+## Serial port
+
 For LiteBSD console, I use an external TTL-to-USB adapter wired to three pins of PICtail connector:
 
 ![USB-to-Serial](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/usb-to-serial-adapter.png)
