@@ -270,7 +270,7 @@ J2 | PIC32 Pin | Function | TTL-to-USB adapter
 6  | RA15      | U1TX     | RX
 28 | ---       | GND      | GND
 
-In case these pins don't work for you for some reason, you can find alternatives on page: [PIC32MZ UART pins].
+In case these pins don't work for you for some reason, you can find alternatives on page: [[PIC32MZ UART pins]].
 
 ## Default configuration words
 ```
