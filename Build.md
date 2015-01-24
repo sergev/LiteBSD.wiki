@@ -34,7 +34,7 @@ BSD make can have a different name on your system. Use bmake alias for compatibi
     $ cd $BSDSRC
     $ bmake kernel
 
-A binary file vminux will be created:
+A binary file vmunix will be created:
 
     /usr/local/mips-2014.05/bin/mips-sde-elf-size sys/compile/WIFIRE.pic32/vmunix
        text	   data	    bss	    dec	    hex	filename
