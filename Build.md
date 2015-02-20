@@ -19,9 +19,9 @@
 
 BSDSRC is a path to LiteBSD source directory. MIPS_GCC_ROOT contains the installation root of the installed GCC toolkit. DESTDIR is a place for the resulting target root filesystem. MAKESYSPATH selects a PIC32-specific set of mk files for BSD make utility.
 
-**(4)** Install a BSD make utility. For Ubuntu or Debian Linux, use:
+**(4)** Install a BSD make, and some other required utilities. For Ubuntu or Debian Linux, use:
 
-    $ sudo apt-get install bmake
+    $ sudo apt-get install bmake exuberant-ctags bison byacc flex libfuse-dev
 
 For Mac OS X:
 
