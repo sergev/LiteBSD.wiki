@@ -31,7 +31,7 @@ Two internal oscillators available: 8 MHz and 32 kHz.
 ### Connectors
 Function    | PIC32 | Signal | Signal   | PIC32 | Function
 ------------|-------|--------|----------|-------|---------
-            |       |  5V    |  Vin     |       |
+            |       |  5V    |  Vin     |       | Power input
             |       |  GND   |  GND     |       |
             |       |  3V3P  |  3V3     |       |
 SDA5        | RF4   |   0    |  CLK     |       | 24MHz
