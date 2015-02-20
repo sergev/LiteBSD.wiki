@@ -9,6 +9,7 @@ Wiki pages:
   * [libkvm Library](kvm Library)
   * [chipKIT WiFire board, connectors and signals](chipKIT WiFire board)
   * [Microchip Multimedia Expansion Board II, connectors and signals](Microchip MEB II board)
+  * [Majenko SDZL board, connectors and signals](Majenko SDZL board)
   * [Memory map of PIC32MZ microcontroller](PIC32MZ memory map)
   * [UART pins on PIC32MZ microcontroller](PIC32MZ UART pins)
   * [Table of system calls](Syscalls)
