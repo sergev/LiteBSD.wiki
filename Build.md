@@ -21,7 +21,7 @@ BSDSRC is a path to LiteBSD source directory. MIPS_GCC_ROOT contains the install
 
 **(4)** Install a BSD make, and some other required utilities. For Ubuntu or Debian Linux, use:
 
-    $ sudo apt-get install bmake exuberant-ctags bison byacc flex libfuse-dev
+    $ sudo apt-get install bmake gcc-multilib exuberant-ctags bison byacc flex libfuse-dev
 
 For Mac OS X:
 
