@@ -73,7 +73,7 @@ The target filesystem tree will be placed in a DESTDIR subdirectory of $BSDSRC:
     $ cd $BSDSRC
     $ bmake fs
 
-The resulting file is sdcard.img:
+The resulting file is sdcard.img. It contains three partitions: root filesystem (200Mb), swap space (32Mb) and user /home area (100).
 
     $ fdisk -l sdcard.img 
 
@@ -88,3 +88,9 @@ The resulting file is sdcard.img:
     sdcard.img1   *           2      409601      204800   b7  BSDI fs
     sdcard.img2          409602      475137       32768   b8  BSDI swap
     sdcard.img3          475138      679937      102400   b7  BSDI fs
+
+You need to put a filesystem image on a SD card.  On Windows, use [Win32DiskImager utility](https://launchpad.net/win32-image-writer/+download). On Linux or Mac OS, run:
+
+    $ make installfs SDCARD=/dev/XYZ
+
+Here `XYZ` is a device name of SD card, as recognized by Linux (sdb in my case). Use lsblk utility to find out the device name.
