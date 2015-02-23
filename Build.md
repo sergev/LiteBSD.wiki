@@ -42,13 +42,33 @@ BSD make can have a different name on your system. Use bmake alias for compatibi
 
 A binary file vmunix will be created:
 
-    /usr/local/mips-2014.05/bin/mips-sde-elf-size sys/compile/WIFIRE.pic32/vmunix
+    $ /usr/local/mips-2014.05/bin/mips-sde-elf-size sys/compile/WIFIRE.pic32/vmunix
        text	   data	    bss	    dec	    hex	filename
      496208	  13816	  18472	 528496	  81070	sys/compile/WIFIRE.pic32/vmunix
 
 HEX file for programming into the board is located as sys/compile/WIFIRE.pic32/vmunix.hex .
 
-**(6)** Build the SD card image.
+**(6)** Buld the contents of the root filesystem.
+
+    $ cd $BSDSRC
+    $ bmake build
+
+The target filesystem tree will be placed in a DESTDIR subdirectory of $BSDSRC:
+
+    $ ls -l $BSDSRC/DESTDIR
+    total 8
+    -r--r--r--   1 vak  staff  3425 21 фев 01:14 COPYRIGHT
+    drwxr-xr-x  31 vak  staff  1054 21 фев 01:14 bin/
+    drwxr-xr-x   4 vak  staff   136 21 фев 01:14 dev/
+    drwxr-xr-x  49 vak  staff  1666 21 фев 01:14 etc/
+    drwxr-xr-x   7 vak  staff   238 21 фев 01:14 root/
+    drwxr-xr-x  50 vak  staff  1700 21 фев 01:14 sbin/
+    lrwxr-xr-x   1 vak  staff    11 21 фев 01:14 sys@ -> usr/src/sys
+    drwxr-xr-x   2 vak  staff    68 10 дек 21:51 tmp/
+    drwxr-xr-x   9 vak  staff   306 10 дек 21:54 usr/
+    drwxr-xr-x   6 vak  staff   204 10 дек 21:52 var/
+
+**(7)** Build the SD card image.
 
     $ cd $BSDSRC
     $ bmake fs
