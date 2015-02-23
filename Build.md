@@ -73,4 +73,18 @@ The target filesystem tree will be placed in a DESTDIR subdirectory of $BSDSRC:
     $ cd $BSDSRC
     $ bmake fs
 
-The resulting file is sdcard.img .
+The resulting file is sdcard.img:
+
+    $ fdisk -l sdcard.img 
+
+    Disk sdcard.img: 348 MB, 348128256 bytes
+    1 heads, 63 sectors/track, 10792 cylinders, total 679938 sectors
+    Units = sectors of 1 * 512 = 512 bytes
+    Sector size (logical/physical): 512 bytes / 512 bytes
+    I/O size (minimum/optimal): 512 bytes / 512 bytes
+    Disk identifier: 0x00000000
+
+         Device Boot      Start         End      Blocks   Id  System
+    sdcard.img1   *           2      409601      204800   b7  BSDI fs
+    sdcard.img2          409602      475137       32768   b8  BSDI swap
+    sdcard.img3          475138      679937      102400   b7  BSDI fs
