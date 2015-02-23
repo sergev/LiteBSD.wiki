@@ -95,7 +95,7 @@ The resulting file is sdcard.img. It contains three partitions: root filesystem 
     sdcard.img2          409602      475137       32768   b8  BSDI swap
     sdcard.img3          475138      679937      102400   b7  BSDI fs
 
-You need to put a filesystem image on a SD card.  On Windows, use [Win32DiskImager utility](https://launchpad.net/win32-image-writer/+download). On Linux or Mac OS, run:
+You need to put a filesystem image on a SD card.  On Windows, use [Win32DiskImager utility](http://sourceforge.net/projects/win32diskimager/files/Archive/). On Linux or Mac OS, run:
 
     $ make installfs SDCARD=/dev/XYZ
 
