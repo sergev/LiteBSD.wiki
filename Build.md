@@ -19,7 +19,7 @@ For Mac OS, use a precompiled package [gcc-4.8.1-mips-macosx.tgz](https://github
 
 As an alternative, you can build GCC from sources, following these instructions: [Installation of GCC toolchain for MIPS architecture](http://retrobsd.org/wiki/doku.php/doc/toolchain-mips).
 
-#### Setup shell environment ####
+#### 3. Setup shell environment ####
 Setup shell environment:
 
     $ export BSDSRC=$HOME/LiteBSD
@@ -28,7 +28,7 @@ Setup shell environment:
 
 BSDSRC is a path to LiteBSD source directory. MIPS_GCC_ROOT contains the installation root of the installed GCC toolkit. MAKESYSPATH selects a PIC32-specific set of mk files for BSD make utility. It makes sense to out these three lines to your ~/.bashrc file.
 
-#### Install BSD make and other utilities ####
+#### 4. Install BSD make and other utilities ####
 Install a BSD make, and some other required utilities. For Ubuntu or Debian Linux, use:
 
     $ sudo apt-get install bmake gcc-multilib exuberant-ctags bison byacc flex libfuse-dev
@@ -39,7 +39,7 @@ For Mac OS X:
 
 BSD make can have a different name on your system. Use bmake alias for compatibility.
 
-#### Compile the kernel ####
+#### 5. Compile the kernel ####
 Compile the kernel:
 
     $ cd $BSDSRC
@@ -53,7 +53,7 @@ A binary file vmunix will be created:
 
 HEX file for programming into the board is located as sys/compile/WIFIRE.pic32/vmunix.hex .
 
-#### Compile the filesystem ####
+#### 6. Compile the filesystem ####
 Build the contents of the root filesystem:
     $ cd $BSDSRC
     $ bmake build
@@ -73,7 +73,7 @@ The target filesystem tree will be placed in a DESTDIR subdirectory of $BSDSRC:
     drwxr-xr-x   9 vak  staff   306 10 дек 21:54 usr/
     drwxr-xr-x   6 vak  staff   204 10 дек 21:52 var/
 
-#### Build the SD card image ####
+#### 7. Build the SD card image ####
 Build the SD card image.
 
     $ cd $BSDSRC
