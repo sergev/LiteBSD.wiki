@@ -1,32 +1,35 @@
 ### How to build a kernel and SD card image
 
-#### Get the LiteBSD sources ####
-**(1)** Get the LiteBSD sources.
+#### 1. Get the LiteBSD sources ####
+Get the LiteBSD sources:
 
     $ cd $HOME
     $ git clone https://github.com/sergev/LiteBSD.git
 
-**(2)** Download and install GCC toolkit for MIPS. You can use [Mentor Sourcery CodeBench Lite toolchain](https://sourcery.mentor.com/GNUToolchain/release2774) (Linux, Win32).
+#### 2. Install GCC toolchain ####
+Download and install GCC toolkit for MIPS. You can use [Mentor Sourcery CodeBench Lite toolchain](https://sourcery.mentor.com/GNUToolchain/release2774) (Linux, Win32).
 
-    wget https://sourcery.mentor.com/GNUToolchain/package12725/public/mips-sde-elf/mips-2014.05-24-mips-sde-elf-i686-pc-linux-gnu.tar.bz2
-    tar xvjf mips-2014.05-24-mips-sde-elf-i686-pc-linux-gnu.tar.bz2 -C /usr/local
+    $ wget https://sourcery.mentor.com/GNUToolchain/package12725/public/mips-sde-elf/mips-2014.05-24-mips-sde-elf-i686-pc-linux-gnu.tar.bz2
+    $ tar xvjf mips-2014.05-24-mips-sde-elf-i686-pc-linux-gnu.tar.bz2 -C /usr/local
 
 For Mac OS, use a precompiled package [gcc-4.8.1-mips-macosx.tgz](https://github.com/sergev/LiteBSD/releases/download/tools/gcc-4.8.1-mips-macosx.tgz). 
 
-    wget https://github.com/sergev/LiteBSD/releases/download/tools/gcc-4.8.1-mips-macosx.tgz
-    tar xvjf gcc-4.8.1-mips-macosx.tgz -C /usr/local
+    $ wget https://github.com/sergev/LiteBSD/releases/download/tools/gcc-4.8.1-mips-macosx.tgz
+    $ tar xvjf gcc-4.8.1-mips-macosx.tgz -C /usr/local
 
 As an alternative, you can build GCC from sources, following these instructions: [Installation of GCC toolchain for MIPS architecture](http://retrobsd.org/wiki/doku.php/doc/toolchain-mips).
 
-**(3)** Setup shell environment.
+#### Setup shell environment ####
+Setup shell environment:
 
-    export BSDSRC=$HOME/LiteBSD
-    export MIPS_GCC_ROOT=/usr/local/mips-2014.05
-    export MAKESYSPATH=$BSDSRC/share/mk-pic32
+    $ export BSDSRC=$HOME/LiteBSD
+    $ export MIPS_GCC_ROOT=/usr/local/mips-2014.05
+    $ export MAKESYSPATH=$BSDSRC/share/mk-pic32
 
-BSDSRC is a path to LiteBSD source directory. MIPS_GCC_ROOT contains the installation root of the installed GCC toolkit. MAKESYSPATH selects a PIC32-specific set of mk files for BSD make utility.
+BSDSRC is a path to LiteBSD source directory. MIPS_GCC_ROOT contains the installation root of the installed GCC toolkit. MAKESYSPATH selects a PIC32-specific set of mk files for BSD make utility. It makes sense to out these three lines to your ~/.bashrc file.
 
-**(4)** Install a BSD make, and some other required utilities. For Ubuntu or Debian Linux, use:
+#### Install BSD make and other utilities ####
+Install a BSD make, and some other required utilities. For Ubuntu or Debian Linux, use:
 
     $ sudo apt-get install bmake gcc-multilib exuberant-ctags bison byacc flex libfuse-dev
 
@@ -36,7 +39,8 @@ For Mac OS X:
 
 BSD make can have a different name on your system. Use bmake alias for compatibility.
 
-**(5)** Compile the kernel.
+#### Compile the kernel ####
+Compile the kernel:
 
     $ cd $BSDSRC
     $ bmake kernel
@@ -49,8 +53,8 @@ A binary file vmunix will be created:
 
 HEX file for programming into the board is located as sys/compile/WIFIRE.pic32/vmunix.hex .
 
-**(6)** Buld the contents of the root filesystem.
-
+#### Compile the filesystem ####
+Build the contents of the root filesystem:
     $ cd $BSDSRC
     $ bmake build
 
@@ -69,7 +73,8 @@ The target filesystem tree will be placed in a DESTDIR subdirectory of $BSDSRC:
     drwxr-xr-x   9 vak  staff   306 10 дек 21:54 usr/
     drwxr-xr-x   6 vak  staff   204 10 дек 21:52 var/
 
-**(7)** Build the SD card image.
+#### Build the SD card image ####
+Build the SD card image.
 
     $ cd $BSDSRC
     $ bmake fs
