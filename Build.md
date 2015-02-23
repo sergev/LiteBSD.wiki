@@ -14,10 +14,9 @@
 
     export BSDSRC=$HOME/LiteBSD
     export MIPS_GCC_ROOT=/usr/local/mips-2014.05
-    export DESTDIR=$BSDSRC/DESTDIR
     export MAKESYSPATH=$BSDSRC/share/mk-pic32
 
-BSDSRC is a path to LiteBSD source directory. MIPS_GCC_ROOT contains the installation root of the installed GCC toolkit. DESTDIR is a place for the resulting target root filesystem. MAKESYSPATH selects a PIC32-specific set of mk files for BSD make utility.
+BSDSRC is a path to LiteBSD source directory. MIPS_GCC_ROOT contains the installation root of the installed GCC toolkit. MAKESYSPATH selects a PIC32-specific set of mk files for BSD make utility.
 
 **(4)** Install a BSD make, and some other required utilities. For Ubuntu or Debian Linux, use:
 
