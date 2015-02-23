@@ -1,6 +1,6 @@
 ### How to build a kernel and SD card image
 
-# Get the LiteBSD sources #
+#### Get the LiteBSD sources ####
 **(1)** Get the LiteBSD sources.
 
     $ cd $HOME
