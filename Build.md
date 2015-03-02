@@ -10,12 +10,12 @@ Get the LiteBSD sources:
 Download and install GCC toolkit for MIPS. You can use [Mentor Sourcery CodeBench Lite toolchain](https://sourcery.mentor.com/GNUToolchain/release2774) (Linux, Win32).
 
     $ wget https://sourcery.mentor.com/GNUToolchain/package12725/public/mips-sde-elf/mips-2014.05-24-mips-sde-elf-i686-pc-linux-gnu.tar.bz2
-    $ tar xvjf mips-2014.05-24-mips-sde-elf-i686-pc-linux-gnu.tar.bz2 -C /usr/local
+    $ sudo tar xvjf mips-2014.05-24-mips-sde-elf-i686-pc-linux-gnu.tar.bz2 -C /usr/local
 
 For Mac OS, use a precompiled package [gcc-4.8.1-mips-macosx.tgz](https://github.com/sergev/LiteBSD/releases/download/tools/gcc-4.8.1-mips-macosx.tgz). 
 
     $ wget https://github.com/sergev/LiteBSD/releases/download/tools/gcc-4.8.1-mips-macosx.tgz
-    $ tar xvjf gcc-4.8.1-mips-macosx.tgz -C /usr/local
+    $ sudo tar xvjf gcc-4.8.1-mips-macosx.tgz -C /usr/local
 
 As an alternative, you can build GCC from sources, following these instructions: [Installation of GCC toolchain for MIPS architecture](http://retrobsd.org/wiki/doku.php/doc/toolchain-mips).
 
