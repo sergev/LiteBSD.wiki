@@ -5,8 +5,8 @@ On PIC32MZ chip, a pin for UART RX signal is selected by writing appropriate val
 UART register | Available pins
 --------------|----------------
 U1RXR, U5RXR  | RA14, RB5, RB9, RB10, RC1, RC14, RD2, RD6, RD10, RD14, RF1, RF4, RG1, RG8
-U2RXR         | RB0, RB7, RB8, RB15, RC3, RD4, RD9, RD12, RE3, RE9, RF8, RF12, RG6
 U3RXR         | RA15, RB1, RB3, RC4, RC13, RD3, RD7, RD11, RD15, RE5, RF0, RF5, RG0, RG7
+U2RXR         | RB0, RB7, RB8, RB15, RC3, RD4, RD9, RD12, RE3, RE9, RF8, RF12, RG6
 U4RXR, U6RXR  | RB2, RB6, RB14, RC2, RD0, RD1, RD5, RE8, RF2, RF3, RF13, RG9
 
 
