@@ -25,7 +25,7 @@ RPB0R, RPB7R, RPB8R, RPB15R, RPC3R, RPD4R, RPD9R, RPD12R, RPE3R, RPE9R, RPF8R, R
 
 Here is a combined list of all pins available for UART functions:
 
-Pin   | Signal                 | Conflict
+Pin   | Signal                 | Conflict on MEB-II board
 ------|------------------------|--------------------------
 RA14  | U1RX, U3TX, U5RX       | Touch screen serial clock
 RA15  | U1TX, U3RX, U5TX       | Touch screen serial data
