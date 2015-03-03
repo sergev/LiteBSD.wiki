@@ -70,6 +70,16 @@ SD_CLK         | AN14/C1IND/RPG6/SCK2/RG6   | O    | 167    | Clock
 SD_CMD         | ETXCLK/RPD7/RD7            | O    | 168    | Command
 RJ5            | EBICS1/RJ5                 | I    | 76     | Mechanical Card Detect
 
+Port SPI2 can be used for data transfer to/from microSD card.
+SD clock signal is already connected to SCK2.
+Signal SDO2 can be programmed to connect to pin RD7 for data output (SD_CMD).
+Unfortunately, there is no way to connect pin RG8 (SD_DATA0) to signal SDI2.
+
+A proposed solution for SDI2 is to use pin RB15 instead,
+and join RB15 with RG8 on PICtail connector using a jumper wire
+(connect pins 9 and 22).  Pin RB15 is used for camera input clock,
+so we cannot use both camera and SD card at the same time.
+
 ## Ethernet
 
 Signal         | PIC32 Pin                  | Type | PHY Pin | Function
