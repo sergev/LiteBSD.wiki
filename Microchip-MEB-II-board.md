@@ -75,10 +75,10 @@ SD clock signal is already connected to SCK2.
 Signal SDO2 can be programmed to connect to pin RD7 for data output (SD_CMD).
 Unfortunately, there is no way to connect pin RG8 (SD_DATA0) to signal SDI2.
 
-A proposed solution for SDI2 is to use pin RB15 instead,
-and join RB15 with RG8 on PICtail connector using a jumper wire
-(connect pins 9 and 22).  Pin RB15 is used for camera input clock,
-so we cannot use both camera and SD card at the same time.
+A proposed solution for SDI2 is to use pin RG7 instead,
+and join RG7 with RG8 on PICtail connector using a jumper wire
+(connect pins 8 and 9).  Pin RG7 is used as Wi-Fi Serial Data Out,
+so we cannot access both Wi-Fi and SD card at the same time.
 
 ## Ethernet
 
