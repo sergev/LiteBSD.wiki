@@ -65,20 +65,10 @@ Signal         | PIC32 Pin                  | Type | SK Pin | Function
 SD_DATA3/SD_CD | AN9/RPB14/SCK3/RB14        | I/O  | 163    | Data 3/Card Detect
 SD_DATA2       | N/C                        | I/O  | 164    | Data 2
 SD_DATA1       | AN45/C1INA/RPB5/RB5/VBUSON | I/O  | 165    | Data 1
-SD_DATA0       | AN12/C2IND/RPG8/SCL4/RG8   | I/O  | 166    | Data 0
+SD_DATA0       | ETXCLK/RPD7/RD7            | I/O  | 168    | Data 0
 SD_CLK         | AN14/C1IND/RPG6/SCK2/RG6   | O    | 167    | Clock
-SD_CMD         | ETXCLK/RPD7/RD7            | O    | 168    | Command
+SD_CMD         | AN12/C2IND/RPG8/SCL4/RG8   | O    | 166    | Command
 RJ5            | EBICS1/RJ5                 | I    | 76     | Mechanical Card Detect
-
-Port SPI2 can be used for data transfer to/from microSD card.
-SD clock signal is already connected to SCK2.
-Signal SDO2 can be programmed to connect to pin RD7 for data output (SD_CMD).
-Unfortunately, there is no way to connect pin RG8 (SD_DATA0) to signal SDI2.
-
-A proposed solution for SDI2 is to use pin RG7 instead,
-and join RG7 with RG8 on PICtail connector using a jumper wire
-(connect pins 8 and 9).  Pin RG7 is used as Wi-Fi Serial Data Out,
-so we cannot access both Wi-Fi and SD card at the same time.
 
 ## Ethernet
 
