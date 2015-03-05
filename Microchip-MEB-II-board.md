@@ -11,7 +11,7 @@ Features of MZ Starter Kit:
  * HI-speed USB 2.0 port with host/device/dual OTG role
  * USB 2.0 OTG controller with USB and micro-USB connectors
  * Ethernet port 10/100Base-T
- * [SMSC LAN8740A PHY daughter board](http://www.microchip.com/wwwproducts/Devices.aspx?product=LAN8740A)
+ * [SMSC LAN8740A PHY daughter board](http://www.microchip.com/wwwproducts/Devices.aspx?product=LAN8740A) (Alternatives: [LAN8720](http://www.microchip.com/Developmenttools/ProductDetails.aspx?PartNO=AC320004-3), [IP101G](http://www.microchip.com/Developmenttools/ProductDetails.aspx?PartNO=AC320004-2), [LAN9303](http://www.microchip.com/Developmenttools/ProductDetails.aspx?PartNO=AC320004-4))
  * On-board oscillator 24 MHz
  * Three user LEDs
  * Three user buttons
