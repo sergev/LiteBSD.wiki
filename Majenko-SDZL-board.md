@@ -64,6 +64,8 @@ LED         | RE7   |   23   |  24-SCK  | RG6   | SCK2
 
 Any 3.3V-compliant USB-to-TTL module can be used to connect to serial UART port.
 
+![WiFire](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/majenko-sdzl-with-usb-serial.jpg)
+
 UART module | SDZL | PIC32 | Description
 ------------|------|-------|-------------
   RXD       | A8   | RB6   | U2TX
