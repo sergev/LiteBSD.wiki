@@ -78,3 +78,63 @@ RG6   | SDO6                                     | 11      | microSD clock
 RG7   | SDI2, SDI4, SDO1, SDO2, SDO3, SDO4, SDO5 | 7, 8    | Wi-Fi serial data out
 RG8   | SDI1, SDI3, SDI5, SDO1, SDO2, SDO3, SDO5 | 9       | microSD data 0
 RG9   | SDI6, SDO4, SDO6                         |         | EBI-SRAM address 2
+
+## How to select SPI on SDZL board
+
+PIC32MZ in 64-pin package has only SPI1-SPI4 ports available.
+
+Signal | PIC32 | Function                           | Other
+-------|-------|------------------------------------|----------
+ 0     | RF4   | SDI1, SDI3, SDO1, SDO2, SDO3       | SDA5
+ 1     | RF5   | SDI2, SDI4, SDO1, SDO2, SDO3, SDO4 | SCL5
+ 3     | RD10  | SDI1, SDI3, SDO1, SDO2, SDO3       | SCK4, SCL1
+ 4     | RD11  | SDI2, SDI4, SDO1, SDO2, SDO3, SDO4 |
+ 5     | RD0   | SDO4                               |
+ 6     | RC13  | SDI2, SDI4, SDO1, SDO2, SDO3, SDO4 | SOSCI
+ 7     | RC14  | SDI1, SDI3, SDO1, SDO2, SDO3       | SOSCO
+ 8     | RD1   | SDO4                               | SCK1
+ 9     | RD2   | SDI1, SDI3, SDO1, SDO2, SDO3       | SDA3
+ 10    | RD3   | SDI2, SDI4, SDO1, SDO2, SDO3, SDO4 | SCL3
+ 12    | RD5   | SDO4                               |
+ 13    | RB5   | SDI1, SDI3, SDO1, SDO2, SDO3       | PROG button
+ 14    | RF0   | SDI2, SDI4, SDO1, SDO2, SDO3, SDO4 |
+ 15    | RF1   | SDI1, SDI3, SDO1, SDO2, SDO3       |
+ 21    | RE5   | SDI2, SDI4, SDO1, SDO2, SDO3, SDO4 |
+ 25    | RG7   | SDI2, SDI4, SDO1, SDO2, SDO3, SDO4 | SD_DI
+ 26    | RG8   | SDI1, SDI3, SDO1, SDO2, SDO3       | SD_DO
+ 27    | RG9   | SDO4                               | SD_CS
+ A1    | RB14  | SDO4                               | SCK3
+ A5    | RB10  | SDI1, SDI3, SDO1, SDO2, SDO3       | TMS
+ A6    | RB9   | SDI1, SDI3, SDO1, SDO2, SDO3       |
+ A8    | RB6   | SDO4                               | PGEC2
+ A11   | RB1   | SDI2, SDI4, SDO1, SDO2, SDO3, SDO4 | PGEC1
+ A12   | RB2   | SDO4                               |
+ A13   | RB3   | SDI2, SDI4, SDO1, SDO2, SDO3, SDO4 |
+
+SD card is attached to port SPI2, so if we don't want to interfere,
+we have the following choice:
+
+Signal | PIC32 | SPI1       | SPI3       | SPI4       | Other
+-------|-------|------------|------------|------------|----------
+ 0     | RF4   | SDI1, SDO1 | SDI3, SDO3 |            | SDA5
+ 1     | RF5   | SDO1       | SDO3       | SDI4, SDO4 | SCL5
+ 3     | RD10  | SDI1, SDO1 | SDI3, SDO3 | SCK4       | SCL1
+ 4     | RD11  | SDO1       | SDO3       | SDI4, SDO4 |
+ 5     | RD0   |            |            | SDO4       |
+ 6     | RC13  | SDO1       | SDO3       | SDI4, SDO4 | SOSCI
+ 7     | RC14  | SDI1, SDO1 | SDI3, SDO3 |            | SOSCO
+ 8     | RD1   | SCK1       |            | SDO4       |
+ 9     | RD2   | SDI1, SDO1 | SDI3, SDO3 |            | SDA3
+ 10    | RD3   | SDO1       | SDO3       | SDI4, SDO4 | SCL3
+ 12    | RD5   |            |            | SDO4       |
+ 13    | RB5   | SDI1, SDO1 | SDI3, SDO3 |            | PROG button
+ 14    | RF0   | SDO1       | SDO3       | SDI4, SDO4 |
+ 15    | RF1   | SDI1, SDO1 | SDI3, SDO3 |            |
+ 21    | RE5   | SDO1       | SDO3       | SDI4, SDO4 |
+ A1    | RB14  |            | SCK3       | SDO4       |
+ A5    | RB10  | SDI1, SDO1 | SDI3, SDO3 |            | TMS
+ A6    | RB9   | SDI1, SDO1 | SDI3, SDO3 |            |
+ A8    | RB6   |            |            | SDO4       | PGEC2
+ A11   | RB1   | SDO1       | SDO3       | SDI4, SDO4 | PGEC1
+ A12   | RB2   |            |            | SDO4       |
+ A13   | RB3   | SDO1       | SDO3       | SDI4, SDO4 |
