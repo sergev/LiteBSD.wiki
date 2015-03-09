@@ -59,3 +59,37 @@ SDI1        | RF1   |   15   |  A10     | RB0   | PGED1
             | RE6   |   22   |  25-SDI  | RG7   | SDI2, SDA4
 LED         | RE7   |   23   |  24-SCK  | RG6   | SCK2
             |       |  GND   |  GND     |       |
+
+# UART module
+
+Any 3.3V-compliant USB-to-TTL module can be used to connect to serial UART port.
+
+UART module | SDZL | PIC32 | Description
+------------|------|-------|-------------
+  RXD       | A8   | RB6   | U2TX
+  TXD       | A9   | RB7   | U2RX
+  GND       | GND  | ---   | Ground
+  5V        | 5V   | ---   | Power Supply
+
+# Ethernet module
+
+The [Digilent PmodNIC100 module](https://www.digilentinc.com/Products/Detail.cfm?NavPath=2,401,1003&Prod=PMOD-NIC100)
+([manual](https://www.digilentinc.com/Data/Products/PMOD-NIC100/PmodNIC100_rm_RevA.pdf),
+[schematics](https://www.digilentinc.com/Data/Products/PMOD-NIC100/PmodNIC100_sch.pdf))
+can add Ethernet functionality to SDZL board. It features the
+[Microchip ENC424J600 Stand-Alone Ethernet Controller](http://www.microchip.com/wwwproducts/Devices.aspx?dDocName=en542414&redirects=ENC424J600)
+([data sheet](http://ww1.microchip.com/downloads/en/DeviceDoc/39935c.pdf)).
+
+![PmodNIC100](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/pmodnic100.jpg)
+
+Proposed connection:
+
+PmodNIC100 | Name       | SDZL | PIC32 | Description
+-----------|------------|------|-------|-------------
+  1        | SS1        | 11   | RD4   | Slave Select
+  2        | SDO1       | 14   | RF0   | Master out/Slave in Data
+  3        | SDI1       | 15   | RF1   | Master in/Slave out Data
+  4        | SCK1       | 8    | RD1   | Serial Clock
+  5, 11    | GND        | GND  | ---   | Ground
+  6, 12    | 3V3        | 3V3  | ---   | Power Supply
+  7        | /INT       | 12   | RD5   | Interrupt Signal
