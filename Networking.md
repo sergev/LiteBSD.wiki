@@ -128,5 +128,38 @@ passwd: done
 
 Now you can connect from remote machine via FTP:
 ```
-TODO
+$ ftp 20.2.2.1
+Connected to 20.2.2.1 (20.2.2.1).
+220- 
+220- myname.my.domain -- Ftp server.
+220- 
+220 bsd.net FTP server (Version 6.00) ready.
+Name (20.2.2.1:sergev): ken
+331 Password required for ken.
+Password:
+230- No directory! Logging in with home=/
+230- 4.4BSD-Lite UNIX #1: Fri Apr 01 00:00:00 PDT 1994
+230- 
+230- Welcome to 4.4BSD-Lite!
+230- 
+230 User ken logged in.
+Remote system type is UNKNOWN.
+ftp> dir
+227 Entering Passive Mode (20,2,2,1,4,1)
+150 Opening ASCII mode data connection for '/bin/ls'.
+total 96
+-rw-rw-r--  1 root  wheel   684 Mar  2 11:45 .cshrc
+-rw-rw-r--  1 root  wheel   286 Mar  2 11:45 .profile
+-rw-rw-r--  1 root  wheel  3425 Mar  2 11:45 COPYRIGHT
+drwxrwxr-x  2 root  wheel   512 Mar  2 12:11 bin
+drwxrwxr-x  3 root  wheel  1536 Mar  2 12:11 dev
+drwxrwxr-x  3 root  wheel  1024 Mar  2 12:21 etc
+drwxrwxr-x  2 root  wheel   512 Mar  2 12:11 home
+drwxrwxr-x  2 root  wheel   512 Mar  2 12:26 root
+drwxrwxr-x  2 root  wheel  1024 Mar  2 12:11 sbin
+drwxrwxrwt  2 root  wheel   512 Mar  2 12:20 tmp
+drwxrwxr-x  9 root  wheel   512 Mar  2 12:11 usr
+drwxrwxr-x  7 root  wheel   512 Mar  2 12:11 var
+226 Transfer complete.
+ftp> _
 ```
