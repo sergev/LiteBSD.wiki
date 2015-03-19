@@ -1,5 +1,7 @@
 LiteBSD has a full network support implemented, including a TCP/IP stack and NFS network filesystem, as inherited from 4.4BSD.
 
+### Boards with Ethernet port
+
 [Microchip MEB-II board](Microchip MEB II board) can be used as a development platform for Ethernet applications. The kernel configuration file [MEBII.pic32](https://github.com/sergev/LiteBSD/blob/master/sys/mips/conf/MEBII.pic32) enables the driver for internal pic32mz Ethernet controller: 
 
     controller      en0                     # Ethernet controller
@@ -19,6 +21,8 @@ en0: link up, 100Mbps, full duplex
 . . .
 ```
 
+### Startup and configuration
+
 When Ethernet interface en0 is present in the kernel, the startup script /etc/netstart activates it with predefined IP address 20.2.2.1:
 ```
 if ifconfig en0 >/dev/null 2>&1; then
@@ -26,3 +30,16 @@ if ifconfig en0 >/dev/null 2>&1; then
 fi
 ```
 You can modify the address or the script to match your desired configuration.
+
+In case your network is properly configured and Ethernet cable attached, you can test it with ping utility:
+```
+# ping 20.2.2.2
+PING 20.2.2.2 (20.2.2.2): 56 data bytes
+64 bytes from 20.2.2.2: icmp_seq=0 ttl=64 time=1.082 ms
+64 bytes from 20.2.2.2: icmp_seq=1 ttl=64 time=0.554 ms
+64 bytes from 20.2.2.2: icmp_seq=2 ttl=64 time=0.559 ms
+^C
+--- 20.2.2.2 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.554/0.731/1.082 ms
+```
