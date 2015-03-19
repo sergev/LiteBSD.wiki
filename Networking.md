@@ -163,3 +163,13 @@ drwxrwxr-x  7 root  wheel   512 Mar  2 12:11 var
 226 Transfer complete.
 ftp> _
 ```
+
+You can also make outgoing FTP connections (still buggy!):
+```
+# ftp 20.2.2.2
+Connected to 20.2.2.2.
+220 (vsFTPd 2.2.2)
+Name (20.2.2.2:root): sergev
+331 Please specify the password.
+Password: ******
+```
