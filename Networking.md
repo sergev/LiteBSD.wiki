@@ -176,7 +176,7 @@ Password: ******
 
 ### Application development
 
-TCP/IP protocol and socket API were originally designed at Berkeley, and LiteBSD inherits the most authentic implementation of the networking stack. The classic book ["UNIX Network Programming" Volume 1](http://www.amazon.com/UNIX-Network-Programming-Richard-Stevens/dp/0139498761) by W. Richard Stevens is the best guide on network programming.
+TCP/IP protocol and socket API were originally designed at Berkeley, and LiteBSD inherits the most authentic implementation of the networking stack. The classic book ["UNIX Network Programming" Volume 1](http://www.amazon.com/UNIX-Network-Programming-Richard-Stevens/dp/0139498761) by W. Richard Stevens is the best guide on network programming. Examples from this book are [available on GitHub](https://github.com/sergev/Unix-Network-Programming-1st-Edition). 
 
 You can find the following articles useful as well:
 * [An Introductory 4.4BSD Interprocess Communication Tutorial](https://github.com/sergev/4.4BSD-Lite2/blob/master/usr/share/doc/psd/20.ipctut.pdf?raw=true)
