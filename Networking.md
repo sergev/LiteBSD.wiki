@@ -6,7 +6,7 @@ LiteBSD has a full network support implemented, including a TCP/IP stack and NFS
     pseudo-device   ether                   # generic Ethernet protocol
 
 Supported PHY transceivers currently include SMSC LAN8720A and SMSC LAN8740A. On kernel startup, the connected PHY is automatically detected:
-
+```
     4.4BSD-Lite build 0 compiled 2015-03-18
         sergev@ubuntu-sergev:LiteBSD/sys/compile/MEBII.pic32
     cpu: PIC32MZ2048ECH144 rev A4, 200 MHz
@@ -32,3 +32,4 @@ Supported PHY transceivers currently include SMSC LAN8720A and SMSC LAN8740A. On
     /dev/rsd0a: file system is clean; not checking
     starting network
     __en0: link up, 100Mbps, full duplex__
+```
