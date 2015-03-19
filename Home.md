@@ -11,6 +11,7 @@ Technical docs:
   * [How to build a kernel and SD card image](Build)
   * [Utilities for system statistics](Utilities for system statistics)
   * [UART pins on PIC32MZ microcontroller](PIC32MZ UART pins)
+  * [SPI pins on PIC32MZ microcontroller](PIC32MZ SPI pins)
   * [Memory map of PIC32MZ microcontroller](PIC32MZ memory map)
   * [Interrupt priority levels](Interrupt-priority-levels)
   * [Table of system calls](Syscalls)
