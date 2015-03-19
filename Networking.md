@@ -173,3 +173,13 @@ Name (20.2.2.2:root): sergev
 331 Please specify the password.
 Password: ******
 ```
+
+### Application development
+
+TCP/IP protocol and socket API were originally designed at Berkeley, and LiteBSD inherits the most authentic implementation of the networking stack. The classic book "[UNIX Network Programming](http://www.amazon.com/UNIX-Network-Programming-Richard-Stevens/dp/0139498761)" Volume 1 by W. Richard Stevens is the best guide on network programming.
+
+You can find the following articles useful as well:
+* [An Introductory 4.4BSD Interprocess Communication Tutorial](https://github.com/sergev/4.4BSD-Lite2/blob/master/usr/share/doc/psd/20.ipctut.pdf?raw=true)
+* [An Advanced 4.4BSD Interprocess Communication Tutorial](https://github.com/sergev/4.4BSD-Lite2/blob/master/usr/share/doc/psd/21.ipc.pdf?raw=true)
+* [Introduction to Socket Programming](http://alumni.cs.ucr.edu/~ecegelal/TAw/socketTCP.pdf)
+* [Introduction to Sockets Programming in C using TCP/IP](http://www.csd.uoc.gr/~hy556/material/tutorials/cs556-3rd-tutorial.pdf)
