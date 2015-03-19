@@ -55,6 +55,16 @@ PING 20.2.2.2 (20.2.2.2): 56 data bytes
 round-trip min/avg/max = 0.554/0.731/1.082 ms
 ```
 
+Use netstat utility to view the network interface statistics:
+```
+# netstat -i
+Name  Mtu   Network     Address            Ipkts Ierrs    Opkts Oerrs  Coll
+en0   1500  <Link>      0.1e.c0.cb.28.35     221     0      233     0     0
+en0   1500  20          20.2.2.1             221     0      233     0     0
+lo0   1536  <Link>                            26     0       26     0     0
+lo0   1536  your-net    localhost             26     0       26     0     0
+```
+
 ### Telnet service
 
 You can make outgoing or incoming connections using Telnet protocol. An example of incoming connection from remote Linux workstation:
