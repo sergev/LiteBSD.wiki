@@ -29,7 +29,18 @@ if ifconfig en0 >/dev/null 2>&1; then
     ifconfig en0 inet 20.2.2.1
 fi
 ```
-You can modify the address or the script to match your desired configuration.
+You can modify the address or the script to match your desired configuration. By default, the following services are activated. See [file /etc/inetd.conf](https://github.com/sergev/LiteBSD/blob/master/etc/inetd.conf) for details.
+
+Service | Port    | Application
+--------|---------|--------------------
+biff    | udp 512 | /usr/libexec/comsat 
+exec    | tcp 512 | /usr/libexec/rexecd 
+finger  | tcp 79  | /usr/libexec/fingerd
+ftp     | tcp 21  | /usr/libexec/ftpd   
+login   | tcp 513 | /usr/libexec/rlogind
+ntalk   | udp 518 | /usr/libexec/ntalkd 
+shell   | tcp 514 | /usr/libexec/rshd   
+telnet  | tcp 23  | /usr/libexec/telnetd
 
 In case your network is properly configured and Ethernet cable attached, you can test it with ping utility:
 ```
@@ -43,3 +54,6 @@ PING 20.2.2.2 (20.2.2.2): 56 data bytes
 3 packets transmitted, 3 packets received, 0% packet loss
 round-trip min/avg/max = 0.554/0.731/1.082 ms
 ```
+
+### Telnet service
+
