@@ -11,6 +11,7 @@ Supported boards:
   * [Majenko SDZL board](Majenko SDZL board)
 
 Technical docs:
+  * [Networking](Networking)
   * [Utilities for system statistics](Utilities for system statistics)
   * [UART pins on PIC32MZ microcontroller](PIC32MZ UART pins)
   * [SPI pins on PIC32MZ microcontroller](PIC32MZ SPI pins)
