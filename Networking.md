@@ -29,7 +29,7 @@ if ifconfig en0 >/dev/null 2>&1; then
     ifconfig en0 inet 20.2.2.1
 fi
 ```
-You can modify the address or the script to match your desired configuration. By default, the following services are activated. See [file /etc/inetd.conf](https://github.com/sergev/LiteBSD/blob/master/etc/inetd.conf) for details.
+You can modify the IP address or the whole script to match your desired configuration. By default, the following services are activated. See [file /etc/inetd.conf](https://github.com/sergev/LiteBSD/blob/master/etc/inetd.conf) for details.
 
 Service | Port    | Application
 --------|---------|--------------------
@@ -57,3 +57,12 @@ round-trip min/avg/max = 0.554/0.731/1.082 ms
 
 ### Telnet service
 
+You can make outgoing or incoming connections using Telnet protocol. An example of incoming connection from remote Linux workstation:
+```
+TODO
+```
+
+Outgoing connection:
+```
+TODO
+```
