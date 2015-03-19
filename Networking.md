@@ -18,3 +18,11 @@ starting network
 en0: link up, 100Mbps, full duplex
 . . .
 ```
+
+When Ethernet interface en0 is present in the kernel, the startup script /etc/netstart activates it with predefined IP address 20.2.2.1:
+```
+if ifconfig en0 >/dev/null 2>&1; then
+    ifconfig en0 inet 20.2.2.1
+fi
+```
+You can modify the address or the script to match your desired configuration.
