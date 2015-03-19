@@ -59,7 +59,37 @@ round-trip min/avg/max = 0.554/0.731/1.082 ms
 
 You can make outgoing or incoming connections using Telnet protocol. An example of incoming connection from remote Linux workstation:
 ```
-TODO
+$ telnet 20.2.2.1
+Trying 20.2.2.1...
+Connected to 20.2.2.1.
+Escape character is '^]'.
+
+
+4.4BSD-Lite (bsd.net) (ttyp0)
+
+login: root
+Last login: Mon Mar  2 13:27:31 on console
+Copyright (c) 1980, 1983, 1986, 1988, 1990, 1991, 1993, 1994
+        The Regents of the University of California.   All rights reserved.
+
+4.4BSD-Lite UNIX #1: Fri Apr 01 00:00:00 PDT 1994
+
+Welcome to 4.4BSD-Lite!
+
+erase ^H, kill ^U, intr ^C status ^T
+Don't login as root, use the su command.
+# ps alx
+  UID   PID  PPID CPU PRI NI   VSZ  RSS WCHAN  STAT TT       TIME COMMAND
+    0     0     0   0 -18  0     0    0 schedu DLs  ??    0:00.08 (swapper)
+    0     1     0   1  10  0   168    0 wait   IWs  ??    0:00.26 /sbin/init
+    0     2     0  29 -18  0     0    0 -      RL   ??    0:02.97 (pagedaemon)
+    0    30     1   0  18  0    20    0 pause  Ss   ??    0:00.53 update
+    0    36     1   0   2  0   200    0 select SWs  ??    0:01.11 inetd
+    0    58    36   0   2  0   240    0 select S    ??    0:00.72 telnetd
+    0    59    58   4  10  0   244    4 wait   Ss   p0    0:01.18 -sh (sh)
+    0    61    59   1  28  0   204   92 -      R+   p0    0:00.11 (ps)
+    0    40     1   0   3  0   244    0 ttyin  IWs+  1    0:01.85 -sh (sh)
+# _
 ```
 
 Outgoing connection:
