@@ -92,7 +92,7 @@ Don't login as root, use the su command.
 # _
 ```
 
-Outgoing connection:
+Outgoing connection to remote Linux CentOS machine:
 ```
 # telnet 20.2.2.2
 Trying 20.2.2.2...
@@ -111,4 +111,22 @@ Linux
 logout
 Connection closed by foreign host.
 # _
+```
+
+### FTP service
+
+FTP service is enabled by default. User root is not allowed to use it, so to try it, you need to create a user, or setup a password for one of predefined users, like "ken":
+```
+# passwd ken
+Changing local password for ken.
+New password: ****
+Retype new password: ****
+passwd: rebuilding the database...
+passwd: done
+# _
+```
+
+Now you can connect from remote machine via FTP:
+```
+TODO
 ```
