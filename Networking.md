@@ -105,9 +105,9 @@ Kernel 2.6.32-431.20.3.el6.x86_64 on an x86_64
 login: sergev
 Password: 
 Last login: Wed Mar 18 17:29:24 from 20.2.2.1
-(centos-sergev) ~ $ uname
+(centos)$ uname
 Linux
-(centos-sergev) ~ $ exit
+(centos)$ exit
 logout
 Connection closed by foreign host.
 # _
