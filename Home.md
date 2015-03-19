@@ -2,13 +2,15 @@ LiteBSD is variant of 4.4BSD operating system for microcontrollers. Currently, o
 
 PIC32MZ is a MIPS32 processor with MMU with paging support, and 512kbytes of on-chip RAM. These resources are enough to run 4.4BSD.
 
+Installation:
+  * [How to build a kernel and SD card image](Build)
+
 Supported boards:
   * [chipKIT WiFire board](chipKIT WiFire board)
   * [Microchip Multimedia Expansion Board II](Microchip MEB II board)
   * [Majenko SDZL board](Majenko SDZL board)
 
 Technical docs:
-  * [How to build a kernel and SD card image](Build)
   * [Utilities for system statistics](Utilities for system statistics)
   * [UART pins on PIC32MZ microcontroller](PIC32MZ UART pins)
   * [SPI pins on PIC32MZ microcontroller](PIC32MZ SPI pins)
