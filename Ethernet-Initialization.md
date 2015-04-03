@@ -198,8 +198,8 @@ MAC using these steps:
 
  n) To transmit an Ethernet message:
 
-*   Ensure that the message has the proper format according the
-    Ethernet Frame specifications.
+    *   Ensure that the message has the proper format according the
+        Ethernet Frame specifications.
 
 *   Update the necessary number of TX descriptors, starting with
     the Head of the list, by setting the DATA_BUFFER_ADDRESS as the
@@ -217,10 +217,10 @@ MAC using these steps:
 *   Use SOP and EOP to specify that the message uses one or more
     TX descriptors.
 
- o) To enable the transmission of the message, set the TXRTS bit
+o) To enable the transmission of the message, set the TXRTS bit
     (ETHCON1<9>).
 
- p) Inspect the list of TX descriptors to check if the EOWN bit
+p) Inspect the list of TX descriptors to check if the EOWN bit
     is cleared. If it is cleared, this descriptor is under software
     control and the message is transmitted. Use TSV to check the
     transmission result.
