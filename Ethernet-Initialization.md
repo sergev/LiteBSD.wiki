@@ -6,7 +6,7 @@ To initialize the Ethernet Controller to receive and transmit
 Ethernet messages, perform these steps:
 
 
-## 1. Ethernet Controller Initialization:
+## 1. Ethernet Controller Initialization
 
  a) Disable Ethernet interrupts in the EVIC register by clearing
     the Ethernet Controller IE bit, ETHIE (IEC1<28>).
@@ -28,7 +28,7 @@ Ethernet messages, perform these steps:
     ETHRXST registers.
 
 
-## 2. MAC Initialization:
+## 2. MAC Initialization
 
  a) Reset the MAC using the SOFTRESET bit (EMAC1CFG1<15>), or
     individually reset the modules by setting the Reset MCS/RX bit,
@@ -63,7 +63,7 @@ Ethernet messages, perform these steps:
        clock.
 
 
-## 3. PHY Initialization:
+## 3. PHY Initialization
 
 This depends on the actual external PHY used. All PHYs should
 implement the basic register set as specified in Table 22-6 of
@@ -106,7 +106,7 @@ these steps according to the vendor specific PHY data sheet:
     Register 0 and possibly some vendor-specific registers).
 
 
-## 4. MAC Configuration:
+## 4. MAC Configuration
 
 When the Duplex and Speed settings are available, configure the
 MAC using these steps:
@@ -136,7 +136,7 @@ MAC using these steps:
     Reset from the factory preprogrammed station address).
 
 
-## 5. Continue the Ethernet Controller initialization:
+## 5. Continue the Ethernet Controller initialization
 
  a) If you want to turn on the Flow Control, update the value of
     the PTV<15:0> bits (ETHCON1<31:16>).
