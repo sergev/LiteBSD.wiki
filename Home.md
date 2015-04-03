@@ -17,6 +17,7 @@ Technical docs:
   * [SPI pins on PIC32MZ microcontroller](PIC32MZ SPI pins)
   * [Memory map of PIC32MZ microcontroller](PIC32MZ memory map)
   * [Interrupt priority levels](Interrupt-priority-levels)
+  * [Ethernet Initialization](Ethernet-Initialization)
   * [Table of system calls](Syscalls)
   * [Table of software signals](Signals)
   * [libkvm Library](kvm Library)
