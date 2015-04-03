@@ -48,14 +48,14 @@ Ethernet messages, perform these steps:
 
  e) Initialize the MIIM interface:
 
-     i. If the RMII operation is selected, Reset the RMII module by
+    *   If the RMII operation is selected, Reset the RMII module by
         using the RESETRMII bit (EMAC1SUPP<11>) and set proper speed in
         the SPEEDRMII bit (EMAC1SUPP<8>).
 
-    ii. Issue an MIIM block reset, by setting and then clearing the
+    *   Issue an MIIM block reset, by setting and then clearing the
         Test Reset MII Management bit, RESETMGMT (EMAC1MCFG<15>).
 
-   iii. Select a proper divider in the CLKSEL<3:0> bits
+    *   Select a proper divider in the CLKSEL<3:0> bits
         (EMAC1MCFG<5:2>) for the MIIM PHY communication based on the
         system running clock frequency and the external PHY supported
         clock.
