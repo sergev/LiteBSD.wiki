@@ -48,17 +48,17 @@ Ethernet messages, perform these steps:
 
  e) Initialize the MIIM interface:
 
-*   If the RMII operation is selected, Reset the RMII module by
-    using the RESETRMII bit (EMAC1SUPP<11>) and set proper speed in
-    the SPEEDRMII bit (EMAC1SUPP<8>).
+   *   If the RMII operation is selected, Reset the RMII module by
+       using the RESETRMII bit (EMAC1SUPP<11>) and set proper speed in
+       the SPEEDRMII bit (EMAC1SUPP<8>).
 
-*   Issue an MIIM block reset, by setting and then clearing the
-    Test Reset MII Management bit, RESETMGMT (EMAC1MCFG<15>).
+   *   Issue an MIIM block reset, by setting and then clearing the
+       Test Reset MII Management bit, RESETMGMT (EMAC1MCFG<15>).
 
-*   Select a proper divider in the CLKSEL<3:0> bits
-    (EMAC1MCFG<5:2>) for the MIIM PHY communication based on the
-    system running clock frequency and the external PHY supported
-    clock.
+   *   Select a proper divider in the CLKSEL<3:0> bits
+       (EMAC1MCFG<5:2>) for the MIIM PHY communication based on the
+       system running clock frequency and the external PHY supported
+       clock.
 
 
 ## 3. PHY Initialization:
@@ -201,21 +201,21 @@ MAC using these steps:
    *   Ensure that the message has the proper format according the
        Ethernet Frame specifications.
 
-*   Update the necessary number of TX descriptors, starting with
-    the Head of the list, by setting the DATA_BUFFER_ADDRESS as the
-    physical address of the corresponding buffer in the message to
-    be transmitted.
+   *   Update the necessary number of TX descriptors, starting with
+       the Head of the list, by setting the DATA_BUFFER_ADDRESS as the
+       physical address of the corresponding buffer in the message to
+       be transmitted.
 
-*   Note that large packet fragmentation has an impact on the
-    performance.
+   *   Note that large packet fragmentation has an impact on the
+       performance.
 
-*   Update the BYTE_COUNT value for each descriptor with the
-    number of bytes contained in each buffer.
+   *   Update the BYTE_COUNT value for each descriptor with the
+       number of bytes contained in each buffer.
 
-*   Set EOWN = 1 for each descriptor that belongs to the packet.
+   *   Set EOWN = 1 for each descriptor that belongs to the packet.
 
-*   Use SOP and EOP to specify that the message uses one or more
-    TX descriptors.
+   *   Use SOP and EOP to specify that the message uses one or more
+       TX descriptors.
 
 o) To enable the transmission of the message, set the TXRTS bit
     (ETHCON1<9>).
