@@ -1,5 +1,7 @@
 # Ethernet Initialization Sequence
 
+(From Microchip PIC32 Family Reference Manual, Section 35: Ethernet Controller)
+
 To initialize the Ethernet Controller to receive and transmit
 Ethernet messages, perform these steps:
 
