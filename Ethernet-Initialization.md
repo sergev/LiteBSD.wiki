@@ -198,8 +198,8 @@ MAC using these steps:
 
  n) To transmit an Ethernet message:
 
-    *   Ensure that the message has the proper format according the
-        Ethernet Frame specifications.
+   *   Ensure that the message has the proper format according the
+       Ethernet Frame specifications.
 
 *   Update the necessary number of TX descriptors, starting with
     the Head of the list, by setting the DATA_BUFFER_ADDRESS as the
