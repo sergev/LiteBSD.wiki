@@ -179,12 +179,12 @@ You can use any of /dev/portX or /dev/confX devices, it ir irrelevant which one 
 
 The generic interface is:
 ```
-#include <fcntl.h>
-#include <sys/gpio.h>
-...
-int fd = open("/dev/porta", O_RDWR);
+    #include <fcntl.h>
+    #include <sys/gpio.h>
+    ...
+    int fd = open("/dev/porta", O_RDWR);
 
-ioctl(fd, port_ident | operation, pinmask);
+    ioctl(fd, port_ident | operation, pinmask);
 ```
 
 Port identifier is:
@@ -214,8 +214,31 @@ Operation is one or multiple of:
 
 Pins are specified as bitmask: bit 0 corresponds to pin 0, bit 1 - pin 1 etc.
 
-Several operations can be combined in one call.
+A few examples:
+```
+    // Configure pins RA1, RA2 and RC15 as outputs
+    ioctl(fd, GPIO_PORTA | GPIO_CONFOUT, 1<<1 | 1<<2);
+    ioctl(fd, GPIO_PORTC | GPIO_CONFOUT, 1<<15);
+
+    // Configure pins RB0-RB3 and RD0-RD15 as inputs
+    ioctl(fd, GPIO_PORTB | GPIO_CONFIN, 0x000f);
+    ioctl(fd, GPIO_PORTD | GPIO_CONFIN, 0xffff);
+
+    // Set pins RA1 and RC15 high
+    ioctl(fd, GPIO_PORTA | GPIO_SET, 1<<1);
+    ioctl(fd, GPIO_PORTC | GPIO_SET, 1<<15);
+
+    // Set pin RA2 low
+    ioctl(fd, GPIO_PORTA | GPIO_CLEAR, 1<<2);
+
+    // Get values of ports B and D
+    portb = ioctl(fd, GPIO_PORTB | GPIO_POLL, 0);
+    portd = ioctl(fd, GPIO_PORTD | GPIO_POLL, 0);
+
+```
+
+Several operations for the same port can be combined in a single call.
 For example, to toggle pin A2 high then low, and get value of all PORTA pins:
 ```
-val = ioctl(fd, GPIO_PORTA | GPIO_SET | GPIO_CLEAR | GPIO_POLL, 1 << 3);
+    val = ioctl(fd, GPIO_PORTA | GPIO_SET | GPIO_CLEAR | GPIO_POLL, 1 << 3);
 ```
