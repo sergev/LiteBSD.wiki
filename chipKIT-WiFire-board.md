@@ -72,7 +72,7 @@ SCL4     | RG8  (12) | 19/A5  | 25/A11 | RB0  (25) |
 ### Peripheral control
 Signal | PIC32     | Function
 -------|-----------|---------
-  13   | RG6  (10) | LED1
+  13   | RG6  (10) | LED1, SCK2
   43   | RD4  (81) | LED2
   44   | RB11 (35) | LED3
   45   | RG15 (1)  | LED4
