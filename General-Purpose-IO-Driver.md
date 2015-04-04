@@ -180,7 +180,7 @@ You can use any of /dev/portX or /dev/confX devices, it ir irrelevant which one 
 The generic interface is:
 ```
     #include <fcntl.h>
-    #include <sys/gpio.h>
+    #include <machine/gpio.h>
     ...
     int fd = open("/dev/porta", O_RDWR);
 
