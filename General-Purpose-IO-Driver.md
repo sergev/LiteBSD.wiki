@@ -240,5 +240,5 @@ A few examples:
 Several operations for the same port can be combined in a single call.
 For example, to toggle pin A2 high then low, and get value of all PORTA pins:
 ```
-    val = ioctl(fd, GPIO_PORTA | GPIO_SET | GPIO_CLEAR | GPIO_POLL, 1 << 3);
+val = ioctl(fd, GPIO_PORTA | GPIO_SET | GPIO_CLEAR | GPIO_POLL, 1 << 3);
 ```
