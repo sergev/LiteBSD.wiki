@@ -151,6 +151,7 @@ The arguments consist of a list of actions. Option -v enables verbose mode:
 
 Parameter "port" is a single pin name, or list of pin names, or a port name:
 
+ Port    | Description
 ---------|------------
  a0      | single pin
  b3-7,11 | list of pins
@@ -200,6 +201,7 @@ Port identifier is:
 
 Operation is one or multiple of:
 
+ Operation    | Description
 --------------|-----------------------------------
  GPIO_CONFIN  | configure pins as input
  GPIO_CONFOUT | configure pins as output
