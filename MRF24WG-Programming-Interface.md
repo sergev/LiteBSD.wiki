@@ -1,0 +1,96 @@
+# MRF24WG Programing Interface
+
+![MRF24WG](http://www.microchip.com/_images/ics/small-MRF24WG0MA-MODULE-36.png)
+
+[MRF24WG0MA](http://www.microchip.com/wwwproducts/Devices.aspx?product=MRF24WG0MA)
+is an Wi-Fi transceiver module from Microchip. Unfortunately, the programming interface
+is not documented in the datasheet. All the below information had been extracted
+from the opensource Digilent library [deIPcK](https://github.com/sergev/deIPcK).
+
+
+## SPI Interface
+
+MRF24WG0MA is connected to the host microcontroller via SPI interface,
+with /CS and /INT signals. The SPI SCK frequency can be up to 25 MHz.
+Data is clocked in on the first rising edge of the clock after /CS is asserted.
+Data is placed on the bus MSB first.
+
+SPI transactions consist of address byte and one or more data bytes.
+
+Write 8-bit register:
+```
+    ___                                                                   __
+/CS    \_________________________________________________________________/
+           _   _   _   _   _   _   _   _   _   _   _   _   _   _   _   _
+SCK ______/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \___
+    ____         ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___
+SI  ____\_______/___X___X___X___X___X___X___X___X___X___X___X___X___X___X___
+          0   0   A   A   A   A   A   A   V   V   V   V   V   V   V   V
+```
+
+Read 8-bit register:
+```
+    ___                                                                   __
+/CS    \_________________________________________________________________/
+           _   _   _   _   _   _   _   _   _   _   _   _   _   _   _   _
+SCK ______/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \_/ \___
+    ____     _______ ___ ___ ___ ___ _______________________________________
+SI  ____\___/   \___X___X___X___X___X___/
+          0   1   A   A   A   A   A   A
+    ________________________________________ ___ ___ ___ ___ ___ ___ ___ ___
+SO                                      \___X___X___X___X___X___X___X___X___
+                                          V   V   V   V   V   V   V   V
+```
+
+Here value AAAAAA specify a 6-bit address of the register, and VVVVVVVV is
+a value. For 16-bit registers, the value contains 16 bits.
+
+
+## SPI Registers
+
+Register    | Address | Size   | Description
+------------|---------|--------|---------------
+INTR        |  0x01   | 8-bit  | 1st level interrupt flags
+MASK        |  0x02   | 8-bit  | 1st level interrupt mask
+RAW2_DATA   |  0x06   | 8-bit  | RAW2 data - mgmt rx
+RAW3_DATA   |  0x07   | 8-bit  | RAW3 data - mgmt tx
+RAW4_DATA   |  0x08   | 8-bit  | RAW4 data - scratch tx/rx
+RAW5_DATA   |  0x09   | 8-bit  | RAW5 data
+RAW4_CTRL0  |  0x0a   | 16-bit | RAW4 control0 - scratch tx/rx
+RAW4_CTRL1  |  0x0b   | 16-bit | RAW4 control1 - scratch tx/rx
+RAW4_INDEX  |  0x0c   | 16-bit | RAW4 index - scratch tx/rx
+RAW4_STATUS |  0x0d   | 16-bit | RAW4 status - scratch tx/rx
+RAW5_CTRL0  |  0x0e   | 16-bit | RAW5 control0
+RAW5_CTRL1  |  0x0f   | 16-bit | RAW5 control1
+MAILBOX0_HI |  0x10   | 16-bit | Mailbox0 upper half
+MAILBOX0_LO |  0x12   | 16-bit | Mailbox0 lower half
+RAW2_CTRL0  |  0x18   | 16-bit | RAW2 control0 - mgmt rx
+RAW2_CTRL1  |  0x19   | 16-bit | RAW2 control1 - mgmt rx
+RAW2_INDEX  |  0x1a   | 16-bit | RAW2 index - mgmt rx
+RAW2_STATUS |  0x1b   | 16-bit | RAW2 status - mgmt rx
+RAW3_CTRL0  |  0x1c   | 16-bit | RAW3 control0 - mgmt tx
+RAW3_CTRL1  |  0x1d   | 16-bit | RAW3 control0 - mgmt tx
+RAW3_INDEX  |  0x1e   | 16-bit | RAW3 index - mgmt tx
+RAW3_STATUS |  0x1f   | 16-bit | RAW3 status - mgmt tx
+RAW0_DATA   |  0x20   | 8-bit  | RAW0 data - data rx
+RAW1_DATA   |  0x21   | 8-bit  | RAW1 data - data tx
+RAW5_INDEX  |  0x22   | 16-bit | RAW5 index
+RAW5_STATUS |  0x23   | 16-bit | RAW5 status
+RAW0_CTRL0  |  0x25   | 16-bit | RAW0 control0 - data rx
+RAW0_CTRL1  |  0x26   | 16-bit | RAW0 control1 - data rx
+RAW0_INDEX  |  0x27   | 16-bit | RAW0 index - data rx
+RAW0_STATUS |  0x28   | 16-bit | RAW0 status - data rx
+RAW1_CTRL0  |  0x29   | 16-bit | RAW1 control0 - data tx
+RAW1_CTRL1  |  0x2a   | 16-bit | RAW1 control1 - data tx
+RAW1_INDEX  |  0x2b   | 16-bit | RAW1 index - data tx
+RAW1_STATUS |  0x2c   | 16-bit | RAW1 status - data tx
+INTR2       |  0x2d   | 16-bit | 2nd level interrupt flags
+MASK2       |  0x2e   | 16-bit | 2nd level interrupt mask
+WFIFO_BCNT0 |  0x2f   | 16-bit | Available write size for fifo 0 - data tx
+WFIFO_BCNT1 |  0x31   | 16-bit | Available write size for fifo 1 - mgmt tx
+RFIFO_BCNT0 |  0x33   | 16-bit | Number of bytes in read fifo 0 - data rx
+RFIFO_BCNT1 |  0x35   | 16-bit | Number of bytes in read fifo 1 - mgmt rx
+RESET       |  0x3c   | 16-bit | Reset and analog SPI
+PSPOLL      |  0x3d   | 16-bit | Control low power mode
+ADDR        |  0x3e   | 16-bit | Move the data window
+DATA        |  0x3f   | 16-bit | Read or write address-indexed register
