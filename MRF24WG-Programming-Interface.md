@@ -94,3 +94,15 @@ RESET       |  0x3c   | 16-bit | Reset and analog SPI
 PSPOLL      |  0x3d   | 16-bit | Control low power mode
 ADDR        |  0x3e   | 16-bit | Move the data window
 DATA        |  0x3f   | 16-bit | Read or write address-indexed register
+
+Registers ADDR and DATA allow indirect access to additional 16-bit registers:
+
+Register         | Address | Description
+-----------------|---------|-----------------------
+HW_STATUS        |  0x2a   | Hardware status, read only
+CONFIG_CONTROL0  |  0x2e   | Used to initiate Hard reset
+WAKE_CONTROL     |  0x2f   |
+SCRATCHPAD0      |  0x3d   | Scratchpad
+SCRATCHPAD1      |  0x3e   | Read to determine when low power is done
+PSPOLL_CONFIG    |  0x40   |
+XTAL_SETTLE_TIME |  0x41   |
