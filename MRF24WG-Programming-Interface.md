@@ -11,7 +11,7 @@ from the opensource Digilent library [deIPcK](https://github.com/sergev/deIPcK).
 ## SPI Interface
 
 MRF24WG0MA is connected to the host microcontroller via SPI interface,
-with /CS and /INT signals. The SPI SCK frequency can be up to 25 MHz.
+with /CS and /INT signals. According to [the datasheet](http://ww1.microchip.com/downloads/en/DeviceDoc/70686B.pdf). The SPI SCK frequency can be up to 25 MHz.
 Data is clocked in on the first rising edge of the clock after /CS is asserted.
 Data is placed on the bus MSB first.
 
