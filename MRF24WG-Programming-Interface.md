@@ -119,7 +119,7 @@ void     mrf_write_array(unsigned regno, const u_int8_t *src, unsigned nbytes);
 void     mrf_read_array(unsigned regno, u_int8_t *dest, unsigned nbytes);
 ```
 
-## Random Memory Access Registers
+## Random Access Window Registers
 
 Six groups of RAWxxx registers provide service for packet transfer of data and management messages:
 
