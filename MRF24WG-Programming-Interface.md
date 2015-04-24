@@ -181,3 +181,23 @@ void mrf_mgmt_send(u_int8_t *header, unsigned header_len,
 void mrf_mgmt_send_receive(u_int8_t *header, unsigned header_len,
         u_int8_t *reply, unsigned reply_len, unsigned offset);
 ```
+
+## Parameters
+
+GET_PARAM and SET_PARAM management messages provide access to the parameters of Wi-Fi transceiver.
+
+Parameter ID            | Mode | Size     | Value
+------------------------|------|----------|-------------------
+SYSTEM_VERSION          | R    | 2 bytes  | ROM and patch version numbers
+FACTORY_TX_POWER        | R    | 2 bytes  | Get max and min transmit power limits
+STAT_COUNTERS           | R    | 72 bytes | Get statistics counters
+MRF24WB0M               | W    | 1 byte   | 1 - enable MRF24WB0M mode
+REGIONAL_DOMAIN         | RW   | 1 byte   | 0 - FCC region (available channels 1...11); 2 - ETSI region (available channels 1...13); 7 - Other (available channels 1...14)
+MAC_ADDRESS             | RW   | 6 bytes  | MAC address value
+CONFIRM_DATA_TX_REQ     | W    | 1 byte   | Enable/disable the Tx data confirm message
+TX_MODE                 | W    | 1 byte   | ???
+RTS_THRESHOLD           | W    | 2 bytes  | ???
+YIELD_PASSPHRASE_TOHOST | W    | 1 byte   | 1 - Allow host to convert pass phrase to key in WPS WPA-PSK
+SET_PSK                 | W    | 32 bytes | PSK key
+LINK_DOWN_THRESHOLD     | W    | 1 byte   | Number of missed acks before connection lost (0 - keep trying forever)
+COMPARE_ADDRESS         | W    | 8 bytes  | Control the multicast filter
