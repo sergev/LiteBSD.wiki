@@ -156,21 +156,23 @@ void     mrf_raw_pwrite(unsigned raw_id, const u_int8_t *src, unsigned nbytes, u
 
 ## Management Messages
 
- Byte 0: message type |  Byte 1: subtype         |  Byte 2    |  Byte 3  |  Byte 4  | Reply
-----------------------|--------------------------|------------|----------|----------|--------
- MGMT_REQUEST         | SET_PARAM                | 0          | param_id | --       | --
- MGMT_REQUEST         | GET_PARAM                | 0          | param_id | --       | N bytes
- MGMT_REQUEST         | SET_POWER_MODE           | --         | --       | --       | --
- MGMT_REQUEST         | CP_CREATE_PROFILE        | --         | --       | --       | 1 byte
- MGMT_REQUEST         | CP_SET_ELEMENT           | cpid       | elem_id  | data_len | --
- MGMT_REQUEST         | CP_GET_ELEMENT           | cpid       | elem_id  | --       | N bytes
- MGMT_REQUEST         | CA_SET_ELEMENT           | element_id | data_len | --       | --
- MGMT_REQUEST         | CA_GET_ELEMENT           | element_id | 0        | --       | N bytes
- MGMT_REQUEST         | CM_CONNECT               | cpid       | 0        | --       | --
- MGMT_REQUEST         | CM_DISCONNECT            | --         | --       | --       | --
- MGMT_REQUEST         | CM_GET_CONNECTION_STATUS | --         | --       | --       | 1 byte
- MGMT_REQUEST         | SCAN_START               | cpid       | 0        | --       | --
- MGMT_REQUEST         | SCAN_GET_RESULTS         | index      | k        | --       | 1+56*k bytes
+Byte 0 of the management message is always WF_TYPE_MGMT_REQUEST.
+
+ Byte 1: subtype         |  Byte 2    |  Byte 3  |  Byte 4  | Reply
+-------------------------|------------|----------|----------|--------
+SET_PARAM                | 0          | param_id | --       | --
+GET_PARAM                | 0          | param_id | --       | N bytes
+SET_POWER_MODE           | --         | --       | --       | --
+CP_CREATE_PROFILE        | --         | --       | --       | 1 byte
+CP_SET_ELEMENT           | cpid       | elem_id  | data_len | --
+CP_GET_ELEMENT           | cpid       | elem_id  | --       | N bytes
+CA_SET_ELEMENT           | element_id | data_len | --       | --
+CA_GET_ELEMENT           | element_id | 0        | --       | N bytes
+CM_CONNECT               | cpid       | 0        | --       | --
+CM_DISCONNECT            | --         | --       | --       | --
+CM_GET_CONNECTION_STATUS | --         | --       | --       | 1 byte
+SCAN_START               | cpid       | 0        | --       | --
+SCAN_GET_RESULTS         | index      | k        | --       | 1+56*k bytes
 
 Two functions provide generic management message functionality in the driver:
 ```
