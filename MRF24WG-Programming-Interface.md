@@ -158,15 +158,15 @@ void     mrf_raw_pwrite(unsigned raw_id, const u_int8_t *src, unsigned nbytes, u
 
 Byte 0 of the management message is always WF_TYPE_MGMT_REQUEST.
 
- Byte 1: subtype         |  Byte 2    |  Byte 3  |  Byte 4  | Reply
+ Byte 1: subtype         |  Byte 2    |  Byte 3  |Byte 4... | Reply
 -------------------------|------------|----------|----------|--------
-SET_PARAM                | 0          | param_id | --       | --
+SET_PARAM                | 0          | param_id | data     | --
 GET_PARAM                | 0          | param_id | --       | N bytes
-SET_POWER_MODE           | --         | --       | --       | --
+SET_POWER_MODE           | mode       | --       | --       | --
 CP_CREATE_PROFILE        | --         | --       | --       | 1 byte
-CP_SET_ELEMENT           | cpid       | elem_id  | data_len | --
+CP_SET_ELEMENT           | cpid       | elem_id  | data_len, data | --
 CP_GET_ELEMENT           | cpid       | elem_id  | --       | N bytes
-CA_SET_ELEMENT           | element_id | data_len | --       | --
+CA_SET_ELEMENT           | element_id | data_len | data     | --
 CA_GET_ELEMENT           | element_id | 0        | --       | N bytes
 CM_CONNECT               | cpid       | 0        | --       | --
 CM_DISCONNECT            | --         | --       | --       | --
