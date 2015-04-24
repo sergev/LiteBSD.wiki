@@ -11,7 +11,7 @@ from the opensource Digilent library [deIPcK](https://github.com/sergev/deIPcK).
 ## SPI Interface
 
 MRF24WG0MA is connected to the host microcontroller via SPI interface,
-with /CS and /INT signals. According to [the datasheet](http://ww1.microchip.com/downloads/en/DeviceDoc/70686B.pdf), 
+with /CS and /INT signals. According to [the datasheet](http://ww1.microchip.com/downloads/en/DeviceDoc/70686B.pdf),
 the SPI SCK frequency can be up to 25 MHz.
 Data is clocked in on the first rising edge of the clock after /CS is asserted.
 Data is placed on the bus MSB first.
@@ -107,3 +107,75 @@ SCRATCHPAD0      |  0x3d   | Scratchpad
 SCRATCHPAD1      |  0x3e   | Read to determine when low power is done
 PSPOLL_CONFIG    |  0x40   |
 XTAL_SETTLE_TIME |  0x41   |
+
+In the LiteBSD driver for MRF24WG, several low-level functions provide access
+to SPI registers:
+```
+unsigned mrf_read_byte(unsigned regno);
+void     mrf_write_byte(unsigned regno, unsigned value);
+void     mrf_write(unsigned regno, unsigned value);
+unsigned mrf_read(unsigned regno);
+void     mrf_write_array(unsigned regno, const u_int8_t *src, unsigned nbytes);
+void     mrf_read_array(unsigned regno, u_int8_t *dest, unsigned nbytes);
+```
+
+## Random Memory Access Registers
+
+Six groups of RAWxxx registers provide service for packet transfer of data and management messages:
+
+Group       | Description
+------------|---------------
+RAW0_xxx    | Receive TCP/IP data
+RAW1_xxx    | Transmit TCP/IP data
+RAW2_xxx    | Receive management messages
+RAW3_xxx    | Transmit management messages
+RAW4_xxx    | Not used
+RAW5_xxx    | Not used
+
+Every RAW group consists of five registers:
+
+Register    |  Size    | Description
+------------|----------|---------------
+RAWx_CTRL0  |  16-bit  | Transfer direction, destination and size of message
+RAWx_CTRL1  |  16-bit  | Size of received message
+RAWx_DATA   |  8-bit   | Data FIFO
+RAWx_INDEX  |  16-bit  | Byte offset in the data area
+RAWx_STATUS |  16-bit  | Status: busy or idle
+
+In the driver, the following functions implement RAW operations:
+```
+void     mrf_raw_init(void);
+unsigned mrf_raw_move(unsigned raw_id, unsigned raw_obj, bool raw_is_destination, unsigned size);
+void     mrf_raw_seek(unsigned raw_id, unsigned index);
+void     mrf_raw_read(unsigned raw_id, u_int8_t *dest, unsigned nbytes);
+void     mrf_raw_write(unsigned raw_id, const u_int8_t *src, unsigned nbytes);
+void     mrf_raw_pread(unsigned raw_id, u_int8_t *dest, unsigned nbytes, unsigned offset);
+void     mrf_raw_pwrite(unsigned raw_id, const u_int8_t *src, unsigned nbytes, unsigned offset);
+```
+
+
+## Management Messages
+
+ Byte 0: message type |  Byte 1: subtype         |  Byte 2    |  Byte 3  |  Byte 4  | Reply
+----------------------|--------------------------|------------|----------|----------|--------
+ MGMT_REQUEST         | SET_PARAM                | 0          | param_id | --       | --
+ MGMT_REQUEST         | GET_PARAM                | 0          | param_id | --       | N bytes
+ MGMT_REQUEST         | SET_POWER_MODE           | --         | --       | --       | --
+ MGMT_REQUEST         | CP_CREATE_PROFILE        | --         | --       | --       | 1 byte
+ MGMT_REQUEST         | CP_SET_ELEMENT           | cpid       | elem_id  | data_len | --
+ MGMT_REQUEST         | CP_GET_ELEMENT           | cpid       | elem_id  | --       | N bytes
+ MGMT_REQUEST         | CA_SET_ELEMENT           | element_id | data_len | --       | --
+ MGMT_REQUEST         | CA_GET_ELEMENT           | element_id | 0        | --       | N bytes
+ MGMT_REQUEST         | CM_CONNECT               | cpid       | 0        | --       | --
+ MGMT_REQUEST         | CM_DISCONNECT            | --         | --       | --       | --
+ MGMT_REQUEST         | CM_GET_CONNECTION_STATUS | --         | --       | --       | 1 byte
+ MGMT_REQUEST         | SCAN_START               | cpid       | 0        | --       | --
+ MGMT_REQUEST         | SCAN_GET_RESULTS         | index      | k        | --       | 1+56*k bytes
+
+Two functions provide generic management message functionality in the driver:
+```
+void mrf_mgmt_send(u_int8_t *header, unsigned header_len,
+        u_int8_t *data, unsigned data_len, int free_response);
+void mrf_mgmt_send_receive(u_int8_t *header, unsigned header_len,
+        u_int8_t *reply, unsigned reply_len, unsigned offset);
+```
