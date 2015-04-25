@@ -182,6 +182,7 @@ void mrf_mgmt_send_receive(u_int8_t *header, unsigned header_len,
         u_int8_t *reply, unsigned reply_len, unsigned offset);
 ```
 
+
 ## Parameters
 
 GET_PARAM and SET_PARAM management messages provide access to the parameters of Wi-Fi transceiver.
@@ -220,3 +221,18 @@ void mrf_set_psk(u_int8_t key[32]);
 void mrf_set_link_down_threshold(unsigned level);
 void mrf_set_multicast_filter(unsigned filter_id, u_int8_t address[6]);
 ```
+
+
+## Connection Profile
+
+(TODO)
+
+Parameter ID              | Mode | Size     | Value
+--------------------------|------|----------|-------------------
+CP_ELEMENT_SECURITY       | W    | 7 + N    | Set security type (Open/WEP/WPA/WPS) and password
+CP_ELEMENT_SSID           | RW   | 0..32    | Set network name (service id)
+CP_ELEMENT_NETWORK_TYPE   | W    | 1        | Set network type: infrastructure or adhoc
+CP_ELEMENT_SSID_TYPE      | W    | 1        | Set hidden mode for adhoc network
+CP_ELEMENT_BSSID          | W    | 6        | Set basic service ID
+CP_ELEMENT_ADHOC_BEHAVIOR | W    | 1        | Set adhoc network behavior: connect and start, connect only, start only
+CP_ELEMENT_READ_WPS_CRED  | R    | 110      | Read WPS credentials
