@@ -145,7 +145,7 @@ RAWx_STATUS |  16-bit  | Status: busy or idle
 In the driver, the following functions implement RAW operations:
 ```
 void     mrf_raw_init(void);
-unsigned mrf_raw_move(unsigned raw_id, unsigned raw_obj, bool raw_is_destination, unsigned size);
+unsigned mrf_raw_move(unsigned raw_id, unsigned raw_obj, int raw_is_destination, unsigned size);
 void     mrf_raw_seek(unsigned raw_id, unsigned index);
 void     mrf_raw_read(unsigned raw_id, u_int8_t *dest, unsigned nbytes);
 void     mrf_raw_write(unsigned raw_id, const u_int8_t *src, unsigned nbytes);
@@ -189,15 +189,34 @@ GET_PARAM and SET_PARAM management messages provide access to the parameters of 
 Parameter ID            | Mode | Size     | Value
 ------------------------|------|----------|-------------------
 SYSTEM_VERSION          | R    | 2 bytes  | ROM and patch version numbers
-FACTORY_TX_POWER        | R    | 2 bytes  | Get max and min transmit power limits
+FACTORY_TX_POWER        | R    | 2 bytes  | Get max and min transmit power limits (9..18)
 STAT_COUNTERS           | R    | 72 bytes | Get statistics counters
 MRF24WB0M               | W    | 1 byte   | 1 - enable MRF24WB0M mode
+YIELD_PASSPHRASE_TOHOST | W    | 1 byte   | 1 - Allow host to convert pass phrase to key in WPS WPA-PSK
 REGIONAL_DOMAIN         | RW   | 1 byte   | 0 - FCC region (available channels 1...11); 2 - ETSI region (available channels 1...13); 7 - Other (available channels 1...14)
 MAC_ADDRESS             | RW   | 6 bytes  | MAC address value
 CONFIRM_DATA_TX_REQ     | W    | 1 byte   | Enable/disable the Tx data confirm message
-TX_MODE                 | W    | 1 byte   | ???
-RTS_THRESHOLD           | W    | 2 bytes  | ???
-YIELD_PASSPHRASE_TOHOST | W    | 1 byte   | 1 - Allow host to convert pass phrase to key in WPS WPA-PSK
+TX_MODE                 | W    | 1 byte   | 0 - 802.11g data rates; 1 - 802.11b data rates; 2 - legacy data rates
+RTS_THRESHOLD           | W    | 2 bytes  | 2347 by default
 SET_PSK                 | W    | 32 bytes | PSK key
 LINK_DOWN_THRESHOLD     | W    | 1 byte   | Number of missed acks before connection lost (0 - keep trying forever)
 COMPARE_ADDRESS         | W    | 8 bytes  | Control the multicast filter
+
+The following functions in the driver implement parameter control messages:
+```
+unsigned mrf_get_system_version();
+unsigned mrf_get_max_power();
+void mrf_get_stats(u_int32_t stats[18]);
+void mrf_enable_module_operation();
+void mrf_yield_passphrase_to_host();
+void mrf_set_regional_domain(unsigned value);
+unsigned mrf_get_regional_domain();
+void mrf_set_mac_address(u_int8_t address[6]);
+void mrf_get_mac_address(u_int8_t address[6]);
+void mrf_set_tx_confirm(unsigned enable);
+void mrf_set_tx_mode(unsigned mode);
+void mrf_set_rts_threshold(unsigned level);
+void mrf_set_psk(u_int8_t key[32]);
+void mrf_set_link_down_threshold(unsigned level);
+void mrf_set_multicast_filter(unsigned filter_id, u_int8_t address[6]);
+```
