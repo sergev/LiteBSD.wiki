@@ -229,19 +229,19 @@ Connection Profile messages have the following structure:
 * Byte 0: WF_TYPE_MGMT_REQUEST
 * Byte 1: WF_SUBTYPE_CP_SET_ELEMENT
 * Byte 2: connection profile ID, obtained by mrf_profile_create() function. MRF24G can have up to two active connection profiles.
-* Byte 3: element ID (see table below)
+* Byte 3: element id CP_ELEMENT_xxx (see table below)
 * Byte 4: data length in bytes
 * Bytes 5...N: data
 
-Element ID                | Mode | Size     | Value
---------------------------|------|----------|-------------------
-CP_ELEMENT_SSID           | RW   | 0..32    | Set network name (service id)
-CP_ELEMENT_NETWORK_TYPE   | W    | 1        | Set network type: infrastructure or adhoc
-CP_ELEMENT_SSID_TYPE      | W    | 1        | Set hidden mode for adhoc network
-CP_ELEMENT_SECURITY       | W    | 7 + N    | Set security type (Open/WEP/WPA/WPS) and password
-CP_ELEMENT_BSSID          | W    | 6        | Set basic service ID
-CP_ELEMENT_ADHOC_BEHAVIOR | W    | 1        | Set adhoc network behavior: connect and start, connect only, start only
-CP_ELEMENT_READ_WPS_CRED  | R    | 110      | Read WPS credentials
+Element ID     | Mode | Size     | Value
+---------------|------|----------|-------------------
+SSID           | RW   | 0..32    | Set network name (service id)
+NETWORK_TYPE   | W    | 1        | Set network type: infrastructure or adhoc
+SSID_TYPE      | W    | 1        | Set hidden mode for adhoc network
+SECURITY       | W    | 7 + N    | Set security type (Open/WEP/WPA/WPS) and password
+BSSID          | W    | 6        | Set basic service ID
+ADHOC_BEHAVIOR | W    | 1        | Set adhoc network behavior: connect and start, connect only, start only
+READ_WPS_CRED  | R    | 110      | Read WPS credentials
 
 Functions:
 ```
@@ -264,26 +264,26 @@ void mrf_profile_get_wps_credentials(unsigned cpid, wps_credentials_t *cred);
 Connection Algorithm messages have the following structure:
 * Byte 0: WF_TYPE_MGMT_REQUEST
 * Byte 1: WF_SUBTYPE_CA_SET_ELEMENT
-* Byte 2: element ID (see table below)
+* Byte 2: element id CA_ELEMENT_xxx (see table below)
 * Byte 3: data length in bytes
 * Bytes 4...N: data
 
-Element ID                       | Mode | Size     | Value
----------------------------------|------|----------|-------------------
-CA_ELEMENT_LIST_RETRY_COUNT      | W    | 1        | Set number of attempts to regain a connection (0 - don't try; 255 - try forever)
-CA_ELEMENT_DEAUTH_ACTION         | W    | 1        | Set deauthenticated action: whether to attempt to reconnect
-CA_ELEMENT_BEACON_TIMEOUT        | W    | 1        | Set number of missed beacons before connection loat (0 - don't count)
-CA_ELEMENT_BEACON_TIMEOUT_ACTION | W    | 1        | Set beacon timeout action: whether to attempt to reconnect
-CA_ELEMENT_CHANNEL_LIST          | W    | 1...N    | Set list of channels
-CA_ELEMENT_SCANTYPE              | W    | 1        | Set scan type
-CA_ELEMENT_SCAN_COUNT            | W    | 1        | Set scan count
-CA_ELEMENT_MIN_CHANNEL_TIME      | W    | 2        | Set min channel scan time, msec
-CA_ELEMENT_MAX_CHANNEL_TIME      | W    | 2        | Set max channel scan time, msec
-CA_ELEMENT_PROBE_DELAY           | W    | 2        | Set scan probe delay, usec
-CA_ELEMENT_BEACON_PERIOD         | W    | 2        | Set beacon period, msec
-CA_ELEMENT_RSSI                  | W    | 1        | Set RSSI level
-CA_ELEMENT_LISTEN_INTERVAL       | W    | 2        | Set Listen interval
-CA_ELEMENT_DTIM_INTERVAL         | W    | 2        | Set Dtim interval
+Element ID            | Mode | Size     | Value
+----------------------|------|----------|-------------------
+LIST_RETRY_COUNT      | W    | 1        | Set number of attempts to regain a connection (0 - don't try; 255 - try forever)
+DEAUTH_ACTION         | W    | 1        | Set deauthenticated action: whether to attempt to reconnect
+BEACON_TIMEOUT        | W    | 1        | Set number of missed beacons before connection loat (0 - don't count)
+BEACON_TIMEOUT_ACTION | W    | 1        | Set beacon timeout action: whether to attempt to reconnect
+CHANNEL_LIST          | W    | 1...N    | Set list of channels
+SCANTYPE              | W    | 1        | Set scan type
+SCAN_COUNT            | W    | 1        | Set scan count
+MIN_CHANNEL_TIME      | W    | 2        | Set min channel scan time, msec
+MAX_CHANNEL_TIME      | W    | 2        | Set max channel scan time, msec
+PROBE_DELAY           | W    | 2        | Set scan probe delay, usec
+BEACON_PERIOD         | W    | 2        | Set beacon period, msec
+RSSI                  | W    | 1        | Set RSSI level
+LISTEN_INTERVAL       | W    | 2        | Set Listen interval
+DTIM_INTERVAL         | W    | 2        | Set Dtim interval
 
 Functions:
 ```
