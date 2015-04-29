@@ -223,16 +223,75 @@ void mrf_set_multicast_filter(unsigned filter_id, u_int8_t address[6]);
 ```
 
 
-## Connection Profile
+## Connection Profile Messages
 
-(TODO)
+Connection Profile messages have the following structure:
+* Byte 0: WF_TYPE_MGMT_REQUEST
+* Byte 1: WF_SUBTYPE_CP_SET_ELEMENT
+* Byte 2: connection profile ID, obtained by mrf_profile_create() function. MRF24G can have up to two active connection profiles.
+* Byte 3: element ID (see table below)
+* Byte 4: data length in bytes
+* Bytes 5...N: data
 
-Parameter ID              | Mode | Size     | Value
+Element ID                | Mode | Size     | Value
 --------------------------|------|----------|-------------------
-CP_ELEMENT_SECURITY       | W    | 7 + N    | Set security type (Open/WEP/WPA/WPS) and password
 CP_ELEMENT_SSID           | RW   | 0..32    | Set network name (service id)
 CP_ELEMENT_NETWORK_TYPE   | W    | 1        | Set network type: infrastructure or adhoc
 CP_ELEMENT_SSID_TYPE      | W    | 1        | Set hidden mode for adhoc network
+CP_ELEMENT_SECURITY       | W    | 7 + N    | Set security type (Open/WEP/WPA/WPS) and password
 CP_ELEMENT_BSSID          | W    | 6        | Set basic service ID
 CP_ELEMENT_ADHOC_BEHAVIOR | W    | 1        | Set adhoc network behavior: connect and start, connect only, start only
 CP_ELEMENT_READ_WPS_CRED  | R    | 110      | Read WPS credentials
+
+Functions:
+```
+wf_profile.c:unsigned mrf_profile_create(void);
+wf_profile.c:void mrf_profile_set_ssid(unsigned cpid, u_int8_t *ssid, unsigned ssid_len);
+wf_profile.c:unsigned mrf_profile_get_ssid(unsigned cpid, u_int8_t *ssid);
+wf_profile.c:void mrf_profile_set_network_type(unsigned cpid, unsigned nettype);
+wf_profile.c:void mrf_profile_set_hidden(unsigned cpid, int hidden);
+wf_profile.c:void mrf_profile_set_open(unsigned cpid);
+wf_profile.c:void mrf_profile_set_wep(unsigned cpid, unsigned type, unsigned key_index, u_int8_t *key, unsigned key_len);
+wf_profile.c:void mrf_profile_set_wpa(unsigned cpid, unsigned type, u_int8_t *key, unsigned key_len);
+wf_profile.c:void mrf_profile_set_wps(unsigned cpid, unsigned type, u_int8_t *pin, unsigned pin_len);
+wf_profile.c:void mrf_profile_set_bssid(unsigned cpid, u_int8_t *bssid);
+wf_profile.c:void mrf_profile_set_adhoc_mode(unsigned cpid, int mode);
+wf_profile.c:void mrf_profile_get_wps_credentials(unsigned cpid, wps_credentials_t *cred);
+```
+
+## Connection Algorithm Messages
+
+Connection Algorithm messages have the following structure:
+* Byte 0: WF_TYPE_MGMT_REQUEST
+* Byte 1: WF_SUBTYPE_CA_SET_ELEMENT
+* Byte 2: element ID (see table below)
+* Byte 3: data length in bytes
+* Bytes 4...N: data
+
+Element ID                       | Mode | Size     | Value
+---------------------------------|------|----------|-------------------
+CA_ELEMENT_LIST_RETRY_COUNT      | W    | 1        | Set number of attempts to regain a connection (0 - don't try; 255 - try forever)
+CA_ELEMENT_DEAUTH_ACTION         | W    | 1        | Set deauthenticated action: whether to attempt to reconnect
+CA_ELEMENT_BEACON_TIMEOUT        | W    | 1        | Set number of missed beacons before connection loat (0 - don't count)
+CA_ELEMENT_BEACON_TIMEOUT_ACTION | W    | 1        | Set beacon timeout action: whether to attempt to reconnect
+CA_ELEMENT_CHANNEL_LIST          | W    | 1...N    | Set list of channels
+CA_ELEMENT_SCANTYPE              | W    | 1        | Set scan type
+CA_ELEMENT_SCAN_COUNT            | W    | 1        | Set scan count
+CA_ELEMENT_MIN_CHANNEL_TIME      | W    | 2        | Set min channel scan time, msec
+CA_ELEMENT_MAX_CHANNEL_TIME      | W    | 2        | Set max channel scan time, msec
+CA_ELEMENT_PROBE_DELAY           | W    | 2        | Set scan probe delay, usec
+CA_ELEMENT_BEACON_PERIOD         | W    | 2        | Set beacon period, msec
+CA_ELEMENT_RSSI                  | W    | 1        | Set RSSI level
+CA_ELEMENT_LISTEN_INTERVAL       | W    | 2        | Set Listen interval
+CA_ELEMENT_DTIM_INTERVAL         | W    | 2        | Set Dtim interval
+
+Functions:
+```
+void mrf_conn_set_mode(unsigned retry_count, unsigned deauth_action, unsigned beacon_timeout, unsigned beacon_timeout_action);
+void mrf_conn_set_channels(u_int8_t *channel_list, unsigned num_channels);
+void mrf_conn_set_scan(unsigned scan_type, unsigned scan_count, unsigned min_channel_msec, unsigned max_channel_msec, unsigned probe_delay_usec);
+void mrf_conn_set_adhoc(unsigned cpid, int hidden_ssid, unsigned beacon_msec, unsigned mode);
+void mrf_conn_set_rssi(unsigned value);
+void mrf_conn_set_listen_interval(unsigned value);
+void mrf_conn_set_dtim_interval(unsigned value);
+```
