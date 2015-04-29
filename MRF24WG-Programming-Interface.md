@@ -245,18 +245,18 @@ CP_ELEMENT_READ_WPS_CRED  | R    | 110      | Read WPS credentials
 
 Functions:
 ```
-wf_profile.c:unsigned mrf_profile_create(void);
-wf_profile.c:void mrf_profile_set_ssid(unsigned cpid, u_int8_t *ssid, unsigned ssid_len);
-wf_profile.c:unsigned mrf_profile_get_ssid(unsigned cpid, u_int8_t *ssid);
-wf_profile.c:void mrf_profile_set_network_type(unsigned cpid, unsigned nettype);
-wf_profile.c:void mrf_profile_set_hidden(unsigned cpid, int hidden);
-wf_profile.c:void mrf_profile_set_open(unsigned cpid);
-wf_profile.c:void mrf_profile_set_wep(unsigned cpid, unsigned type, unsigned key_index, u_int8_t *key, unsigned key_len);
-wf_profile.c:void mrf_profile_set_wpa(unsigned cpid, unsigned type, u_int8_t *key, unsigned key_len);
-wf_profile.c:void mrf_profile_set_wps(unsigned cpid, unsigned type, u_int8_t *pin, unsigned pin_len);
-wf_profile.c:void mrf_profile_set_bssid(unsigned cpid, u_int8_t *bssid);
-wf_profile.c:void mrf_profile_set_adhoc_mode(unsigned cpid, int mode);
-wf_profile.c:void mrf_profile_get_wps_credentials(unsigned cpid, wps_credentials_t *cred);
+unsigned mrf_profile_create(void);
+void mrf_profile_set_ssid(unsigned cpid, u_int8_t *ssid, unsigned ssid_len);
+unsigned mrf_profile_get_ssid(unsigned cpid, u_int8_t *ssid);
+void mrf_profile_set_network_type(unsigned cpid, unsigned nettype);
+void mrf_profile_set_hidden(unsigned cpid, int hidden);
+void mrf_profile_set_open(unsigned cpid);
+void mrf_profile_set_wep(unsigned cpid, unsigned type, unsigned key_index, u_int8_t *key, unsigned key_len);
+void mrf_profile_set_wpa(unsigned cpid, unsigned type, u_int8_t *key, unsigned key_len);
+void mrf_profile_set_wps(unsigned cpid, unsigned type, u_int8_t *pin, unsigned pin_len);
+void mrf_profile_set_bssid(unsigned cpid, u_int8_t *bssid);
+void mrf_profile_set_adhoc_mode(unsigned cpid, int mode);
+void mrf_profile_get_wps_credentials(unsigned cpid, wps_credentials_t *cred);
 ```
 
 ## Connection Algorithm Messages
@@ -294,4 +294,7 @@ void mrf_conn_set_adhoc(unsigned cpid, int hidden_ssid, unsigned beacon_msec, un
 void mrf_conn_set_rssi(unsigned value);
 void mrf_conn_set_listen_interval(unsigned value);
 void mrf_conn_set_dtim_interval(unsigned value);
+void mrf_connect(unsigned cpid);
+void mrf_disconnect(void);
+int mrf_conn_get_state(void);
 ```
