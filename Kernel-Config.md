@@ -1284,7 +1284,7 @@ of the text segment of a single process is currently limited
 to 6M bytes. It may be increased to no greater than the
 data segment size limit (see below) by redefining MAXTSIZ.
 This may be done with a configuration file option, e.g.
-**options MAXTSIZ="(10*1024*1024)"**
+**options MAXTSIZ="(10\*1024\*1024)"**
 to set the limit to 10 million
 bytes. Other per-process limits discussed here may be
 changed with similar options with names given in parentheses.
@@ -1296,7 +1296,7 @@ size hard limits are set by a kernel configuration option to
 one of 17M, 33M or 64M bytes. One of these sizes is chosen
 based on the definition of MAXDSIZ; with no option, the
 limit is 17M bytes; with an option
-**options MAXDSIZ="(32*1024*1024)"**
+**options MAXDSIZ="(32\*1024\*1024)"**
 (or any value between 17M and 33M), the
 limit is increased to 33M bytes, and values larger than 33M
 result in a limit of 64M bytes. You must be careful in
