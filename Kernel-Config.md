@@ -332,6 +332,7 @@ and maximum users. Each is specified with a separate line
 in the configuration file.
 
   * **machine** "_type_"
+
 The kernel is to run on the machine type specified. No
 more than one machine type can appear in the configuration
 file. Currently the only legal value is **pic32**. Other
@@ -339,11 +340,13 @@ variants are outdated (like vax, tahoe, hp300, i386, mips,
 pmax, luna68k and news3400).
 
   * **cpu** "_mtype_"
+
 This kernel is to run on the cpu type specified. More
 than one cpu type specification can appear in a configuration
 file. Legal type for a **pic32** machine is **PIC32MZ**.
 
   * **options** _optionlist_
+
 Compile the listed optional code into the kernel.
 Options in this list are separated by commas. Possible
 options are listed at the top of the generic makefile.
@@ -361,6 +364,7 @@ certain peripheral devices; those are listed in the
 Synopsis section of the manual page for the device.
 
   * **makeoptions** _optionlist_
+
 Options that are used within the kernel makefile and
 evaluated by _make_ are listed as _makeoptions_. Options
 are listed with their values with the form
@@ -369,6 +373,7 @@ enclosed in double quotes if they include numerals or
 begin with a dash.
 
   * **timezone** _number_ [ **dst** [ _number_ ] ]
+
 Specifies the timezone used by the system. This is
 measured in the number of hours your timezone is west
 of GMT. EST is 5 hours west of GMT, PST is 8.
@@ -383,6 +388,7 @@ European), and 5 (Eastern European). See _gettimeofday_(2)
 and _ctime_(3) for more information.
 
   * **ident** _name_
+
 This system is to be known as _name_. This is usually a
 short name like WIFIRE (for chipKIT Wi-Fire board) or
 MEBII (for Microchip Multimedia Expansion Board II).
@@ -392,6 +398,7 @@ locate an optional list of source files specific to
 this system.
 
   * **maxusers** _number_
+
 The maximum expected number of simultaneously active
 users on this system is _number_. This number is used to
 size several kernel data structures.
@@ -934,10 +941,12 @@ Int_spec      ::= vector ID [ ID ]*
 The terminal symbols are loosely defined as:
 
   * **ID**
+
 One or more alphabetics, either upper or lower case,
 and underscore, "_".
 
   * **NUMBER**
+
 Approximately the C language specification for an integer
 number. That is, a leading "0x" indicates a
 hexadecimal value, a leading "0" indicates an octal
@@ -946,6 +955,7 @@ value. Hexadecimal numbers may use either upper or
 lower case alphabetics.
 
   * **FPNUMBER**
+
 A floating point number without exponent. That is a
 number of the form "nnn.ddd", where the fractional
 component is optional.
@@ -1178,6 +1188,7 @@ they may generally be patched in the kernel binary
 image before rebooting to test new values.
 
   * **maxproc**
+
 The maximum number of processes which may be running at
 any time. It is referred to in other calculations as
 NPROC and is defined to be
@@ -1185,6 +1196,7 @@ NPROC and is defined to be
     8 + 8 * MAXUSERS
 
   * **desiredvnodes**
+
 The maximum number of files in the file system which
 may be active at any time. This includes files in use
 by users, as well as directory files being read or
@@ -1194,6 +1206,7 @@ sockets in the UNIX IPC domain. It is defined as
     NPROC + 2 * MAXUSERS + 24
 
   * **maxfiles**
+
 The number of "file table" structures. One file table
 structure is used for each open, unshared, file
 descriptor. Multiple file descriptors may reference a
@@ -1204,6 +1217,7 @@ to be
     2 * NPROC + 16
 
   * **ncallout**
+
 The number of "callout" structures. One callout
 structure is used per internal system event handled
 with a timeout. Timeouts are used for terminal delays,
@@ -1213,6 +1227,7 @@ processing, etc. This is defined as
     16 + NPROC
 
   * **nmbclusters**
+
 The maximum number of pages which may be allocated by the network.
 This is machine-dependent and defined as 16 (64 kbytes of memory)
 for PIC32 in /sys/mips/include/param.h.
@@ -1323,6 +1338,7 @@ protocol routines, the following options set in the kernel
 configuration file are supported:
 
   * **GATEWAY**
+
 The machine is to be used as a gateway. This option
 currently makes only minor changes. First, the size of
 the network routing hash table is increased. Secondly,
@@ -1336,6 +1352,7 @@ unreachable errors to hosts sending them packets to be
 forwarded.
 
   * **IPFORWARDING**
+
 Normally, LiteBSD machines with multiple network interfaces
 will forward IP packets received that should be
 resent to another host. If the line `options IPFORWARDING="0"'
@@ -1343,6 +1360,7 @@ is in the kernel configuration file, IP
 packet forwarding will be disabled.
 
   * **IPSENDREDIRECTS**
+
 When forwarding IP packets, LiteBSD IP will note when a
 packet is forwarded using the same interface on which
 it arrived. When this is noted, if the source machine
@@ -1354,6 +1372,7 @@ The generation of redirects may be inhibited with the
 configuration option `options IPSENDREDIRECTS="0"'.
 
   * **SUBNETSARELOCAL**
+
 TCP calculates a maximum segment size to use for each
 connection, and sends no datagrams larger than that
 size. This size will be no larger than that supported
