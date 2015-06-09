@@ -6,7 +6,7 @@ by Samuel J. Leffler and Michael J. Karels,
 with modifications relevant to LiteBSD operating system
 and target PIC32 platform.
 
-### ABSTRACT
+### Abstract
 
 This document describes the use of _config_(8)
 to configure and create LiteBSD kernel images.
