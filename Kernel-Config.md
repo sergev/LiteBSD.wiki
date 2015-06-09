@@ -1,7 +1,7 @@
 
 # Building LiteBSD Kernels with Config
 
-This document is based on article "Building 4.4BSD Kernels with Config"
+The document is based on article "Building 4.4BSD Kernels with Config"
 by Samuel J. Leffler and Michael J. Karels,
 with modifications relevant to LiteBSD operating system
 and target PIC32 platform.
