@@ -452,8 +452,8 @@ devices.
 
 The device names are translated to the appropriate
 major and minor device numbers on a per-machine basis.
-A file like "$BSDSRC/sys/mips/conf/devices.cpu" (where "machine" is
-the machine type, and "cpu" is the CPU  specified in the configuration file) is
+A file like "[$BSDSRC/sys/mips/conf/devices.machine](https://github.com/sergev/LiteBSD/blob/master/sys/mips/conf/devices.pic32)" 
+(where "machine" is the machine type specified in the configuration file) is
 used to map a device name to its major block device number.
 The minor device number is calculated using the standard
 disk partitioning rules: on unit 0, while drive is minor device 0,
