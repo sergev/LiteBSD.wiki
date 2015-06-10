@@ -632,12 +632,12 @@ swapping on the same drive as the root.
 Finally, the hardware must be specified. Let us first
 just try transcribing the information from Table 1.
 
-    device      uart1   flags 0x4243    # pins rx=RD2,   tx=RD3
-    device      uart2   flags 0x2726    # pins rx=RB7,   tx=RB6
-    controller  spi1    flags 0x6160    # pins sdi=RF1,  sdo=RF0
-    controller  spi2    flags 0x7778    # pins sdi=RG7,  sdo=RG8
-    controller  spi3    flags 0x2923    # pins sdi=RB9,  sdo=RB3
-    controller  spi4    flags 0x4b40    # pins sdi=RD11, sdo=RD0
+    device      uart1   flags 0x4243                # pins rx=RD2,   tx=RD3
+    device      uart2   flags 0x2726                # pins rx=RB7,   tx=RB6
+    controller  spi1    flags 0x6160                # pins sdi=RF1,  sdo=RF0
+    controller  spi2    flags 0x7778                # pins sdi=RG7,  sdo=RG8
+    controller  spi3    flags 0x2923                # pins sdi=RB9,  sdo=RB3
+    controller  spi4    flags 0x4b40                # pins sdi=RD11, sdo=RD0
     disk        sd0     at spi2 drive 0 flags 0x79  # select pin RG9
 
 The completed configuration file for SDZL is available here: [SDZL.pic32](https://github.com/sergev/LiteBSD/blob/master/sys/mips/conf/SDZL.pic32).
@@ -667,10 +667,10 @@ The kernel image, serial ports and disks are configured next.
 
     config      vmunix  root on sd0
 
-    device      uart1   flags 0x1e1f    # pins rx=RA14,  tx=RA15
-    controller  spi1    flags 0x4e2a    # pins sdi=RD14, sdo=RB10
-    controller  spi2    flags 0x4778    # pins sdi=RD7,  sdo=RG8
-    controller  spi4    flags 0x7723    # pins sdi=RG7,  sdo=RB3
+    device      uart1   flags 0x1e1f                # pins rx=RA14,  tx=RA15
+    controller  spi1    flags 0x4e2a                # pins sdi=RD14, sdo=RB10
+    controller  spi2    flags 0x4778                # pins sdi=RD7,  sdo=RG8
+    controller  spi4    flags 0x7723                # pins sdi=RG7,  sdo=RB3
     disk        sd0     at spi2 drive 0 flags 0x2e  # select pin RB14
 
 Finally, we add in the network devices. Pseudo terminals
