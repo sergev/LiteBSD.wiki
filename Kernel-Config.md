@@ -1,7 +1,7 @@
 
 # Building LiteBSD Kernels with Config
 
-The document is based on article "Building 4.4BSD Kernels with Config"
+The document is based on article "[Building 4.4BSD Kernels with Config](http://retrobsd.org/wiki/doku.php/doc/config-4.4bsd)"
 by Samuel J. Leffler and Michael J. Karels,
 with modifications relevant to LiteBSD operating system
 and target PIC32 platform.
@@ -41,7 +41,7 @@ constructed and discussed.
 
 Later sections suggest guidelines to be used in modifying
 kernel source and explain some of the inner workings of
-the autoconfiguration process. Appendix D summarizes the
+the autoconfiguration process. Appendix C summarizes the
 rules used in calculating the most important kernel data
 structures and indicates some inherent kernel data structure
 size limitations (and how to go about modifying them).
@@ -115,7 +115,7 @@ boot time based on the maximum number of users the system
 will support. This number is normally between 8 and 40,
 depending on the hardware and expected job mix. The rules
 used to calculate kernel data structures are discussed in
-Appendix D.
+Appendix C.
 
 ## 2.6. Root file system location
 
@@ -180,7 +180,7 @@ pieces of the system.
 
 In this section we consider the steps necessary to
 build a bootable kernel image. We assume the kernel source
-is located in the "/sys" directory and that, initially,
+is located in the "$BSDSRC/sys" directory and that, initially,
 the system is being configured from source code.
 
 Under normal circumstances there are 5 steps in building a kernel.
@@ -202,8 +202,9 @@ discussed later.
 
 ## 3.1. Creating a configuration file
 
-Configuration files normally reside in the directory
-"/sys/conf". A configuration file is most easily
+Configuration files normally reside in the machine-dependent directory like
+"[$BSDSRC/sys/mips/conf](https://github.com/sergev/LiteBSD/tree/master/sys/mips/conf)".
+A configuration file is most easily
 constructed by copying an existing configuration file and
 modifying it. The LiteBSD distribution contains a number of
 configuration files for well known boards; one may be
@@ -215,14 +216,14 @@ directory in which the configured kernel is to be built.
 Further, _config_ assumes this directory is located in the
 parent directory of the directory in which it is run. For
 example, the generic system has a configuration file
-"/sys/conf/GENERIC" and an accompanying directory named
-"/sys/GENERIC". Although it is not required that the kernel
-sources and configuration files reside in "/sys", the
+"sys/mips/conf/GENERIC" and an accompanying directory named
+"sys/compile/GENERIC". Although it is not required that the kernel
+sources and configuration files reside in "sys", the
 configuration and compilation procedure depends on the relative
 locations of directories within that hierarchy, as most
 of the system code and the files created by _config_ use
 pathnames of the form "../". If the system files are not
-located in "/sys", it is desirable to make a symbolic link
+located in "$BSDSRC/sys", it is desirable to make a symbolic link
 there for use in installation of other parts of the system
 that share files with the kernel.
 
@@ -358,7 +359,7 @@ quotes. The following are major options are currently
 in use: INET (Internet communication protocols),
 and QUOTA (enable disk quotas). Other kernel options
 controlling system sizes and limits are listed in Appendix
-D; options for the network are found in Appendix E.
+C; options for the network are found in Appendix D.
 There are additional options which are associated with
 certain peripheral devices; those are listed in the
 Synopsis section of the manual page for the device.
@@ -451,8 +452,8 @@ devices.
 
 The device names are translated to the appropriate
 major and minor device numbers on a per-machine basis.
-A file "/sys/conf/devices.machine" (where "machine" is
-the machine type specified in the configuration file) is
+A file like "$BSDSRC/sys/mips/conf/devices.cpu" (where "machine" is
+the machine type, and "cpu" is the CPU  specified in the configuration file) is
 used to map a device name to its major block device number.
 The minor device number is calculated using the standard
 disk partitioning rules: on unit 0, while drive is minor device 0,
@@ -639,7 +640,7 @@ just try transcribing the information from Table 1.
     controller  spi4    flags 0x4b40    # pins sdi=RD11, sdo=RD0
     disk        sd0     at spi2 drive 0 flags 0x79  # select pin RG9
 
-The completed configuration file for SDZL is shown in Appendix C.
+The completed configuration file for SDZL is available here: [SDZL.pic32](https://github.com/sergev/LiteBSD/blob/master/sys/mips/conf/SDZL.pic32).
 
 ## 5.2. PIC32MZ with network support
 
@@ -687,7 +688,7 @@ specifications are show below.
     pseudo-device   ether
     controller      en0
 
-The completed configuration file for MEB-II is shown in Appendix C.
+The completed configuration file for MEB-II is available here: [MEBII.pic32](https://github.com/sergev/LiteBSD/blob/master/sys/mips/conf/MEBII.pic32).
 
 # 6. Adding New System Software
 
@@ -739,8 +740,8 @@ This section considers the work needed to augment _config_’s
 data base files for non-standard kernel facilities.
 _Config_ uses a set of files that list the source modules that
 may be required when building a system. The data bases are
-taken from the directory in which _config_ is run, normally
-/sys/conf. Three such files may be used: _files_,
+taken from the directory in which _config_ is run, like
+$BSDSRC/sys/mips/conf. Three such files may be used: _files_,
 _files_.machine, and _files_.ident. The first is common to all
 systems, the second contains files unique to a single
 machine type, and the third is an optional list of modules
@@ -796,20 +797,21 @@ The I/O system and _config_ have been designed to easily
 allow new device support to be added. The kernel source
 directories are organized as follows:
 
-    /sys/sys        machine independent include files
-    /sys/kern       machine-independent kernel source files
-    /sys/libkern    kernel library routines
-    /sys/conf       site configuration files and basic templates
-    /sys/dev        machine-independent device drivers
-    /sys/mips       MIPS PIC32-specific code and drivers
-    /sys/miscfs     code for optional filesystems
-    /sys/net        network-related, protocol-independent code
-    /sys/netinet    Internet protocol code
-    /sys/nfs        network filesystem code
-    /sys/ufs        Unix filesystem code
-    /sys/vm         virtual memory code
+    sys/sys     machine independent include files
+    sys/kern    machine-independent kernel source files
+    sys/libkern kernel library routines
+    sys/conf    site configuration files and basic templates
+    sys/dev     machine-independent device drivers
+    sys/mips    MIPS PIC32-specific code and drivers
+    sys/miscfs  code for optional filesystems
+    sys/net     network-related, protocol-independent code
+    sys/netinet Internet protocol code
+    sys/nfs     network filesystem code
+    sys/ufs     Unix filesystem code
+    sys/vm      virtual memory code
 
-Existing device drivers for the PIC32 reside in "/sys/mips/dev".
+Existing device drivers for the PIC32 reside in
+"[$BSDSRC/sys/mips/dev](https://github.com/sergev/LiteBSD/tree/master/sys/mips/dev)".
 Any new device drivers should be placed in the appropriate
 source code directory and named so as not to conflict with
 existing devices. Normally, definitions for things like
@@ -818,21 +820,23 @@ directory. For example, the "dh" device driver is named
 "dh.c" and its associated include file is named "dhreg.h".
 
 Once the source for the device driver has been placed
-in a directory, the file "/sys/conf/files.machine", and
-possibly "/sys/conf/devices.machine" should be modified.
+in a directory, the file "../files.machine", and
+possibly "../devices.machine" should be modified.
 The _files_ files in the conf directory contain a line for
 each C source or binary-only file in the system. Those
 files which are machine independent are located in
-"/sys/conf/files", while machine specific files are in
-"/sys/conf/files.machine". The "devices.machine" file
-is used to map device names to major block device numbers.
+"[$BSDSRC/sys/conf/files](https://github.com/sergev/LiteBSD/blob/master/sys/conf/files)",
+while machine specific files are in
+"[$BSDSRC/sys/ARCH/conf/files.machine](https://github.com/sergev/LiteBSD/blob/master/sys/mips/conf/files.pic32)".
+The "[devices.machine](https://github.com/sergev/LiteBSD/blob/master/sys/mips/conf/devices.pic32)"
+file is used to map device names to major block device numbers.
 If the device driver being added provides support for a new
 disk you will want to modify this file (the format is obvious).
 
 In addition to including the driver in the _files_ file,
 it must also be added to the device configuration tables.
-These are located in "/sys/mips/pic32/conf.c", or similar for
-machines other than the PIC32. If you don’t understand what
+These are located in "[$BSDSRC/sys/mips/pic32/conf.c](https://github.com/sergev/LiteBSD/blob/master/sys/mips/pic32/conf.c)",
+or similar for machines other than the PIC32. If you don’t understand what
 to add to this file, you should study an entry for an existing
 driver. Remember that the position in the device table
 specifies the major device number. The block major number
@@ -843,13 +847,13 @@ With the configuration information in place, your configuration
 file appropriately modified, and a system reconfigured
 and rebooted you should incorporate the shell commands
 needed to install the special files in the file system
-to the file "/dev/MAKEDEV" or "/dev/MAKEDEV.local".
+to the file "[/dev/MAKEDEV](https://github.com/sergev/LiteBSD/blob/master/etc/etc.mips/MAKEDEV)"
+or "[/dev/MAKEDEV.local](https://github.com/sergev/LiteBSD/blob/master/etc/MAKEDEV.local)".
 This is discussed in the document "Installing and Operating
 LiteBSD".
 
 
 # Appendix A. Configuration File Grammar
-
 
 The following grammar is a compressed form of the
 actual _yacc_(1) grammar used by _config_ to parse configuration
@@ -971,6 +975,7 @@ line is discarded.
 A specification is interpreted as a continuation of the previous
 line if the first character of the line is tab.
 
+
 # Appendix B. Rules for Defaulting System Devices
 
 When _config_ processes a "config" rule which does not
@@ -1047,122 +1052,7 @@ to hold a full dump, _dumplo_ is set to 0 (the start of the
 partition).
 
 
-# Appendix C. Sample Configuration Files
-
-
-The following configuration files are developed in section 5;
-they are included here for completeness.
-
-```
-#
-# SDZL board
-#
-machine         "pic32"
-cpu             "PIC32MZ"
-ident           SDZL
-maxusers        2
-timezone        8 dst
-ldscript        "pic32/bootloader-chipkit.ld"
-
-config          vmunix      root on sd0a
-                            swap on sd0b
-
-device          uart1       flags 0x4243
-device          uart2       flags 0x2726
-options         "CONS_MAJOR=17"
-options         "CONS_MINOR=1"
-controller      spi1        flags 0x6160
-controller      spi2        flags 0x7778
-controller      spi3        flags 0x2923
-controller      spi4        flags 0x4b40
-disk            sd0         at spi2 drive 0 flags 0x79
-options         "SD_LED=0x57"
-
-options         "CPU_KHZ=200000"
-options         "HZ=100"
-options         "NKMEMCLUSTERS=32"
-options         "NMBCLUSTERS=16"
-options         "NBUF=18"
-options         "BUFPAGES=18"
-options         SWAPPAGER
-options         VNODEPAGER
-options         DEVPAGER
-options         DIAGNOSTIC
-options         DEBUG
-options         FFS
-options         UNION
-options         KERNFS
-options         FDESC
-options         PROCFS
-options         FIFO
-```
-
-```
-#
-# Microchip Multimedia Expansion Board II
-#
-machine         "pic32"
-cpu             "PIC32MZ"
-ident           MEBII
-maxusers        2
-timezone        8 dst
-ldscript        "pic32/bare-mz.ld"
-
-config          vmunix      root on sd0a
-                            swap on sd0b
-
-device          uart1       flags 0x1e1f
-options         "CONS_MAJOR=17"
-options         "CONS_MINOR=0"
-controller      spi1        flags 0x4e2a
-controller      spi2        flags 0x4778
-controller      spi4        flags 0x7723
-disk            sd0         at spi2 drive 0 flags 0x2e
-options         "SD_LED=0x80"
-controller      en0
-options         "ETHERNET_PHY_ID=0"
-device          gpio0       flags 0xc6ff
-device          gpio1       flags 0xffff
-device          gpio2       flags 0xf01e
-device          gpio3       flags 0xfeff
-device          gpio4       flags 0x03ff
-device          gpio5       flags 0x313f
-device          gpio6       flags 0xf3c3
-device          gpio7       flags 0xffff
-device          gpio8       flags 0xffff
-device          gpio9       flags 0x00ff
-pseudo-device   pty         4
-pseudo-device   sl          1
-pseudo-device   bpfilter    1
-pseudo-device   loop
-pseudo-device   ether
-pseudo-device   vn
-
-options         INET
-options         "CPU_KHZ=200000"
-options         "HZ=100"
-options         "NKMEMCLUSTERS=32"
-options         "NMBCLUSTERS=16"
-options         "NBUF=18"
-options         "BUFPAGES=18"
-options         SWAPPAGER
-options         VNODEPAGER
-options         DEVPAGER
-options         DIAGNOSTIC
-options         DEBUG
-options         FIFO
-options         FFS
-options         UNION
-options         KERNFS
-options         FDESC
-options         PROCFS
-options         "BUTTON1=0x2c"
-options         "BUTTON2=0x2d"
-```
-
-
-# Appendix D. Kernel Data Structure Sizing Rules
-
+# Appendix C. Kernel Data Structure Sizing Rules
 
 Certain kernel data structures are sized at compile
 time according to the maximum number of simultaneous users
@@ -1173,12 +1063,13 @@ changing built-in limitations on certain data structures.
 
 ### Compile time rules
 
-The file _/sys/conf/param.c_ contains the definitions of
+The file _[$BSDSRC/sys/conf/param.c](https://github.com/sergev/LiteBSD/blob/master/sys/conf/param.c)_
+contains the definitions of
 almost all data structures sized at compile time. This file
 is copied into the directory of each configured kernel to
 allow configuration-dependent rules and values to be maintained.
 (Each copy normally depends on the copy in
-/sys/conf, and global modifications cause the file to be
+$BSDSRC/sys/conf, and global modifications cause the file to be
 recopied unless the makefile is modified.) The rules
 implied by its contents are summarized below (here MAXUSERS
 refers to the value defined in the configuration file in the
@@ -1230,10 +1121,9 @@ processing, etc. This is defined as
 
 The maximum number of pages which may be allocated by the network.
 This is machine-dependent and defined as 16 (64 kbytes of memory)
-for PIC32 in /sys/mips/include/param.h.
+for PIC32 in [$BSDSRC/sys/mips/include/param.h](https://github.com/sergev/LiteBSD/blob/master/sys/mips/include/param.h).
 In practice, network starts off by allocating 8 kilobytes of memory,
 then requesting more as required. This value represents an upper bound.
-
 
 ### Run-time calculations
 
@@ -1241,7 +1131,8 @@ The most important data structures sized at run-time
 are those used in the buffer cache. Allocation is done by
 allocating physical memory (and system virtual memory) immediately
 after the kernel has been started up; look in the
-file /sys/mips/pic32/machdep.c. The amount of physical memory
+file [$BSDSRC/sys/mips/pic32/machdep.c](https://github.com/sergev/LiteBSD/blob/master/sys/mips/pic32/machdep.c).
+The amount of physical memory
 which may be allocated to the buffer cache is constrained by
 the size of the kernel page tables, among other things.
 While the system may calculate a large amount of memory to
@@ -1313,21 +1204,8 @@ page table _pg_blkno_ entries, the maximum size of a file system
 is limited to 2^24 1024 byte blocks. Thus no file
 system can be larger than 8 gigabytes.
 
-The number of mountable file systems is set at 20 by
-the definition of NMOUNT in /sys/h/param.h. This should be
-sufficient; if not, the value can be increased up to 255.
-If you have many disks, it makes sense to make some of them
-single file systems, and the paging areas don’t count in
-this total.
 
-The amount of physical memory is currently limited to
-64 Mb by the size of the index fields in the core-map
-(/sys/h/cmap.h). The limit may be increased by following
-instructions in that file to enlarge those fields.
-
-
-# Appendix E. Network Configuration Options
-
+# Appendix D. Network Configuration Options
 
 The network support in the kernel is self-configuring
 according to the INET protocol support option and
