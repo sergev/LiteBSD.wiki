@@ -4,8 +4,8 @@ PIC32MZ is a MIPS32 processor with MMU with paging support, and 512kbytes of on-
 
 Tutorials and guides:
   * [How to build a kernel and SD card image](Build)
+  * [Building LiteBSD kernels with config](Kernel-Config)
   * [Networking](Networking)
-  * [Kernel Configuration](Kernel-Config)
 
 Supported boards:
   * [chipKIT WiFire board](chipKIT WiFire board)
