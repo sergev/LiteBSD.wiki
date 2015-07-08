@@ -36,13 +36,13 @@ Function    | PIC32 | Signal | Signal   | PIC32 | Function
             |       |  3V3P  |  3V3     |       |
 SDA5        | RF4   |   0    |  CLK     |       | 24MHz
 SCL5        | RF5   |   1    |  28      | RC15  | CLKO
-SDA1        | RD9   |   2    |  A0      | RB15  |
+SDA1        | RD9   |   2    |  A0      | RB15  | EMDC
 SCK4, SCL1  | RD10  |   3    |  A1      | RB14  | SCK3
 SDI4        | RD11  |   4    |  A2      | RB13  | TDI
 SDO4        | RD0   |   5    |  A3      | RB12  | TCK
 SOSCI       | RC13  |   6    |  A4      | RB11  | TDO
 SOSCO       | RC14  |   7    |  A5      | RB10  | TMS
-SCK1        | RD1   |   8    |  A6      | RB9   | SDI3
+SCK1, EMDIO | RD1   |   8    |  A6      | RB9   | SDI3
 SDA3        | RD2   |   9    |  A7      | RB8   |
 SCL3        | RD3   |   10   |  A8      | RB6   | PGEC2
             | RD4   |   11   |  A9      | RB7   | PGED2
@@ -50,14 +50,14 @@ SCL3        | RD3   |   10   |  A8      | RB6   | PGEC2
 PROG button | RB5   |   13   |  3V3     |       |
 SDO1        | RF0   |   14   |  RST     |       | Reset button
 SDI1        | RF1   |   15   |  A10     | RB0   | PGED1
-            | RE0   |   16   |  A11     | RB1   | PGEC1
-            | RE1   |   17   |  A12     | RB2   |
-            | RE2   |   18   |  A13     | RB3   | SDO3
-            | RE3   |   19   |  A14     | RB4   |
+ERXD1       | RE0   |   16   |  A11     | RB1   | PGEC1
+ERXD0       | RE1   |   17   |  A12     | RB2   |
+ERXDV       | RE2   |   18   |  A13     | RB3   | SDO3
+EREFCLK     | RE3   |   19   |  A14     | RB4   |
             | RE4   |   20   |  27-SS   | RG9   | SS2
-            | RE5   |   21   |  26-SDO  | RG8   | SDO2, SCL4
-            | RE6   |   22   |  25-SDI  | RG7   | SDI2, SDA4
-LED         | RE7   |   23   |  24-SCK  | RG6   | SCK2
+ETXEN       | RE5   |   21   |  26-SDO  | RG8   | SDO2, SCL4
+ETXD0       | RE6   |   22   |  25-SDI  | RG7   | SDI2, SDA4
+LED, ETXD1  | RE7   |   23   |  24-SCK  | RG6   | SCK2
             |       |  GND   |  GND     |       |
 
 # UART module
