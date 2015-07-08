@@ -54,7 +54,7 @@ ERXD1       | RE0   |   16   |  A11     | RB1   | PGEC1
 ERXD0       | RE1   |   17   |  A12     | RB2   |
 ERXDV       | RE2   |   18   |  A13     | RB3   | SDO3
 EREFCLK     | RE3   |   19   |  A14     | RB4   |
-            | RE4   |   20   |  27-SS   | RG9   | SS2
+ERXERR      | RE4   |   20   |  27-SS   | RG9   | SS2
 ETXEN       | RE5   |   21   |  26-SDO  | RG8   | SDO2, SCL4
 ETXD0       | RE6   |   22   |  25-SDI  | RG7   | SDI2, SDA4
 LED, ETXD1  | RE7   |   23   |  24-SCK  | RG6   | SCK2
