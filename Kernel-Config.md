@@ -452,7 +452,7 @@ devices.
 
 The device names are translated to the appropriate
 major and minor device numbers on a per-machine basis.
-A file like "[$BSDSRC/sys/mips/conf/devices.machine](https://github.com/sergev/LiteBSD/blob/master/sys/mips/conf/devices.pic32)" 
+A file like "[$BSDSRC/sys/mips/conf/devices.machine](https://github.com/sergev/LiteBSD/blob/master/sys/mips/conf/devices.pic32)"
 (where "machine" is the machine type specified in the configuration file) is
 used to map a device name to its major block device number.
 The minor device number is calculated using the standard
@@ -545,7 +545,7 @@ _device_, a _flags_ field. It has the syntax
 
     flags number
 
-and is usually placed after the _csr_ specification.
+and is usually placed after other specifications.
 The _number_ is passed directly to the associated driver. The manual
 pages in section 4 should be consulted to determine how each
 driver uses this value (if at all). Communications interface
@@ -924,19 +924,16 @@ Device_spec   ::= device Dev_name Dev_info Int_spec
 
 Dev_name      ::= Dev NUMBER
 
-Dev           ::= uba | mba | ID
+Dev           ::= ID
 
 Dev_info      ::= Con_info [ Info ]*
 
 Con_info      ::= at Dev NUMBER
 
-Info          ::= csr NUMBER
-                | drive NUMBER
-                | slave NUMBER
+Info          ::= drive NUMBER
                 | flags NUMBER
 
-Int_spec      ::= vector ID [ ID ]*
-                | priority NUMBER
+Int_spec      ::= priority NUMBER
 ```
 
 
