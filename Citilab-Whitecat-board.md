@@ -1,6 +1,6 @@
-![ECMB](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/simmeters-ecmb-board.jpg)
+![Whitecat](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/whitecat-board.jpg)
 
-Simmeters ECMB is a prototype board based on
+Citilab Whitecat board is a single-layer prototype board based on
 [Microchip PIC32MZ](http://www.microchip.com/wwwproducts/Devices.aspx?product=PIC32MZ2048ECG100)
 microcontroller.
 
@@ -99,34 +99,34 @@ Pin # | Signal  | Function
 
 Any 3.3V-compliant USB-to-TTL module can be used to connect to UART1 serial port.
 
-UART module | ECMB Serial connector | PIC32
-------------|-----------------------|----------
-  RXD       | RXD                   | RF5 (42)
-  TXD       | TXD                   | RF4 (41)
-  GND       | GND                   | ---
+UART module | Whitecat serial connector | PIC32
+------------|---------------------------|----------
+  RXD       | RXD                       | RF5 (42)
+  TXD       | TXD                       | RF4 (41)
+  GND       | GND                       | ---
 
 
 # Ethernet module
 
 The [Waveshare LAN8720 module](http://www.wvshare.com/product/LAN8720-ETH-Board.htm)
 ([schematic](http://www.waveshare.com/w/upload/0/08/LAN8720-ETH-Board-Schematic.pdf))
-adds Ethernet functionality to the ECMB board.
+adds Ethernet functionality to the Whitecat board.
 
 ![LAN8720](http://www.waveshare.com/w/thumb.php?f=LAN8720-ETH-Board_l.jpg&width=300)
 
 Connection:
 
-LAN8720 | Name   | ECMB  | PIC32 | Description
---------|--------|-------|-------|-------------
-  1, 2  | VCC    | 8, 60 | ---   | +3.3V
-  3, 4  | GND    | 7, 59 | ---   | Ground
-  5     | MDC    | 30    | RB15  | EMDC
-  6     | MDIO   | 49    | RD1   | EMDIO
-  7     | CRS    | 62    | RE2   | ERXDV
-  8     | RETCLK | 63    | RE3   | EREFCLK
-  9     | RX1    | 58    | RE0   | ERXD1
-  10    | RX0    | 61    | RE1   | ERXD0
-  11    | TX0    | 2     | RE6   | ETXD0
-  12    | TX_EN  | 1     | RE5   | ETXEN
-  13    | n/c    | ---   | ---   | Not connected
-  14    | TX1    | 3     | RE7   | ETXD1
+LAN8720 | Name   | Whitecat | PIC32 | Description
+--------|--------|----------|-------|-------------
+  1, 2  | VCC    | 8, 60    | ---   | +3.3V
+  3, 4  | GND    | 7, 59    | ---   | Ground
+  5     | MDC    | 30       | RB15  | EMDC
+  6     | MDIO   | 49       | RD1   | EMDIO
+  7     | CRS    | 62       | RE2   | ERXDV
+  8     | RETCLK | 63       | RE3   | EREFCLK
+  9     | RX1    | 58       | RE0   | ERXD1
+  10    | RX0    | 61       | RE1   | ERXD0
+  11    | TX0    | 2        | RE6   | ETXD0
+  12    | TX_EN  | 1        | RE5   | ETXEN
+  13    | n/c    | ---      | ---   | Not connected
+  14    | TX1    | 3        | RE7   | ETXD1

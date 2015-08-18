@@ -1,4 +1,4 @@
-![SDZL](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/olimex-hmz144-board.jpg)
+![HMZ144](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/olimex-hmz144-board.jpg)
 
 [Olimex PIC32-HMZ144](https://www.olimex.com/Products/PIC/Development/PIC32-HMZ144/open-source-hardware)
 is a development board equipped with
