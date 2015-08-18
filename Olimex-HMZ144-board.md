@@ -219,3 +219,14 @@ RG0        | 43 | 44 | RK5
 RF8        | 45 | 46 | RK6
 RESET      | 47 | 48 | RK7
 GND        | 49 | 50 | GND
+
+# UART module
+
+Any 3.3V-compliant USB-to-TTL module can be used to connect to serial UART port.
+
+UART module | UEXT | PIC32 | Description
+------------|------|-------|-------------
+  +3.3V     |  1   | ---   | Power Supply
+  GND       |  2   | ---   | Ground
+  RXD       |  3   | RE8   | U2TX
+  TXD       |  4   | RE9   | U2RX
