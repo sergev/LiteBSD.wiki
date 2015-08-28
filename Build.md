@@ -55,6 +55,7 @@ HEX file for programming into the board is located as sys/compile/WIFIRE.pic32/v
 
 #### 6. Compile the filesystem ####
 Build the contents of the root filesystem:
+
     $ cd $BSDSRC
     $ bmake build
 
