@@ -1,7 +1,9 @@
 ![HMZ144](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/olimex-hmz144-board.jpg)
 
 [Olimex PIC32-HMZ144](https://www.olimex.com/Products/PIC/Development/PIC32-HMZ144/open-source-hardware)
-is a development board equipped with
+is a development board
+([schematic](https://github.com/OLIMEX/PIC32-HMZ144/blob/master/PIC32-HMZ144_Rev_C.pdf))
+equipped with
 [Microchip PIC32MZ](http://www.microchip.com/wwwproducts/Devices.aspx?product=PIC32MZ2048ECG100)
 microcontroller.
 
@@ -72,11 +74,11 @@ RD2    | EXT1/7    |
 RD3    | EXT1/8    |
 RD4    | EXT1/10   |
 RD5    | EXT1/12   |
-RD6    | EXT1/14   |
+RD6    | EXT1/14   | ETXEN
 RD7    | ---       | SD Data Out
 RD9    | EXT1/16   |
 RD10   | EXT1/18   | SCK4
-RD11   | EXT1/20   |
+RD11   | EXT1/20   | EMDC
 RD12   | EXT1/22   |
 RD13   | EXT1/24   |
 RD14   | UEXT/7    | SDI1
@@ -115,29 +117,29 @@ RH1    | EXT2/29   |
 RH2    | ---       | LED1
 RH3    | EXT2/27   |
 RH4    | EXT2/25   |
-RH5    | EXT2/23   |
+RH5    | EXT2/23   | ERXD1
 RH6    | EXT2/21   |
 RH7    | EXT2/19   |
-RH8    | EXT2/17   |
+RH8    | EXT2/17   | ERXD0
 RH9    | EXT2/15   |
 RH10   | EXT2/13   |
 RH11   | EXT2/11   |
 RH12   | EXT2/9    |
-RH13   | EXT2/7    |
+RH13   | EXT2/7    | ERXDV
 RH14   | EXT2/5    |
 RH15   | EXT2/3    |
 RJ0    | EXT2/4    |
-RJ1    | EXT2/6    |
+RJ1    | EXT2/6    | EMDIO
 RJ2    | EXT2/8    |
 RJ3    | EXT2/10   |
 RJ4    | EXT2/12   |
 RJ5    | ---       | SD Copy Protect
 RJ6    | EXT2/14   |
 RJ7    | EXT2/16   |
-RJ8    | EXT2/18   |
-RJ9    | EXT2/20   |
+RJ8    | EXT2/18   | ETXD0
+RJ9    | EXT2/20   | ETXD1
 RJ10   | EXT2/22   |
-RJ11   | EXT2/24   |
+RJ11   | EXT2/24   | EREFCLK
 RJ12   | EXT2/26   |
 RJ13   | EXT2/28   |
 RJ14   | EXT2/30   |
@@ -230,3 +232,29 @@ UART module | UEXT | PIC32 | Description
   GND       |  2   | ---   | Ground
   RXD       |  3   | RE8   | U2TX
   TXD       |  4   | RE9   | U2RX
+
+
+# Ethernet module
+
+The [Waveshare LAN8720 module](http://www.wvshare.com/product/LAN8720-ETH-Board.htm)
+([schematic](http://www.waveshare.com/w/upload/0/08/LAN8720-ETH-Board-Schematic.pdf))
+adds Ethernet functionality to the HMZ144 board.
+
+![LAN8720](http://www.waveshare.com/w/thumb.php?f=LAN8720-ETH-Board_l.jpg&width=300)
+
+Connection:
+
+LAN8720 | Name   | HMZ144   | PIC32 | Description
+--------|--------|----------|-------|-------------
+  1, 2  | VCC    | EXT1/1   | ---   | +3.3V
+  3, 4  | GND    | EXT1/2   | ---   | Ground
+  5     | MDC    | EXT1/20  | RD11  | EMDC
+  6     | MDIO   | EXT2/6   | RJ1   | EMDIO
+  7     | CRS    | EXT2/7   | RH13  | ERXDV
+  8     | RETCLK | EXT2/24  | RJ11  | EREFCLK
+  9     | RX1    | EXT2/23  | RH5   | ERXD1
+  10    | RX0    | EXT2/17  | RH8   | ERXD0
+  11    | TX0    | EXT2/18  | RJ8   | ETXD0
+  12    | TX_EN  | EXT1/14  | RD6   | ETXEN
+  13    | n/c    | ---      | ---   | Not connected
+  14    | TX1    | EXT2/20  | RJ9   | ETXD1
