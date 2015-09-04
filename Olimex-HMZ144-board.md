@@ -226,6 +226,8 @@ GND        | 49 | 50 | GND
 
 Any 3.3V-compliant USB-to-TTL module can be used to connect to serial UART port.
 
+![USB-to-Serial](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/usb-to-serial-adapter.png)
+
 UART module | UEXT | PIC32 | Description
 ------------|------|-------|-------------
   +3.3V     |  1   | ---   | Power Supply
