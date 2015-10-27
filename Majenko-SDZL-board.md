@@ -75,6 +75,31 @@ UART module | SDZL | PIC32 | Description
 
 # Ethernet module
 
+The [Waveshare LAN8720 module](http://www.wvshare.com/product/LAN8720-ETH-Board.htm)
+([schematic](http://www.waveshare.com/w/upload/0/08/LAN8720-ETH-Board-Schematic.pdf))
+adds Ethernet functionality to the SDZL board.
+
+![LAN8720](http://www.waveshare.com/w/thumb.php?f=LAN8720-ETH-Board_l.jpg&width=300)
+
+Connection:
+
+LAN8720 | Name   | SDZL     | PIC32 | Description
+--------|--------|----------|-------|-------------
+  1, 2  | VCC    | 3V3      | ---   | +3.3V
+  3, 4  | GND    | GND      | ---   | Ground
+  5     | MDC    | A0       | RB15  | EMDC
+  6     | MDIO   | 8        | RD1   | EMDIO
+  7     | CRS    | 18       | RE2   | ERXDV
+  8     | RETCLK | 19       | RE3   | EREFCLK
+  9     | RX1    | 16       | RE0   | ERXD1
+  10    | RX0    | 17       | RE1   | ERXD0
+  11    | TX0    | 22       | RE6   | ETXD0
+  12    | TX_EN  | 21       | RE5   | ETXEN
+  13    | n/c    | ---      | ---   | Not connected
+  14    | TX1    | 23       | RE7   | ETXD1
+
+# SPI Ethernet controller
+
 The [Digilent PmodNIC100 module](https://www.digilentinc.com/Products/Detail.cfm?NavPath=2,401,1003&Prod=PMOD-NIC100)
 ([manual](https://www.digilentinc.com/Data/Products/PMOD-NIC100/PmodNIC100_rm_RevA.pdf),
 [schematics](https://www.digilentinc.com/Data/Products/PMOD-NIC100/PmodNIC100_sch.pdf))
