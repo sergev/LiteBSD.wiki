@@ -15,6 +15,7 @@ Supported boards:
   * [Majenko SDZL board](Majenko SDZL board)
   * [Citilab Whitecat board](Citilab Whitecat board)
   * [Olimex HMZ144 board](Olimex HMZ144 board)
+  * [SnadPIC MZ board](SnadPIC MZ board)
 
 Technical docs:
   * [General Purpose IO Driver](General-Purpose-IO-Driver)
