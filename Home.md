@@ -8,6 +8,7 @@ Tutorials and guides:
   * [How to build a kernel and SD card image](Build)
   * [Building LiteBSD kernels with config](Kernel-Config)
   * [Networking](Networking)
+  * [ELF tool chain](ELF-toolchain)
 
 Supported boards:
   * [chipKIT WiFire board](chipKIT WiFire board)
