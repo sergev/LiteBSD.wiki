@@ -1,6 +1,8 @@
 void exit(int status);
 
+int x = 123;
+
 void start()
 {
-    exit(0);
+    exit(x);
 }
