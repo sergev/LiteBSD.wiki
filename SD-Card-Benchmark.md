@@ -17,5 +17,5 @@ time ls -lR / > /den/null
 
 Card | Size | Id | Clock | Write speed, kbytes/sec | Read speed, kbytes/sec | File scan, sec
 ------------------------------------|------|-------------------------|-------|------|------|-------
+Samsung microSDHC Class 6           | 8Gb  |`MBMS8GVCGBAW-C`         | 50MHz | 1730 | 3406 | 7.23 
 PNY Turbo Performance microSDHC I U3|32Gb  |`UDH32GU13R90SFMC4HA16FB`| 50MHz | 1401 | 3583 | 9.15 
-Samsung microSDHC Class 6           | 8Gb  |`MBMS8GVCGBAW-C`         | 50MHz | 1401 | 3583 | 9.15 
