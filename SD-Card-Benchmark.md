@@ -22,5 +22,7 @@ Samsung microSDHC Class 6           | 8Gb  |`MBMS8GVCGBAW-C`         | 50MHz | 1
 PNY Turbo Performance microSDHC I U3|32Gb  |`UDH32GU13R90SFMC4HA16FB`| 50MHz | 1401 | 3583 | 9.15 
 Lexar microSDHC Class 10            |32Gb  |`31354-C10-32GBM C`      | 50MHz | 1213 | 3482 | 9.77
 Lexar microSDHC Class 10            |16Gb  |`31354-C10-16GOM B`      | 50MHz | 1204 | 3497 | 8.97
+Lexar microSDHC Class 10            | 8Gb  |`31464-C10-8GBBM A`      | 50MHz | 1028 | 3488 | 9.83
 Sony microSDHC Class 10 U1          |16Gb  |`SR-16UY2`               | 50MHz | 827  | 3782 | 7.59 
+
 
