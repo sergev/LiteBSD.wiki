@@ -20,4 +20,7 @@ Card | Size | Id | Clock | Write speed, kbytes/sec | Read speed, kbytes/sec | Fi
 Samsung microSDHC EVO               |16Gb  |`MBMPAGVDDDCW-P`         | 50MHz | 2136 | 3357 | 7.26
 Samsung microSDHC Class 6           | 8Gb  |`MBMS8GVCGBAW-C`         | 50MHz | 1730 | 3406 | 7.23 
 PNY Turbo Performance microSDHC I U3|32Gb  |`UDH32GU13R90SFMC4HA16FB`| 50MHz | 1401 | 3583 | 9.15 
+Lexar microSDHC Class 10            |32Gb  |`31354-C10-32GBM C`      | 50MHz | 1213 | 3482 | 9.77
+Lexar microSDHC Class 10            |16Gb  |`31354-C10-16GOM B`      | 50MHz | 1204 | 3497 | 8.97
 Sony microSDHC Class 10 U1          |16Gb  |`SR-16UY2`               | 50MHz | 827  | 3782 | 7.59 
+
