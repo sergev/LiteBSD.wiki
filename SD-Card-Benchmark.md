@@ -17,5 +17,5 @@ time ls -lR / > /den/null
 
 Card | Size | Id | Write speed, kbytes/sec | Read speed, kbytes/sec | File scan, sec
 -------------------------|------|-----------------|------|------|-------
-Samsung microSDHC Class 6| 8 Gb |`MBMS8GVCGBAW-C`   | 1055 | 1611 | 16.51 
+Samsung microSDHC Class 6| 8Gb |`MBMS8GVCGBAW-C`   | 1055 | 1611 | 16.51 
 
