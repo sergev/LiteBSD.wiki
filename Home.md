@@ -19,6 +19,7 @@ Supported boards:
   * [SnadPIC MZ board](SnadPIC MZ board)
 
 Technical docs:
+  * [SD card benchmark](SD-Card-Benchmark)
   * [General Purpose IO Driver](General-Purpose-IO-Driver)
   * [Utilities for system statistics](Utilities for system statistics)
   * [UART pins on PIC32MZ microcontroller](PIC32MZ UART pins)
