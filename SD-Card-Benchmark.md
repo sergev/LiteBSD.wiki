@@ -15,7 +15,7 @@ File scan timing has been obtained using the following command:
 time ls -lR / > /den/null
 ```
 
-Card | Size | Id | Write speed, kbytes/sec | Clock | Read speed, kbytes/sec | File scan, sec
+Card | Size | Id | Clock | Write speed, kbytes/sec | Read speed, kbytes/sec | File scan, sec
 -------------------------|------|-------------------|-------|------|------|-------
 Samsung microSDHC Class 6| 8Gb  |`MBMS8GVCGBAW-C`   | 50MHz | 1401 | 3583 | 9.15 
 
