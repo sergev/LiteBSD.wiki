@@ -15,8 +15,9 @@ File scan timing was obtained using the following command:
 time ls -lR / > /den/null
 ```
 
-Card | Size | Id | Clock | Write/Read speed, kbytes/sec | File scan, sec
+Card                                | Size | Id     | Clock | Write/Read speed, kbytes/sec | File scan, sec
 ------------------------------------|------|-------------------------|-------|-------------|-------
+Delkin Devices microSD              |256Mb |`BSA256SCH80MS`          | 50MHz | 2378 / 3783 | 10.70
 Samsung microSDHC EVO               |16Gb  |`MBMPAGVDDDCW-P`         | 50MHz | 2136 / 3357 | 7.26
 Samsung microSDHC Class 6           | 8Gb  |`MBMS8GVCGBAW-C`         | 50MHz | 1730 / 3406 | 7.23 
 PNY Turbo Performance microSDHC I U3|32Gb  |`UDH32GU13R90SFMC4HA16FB`| 50MHz | 1401 / 3583 | 9.15 
