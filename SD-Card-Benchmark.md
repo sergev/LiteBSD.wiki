@@ -1,0 +1,16 @@
+SD and microSD cards are often used for embedded systems, due to their simple hardware interface. If you have an SPI port on your microcontroller, you can attach an SD card to it.
+
+Most modern SD cards are not optimized for SPI interface. It's hard to tell which card is better, until you test it on a real system. Here I collect results of my measurements for various SD and microSD cards, obtained using diskspeed utility on LiteBSD system.
+
+When invoked without parameters, diskspeed utility performs write and read tests of 8-Mbyte file using 4-kbyte blocks:
+```
+# diskspeed
+Testing 4-kbyte block size.
+Write speed: 8 Mbytes in 6.993 seconds = 1171 kbytes/sec
+ Read speed: 8 Mbytes in 2.334 seconds = 3509 kbytes/sec
+```
+
+File scan timing has been obtained using the following command:
+```
+time ls -lR / > /den/null
+```
