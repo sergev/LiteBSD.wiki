@@ -25,6 +25,7 @@ Kodak microSD                       | 2Gb  |`MMAGR02GUDCA-DB`        | 50MHz | 1
 Lexar microSDHC Class 10            |32Gb  |`31354-C10-32GBM C`      | 50MHz | 1213 / 3482 | 9.77
 Lexar microSDHC Class 10            |16Gb  |`31354-C10-16GOM B`      | 50MHz | 1204 / 3497 | 8.97
 Lexar microSDHC Class 10            | 8Gb  |`31464-C10-8GBBM A`      | 50MHz | 1028 / 3488 | 9.83
+Samsung microSD                     | 2Gb  |`MBMS2GMAGFAA-U2`        | 50MHz |  987 / 3367 | 10.15
 Nokia microSD                       |512Mb |`SDSDQ-512`              | 12MHz |  975 / 1296 | 22.09
 Kodak microSDHC Class 4             | 4Gb  |`31281-4GBOM B`          | 50MHz |  959 / 3754 | 8.76
 Sony microSDHC Class 10 U1          |16Gb  |`SR-16UY2`               | 50MHz |  827 / 3782 | 7.59 
