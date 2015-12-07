@@ -10,7 +10,7 @@ Write speed: 8 Mbytes in 6.993 seconds = 1171 kbytes/sec
  Read speed: 8 Mbytes in 2.334 seconds = 3509 kbytes/sec
 ```
 
-File scan timing has been obtained using the following command:
+File scan timing was obtained using the following command:
 ```
 time ls -lR / > /den/null
 ```
