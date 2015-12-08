@@ -20,7 +20,7 @@ Card                                | Size | Id       | Clock | Write/Read speed
 Delkin Devices microSD              |256Mb |`BSA256SCH80MS`          | 50MHz | **2378** / 3783 | 10.70
 **Samsung microSDHC EVO**           | 16Gb |`MBMPAGVDDDCW-P`         | 50MHz | 2136 / 3357     | 7.26
 Samsung microSDHC Class 6           |  8Gb |`MBMS8GVCGBAW-C`         | 50MHz | 1730 / 3406     | 7.23 
-Lexar 300x microSDHC I Class 10 U1  | 16Gb | 31404-C10-16GBBM A      | 50MHz | 1559 / 3738     | **7.15**
+Lexar 300x microSDHC I Class 10 U1  | 16Gb |`31404-C10-16GBBM A`     | 50MHz | 1559 / 3738     | **7.15**
 PNY Turbo Performance microSDHC I U3| 32Gb |`UDH32GU13R90SFMC4HA16FB`| 50MHz | 1401 / 3583     | 9.15 
 Kodak microSD                       |  2Gb |`MMAGR02GUDCA-DB`        | 50MHz | 1231 / **3955** | 10.07
 Lexar microSDHC Class 10            | 32Gb |`31354-C10-32GBM C`      | 50MHz | 1213 / 3482     | 9.77
