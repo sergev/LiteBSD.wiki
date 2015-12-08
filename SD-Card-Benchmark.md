@@ -18,8 +18,8 @@ time ls -lR / > /dev/null
 Card                                | Size | Id       | Clock | Write/Read speed, kbytes/sec | File scan, sec
 ------------------------------------|------|-------------------------|-------|-----------------|-------
 Delkin Devices microSD              |256Mb |`BSA256SCH80MS`          | 50MHz | **2378** / 3783 | 10.70
-**Samsung microSDHC EVO**           | 16Gb |`MBMPAGVDDDCW-P`         | 50MHz | 2136 / 3357     | 7.26
-Samsung microSDHC Class 6           |  8Gb |`MBMS8GVCGBAW-C`         | 50MHz | 1730 / 3406     | 7.23 
+**Samsung microSDHC EVO** (yellow)  | 16Gb |`MBMPAGVDDDCW-P`         | 50MHz | 2136 / 3357     | 7.26
+Samsung microSDHC Class 6 (blue)    |  8Gb |`MBMS8GVCGBAW-C`         | 50MHz | 1730 / 3406     | 7.23 
 Lexar 300x microSDHC I Class 10 U1  | 16Gb |`31404-C10-16GBBM A`     | 50MHz | 1559 / 3738     | 7.15
 ADATA microSD                       |  2Gb |`MMAUR02GUBCL-NJ`        | 50MHz | 1418 / **4057** | **5.30**
 PNY Turbo Performance microSDHC I U3| 32Gb |`UDH32GU13R90SFMC4HA16FB`| 50MHz | 1401 / 3583     | 9.15 
