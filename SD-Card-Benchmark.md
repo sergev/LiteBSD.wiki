@@ -23,6 +23,7 @@ Samsung microSDHC Class 6 (blue)    |  8Gb |`MBMS8GVCGBAW-C`         | 50MHz | 1
 Lexar 300x microSDHC I Class 10 U1  | 16Gb |`31404-C10-16GBBM A`     | 50MHz | 1559 / 3738     | 7.15
 ADATA microSD                       |  2Gb |`MMAUR02GUBCL-NJ`        | 50MHz | 1418 / **4057** | **5.30**
 PNY Turbo Performance microSDHC I U3| 32Gb |`UDH32GU13R90SFMC4HA16FB`| 50MHz | 1401 / 3583     | 9.15 
+PNY microSDHC I U1                  | 16Gb |`UD16GU1R90XMC2LB`       | 50MHz | 1266 / 3891     | 6.83 
 Kodak microSD                       |  2Gb |`MMAGR02GUDCA-DB`        | 50MHz | 1231 / 3955     | 10.07
 Lexar microSDHC Class 10            | 32Gb |`31354-C10-32GBM C`      | 50MHz | 1213 / 3482     | 9.77
 Lexar microSDHC Class 10            | 16Gb |`31354-C10-16GOM B`      | 50MHz | 1204 / 3497     | 8.97
@@ -32,4 +33,3 @@ Nokia microSD                       |512Mb |`SDSDQ-512`              | 12MHz |  
 Kodak microSDHC Class 4             |  4Gb |`31281-4GBOM B`          | 50MHz |  959 / 3754     | 8.76
 Sony microSDHC Class 10 U1          | 16Gb |`SR-16UY2`               | 50MHz |  827 / 3782     | 7.59 
 Lexar microSD                       |  2Gb |`MM8GR02GUACY-NA`        | 50MHz |  690 / 3878     | 15.67
-
