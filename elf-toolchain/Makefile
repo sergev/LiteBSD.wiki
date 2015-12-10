@@ -2,16 +2,16 @@
 
 CFLAGS          = -EL -mips32r2 -Wall -Werror -O
 LDFLAGS         = -EL -mips32r2 -nostdlib
-CC              = $(MIPS_GCC_ROOT)/bin/mips-elf-gcc
-LD              = $(MIPS_GCC_ROOT)/bin/mips-elf-ld
-OBJDUMP         = $(MIPS_GCC_ROOT)/bin/mips-elf-objdump
+CC              = $(MIPS_GCC_ROOT)/bin/mips-sde-elf-gcc
+LD              = $(MIPS_GCC_ROOT)/bin/mips-sde-elf-ld
+OBJDUMP         = $(MIPS_GCC_ROOT)/bin/mips-sde-elf-objdump
 
 all:            test.elf
 
 test.elf:       start.o exit.o elf32-mips-le.ld
 		$(LD) $(LDFLAGS) -Telf32-mips-le.ld start.o exit.o $(LIBS) -o $@
 		$(OBJDUMP) -S $@ > test.dis
-		/Users/vak/Project/elftoolchain/readelf/readelf -a $@ > test.readelf
+		/home/vak/Project/elftoolchain/readelf/readelf -a $@ > test.readelf
 
 %.o:            %.c
 		$(CC) $(CFLAGS) -c $< -o $@

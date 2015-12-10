@@ -1,16 +1,16 @@
 /*
  * GNU linker script, for MIPS little endian executables.
  */
-OUTPUT_FORMAT("elf32-littlemips", "elf32-bigmips",
-	      "elf32-littlemips")
+OUTPUT_FORMAT("elf32-tradlittlemips", "elf32-tradbigmips",
+	      "elf32-tradlittlemips")
 OUTPUT_ARCH(mips)
-ENTRY(__start)
+ENTRY(start)
 /*SEARCH_DIR("=/usr/lib");*/
 SECTIONS
 {
   /* Read-only sections, merged into text segment: */
-  PROVIDE (__executable_start = SEGMENT_START("text-segment", 0x0400000));
-  . = SEGMENT_START("text-segment", 0x0400000);
+  PROVIDE (__executable_start = SEGMENT_START("text-segment", 0x0400000 + 0x74));
+  . = SEGMENT_START("text-segment", 0x0400000 + 0x74);
   .interp         : { *(.interp) }
   .reginfo        : { *(.reginfo) }
   .note.gnu.build-id : { *(.note.gnu.build-id) }
@@ -115,7 +115,7 @@ SECTIONS
   .iplt           : { *(.iplt) }
   /* Align the end of data segment to page boundary. */
   . = ALIGN(. != 0 ? 4096 : 1);
-  . = DATA_SEGMENT_ALIGN (CONSTANT (MAXPAGESIZE), CONSTANT (COMMONPAGESIZE));
+  . = DATA_SEGMENT_ALIGN (4096, 4096);
 
   /* Exception handling  */
   .eh_frame       : ONLY_IF_RW { KEEP (*(.eh_frame)) *(.eh_frame.*) }
