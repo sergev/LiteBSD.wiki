@@ -130,3 +130,4 @@ LAN8720 | Name   | Whitecat | PIC32 | Description
   12    | TX_EN  | 1        | RE5   | ETXEN
   13    | n/c    | ---      | ---   | Not connected
   14    | TX1    | 3        | RE7   | ETXD1
+
