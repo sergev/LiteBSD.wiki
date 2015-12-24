@@ -1,3 +1,5 @@
+![Whitecat](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/whitecat-board-early.jpg)
+
 ![Whitecat](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/whitecat-board.jpg)
 
 Citilab Whitecat board is a single-layer prototype board based on
