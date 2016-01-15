@@ -98,6 +98,6 @@ The resulting file is sdcard.img. It contains three partitions: root filesystem 
 
 You need to put a filesystem image on a SD card.  On Windows, use [Win32DiskImager utility](http://sourceforge.net/projects/win32diskimager/files/Archive/). On Linux or Mac OS, run:
 
-    $ make installfs SDCARD=/dev/XYZ
+    $ sudo bmake installfs SDCARD=/dev/XYZ
 
 Here `XYZ` is a device name of SD card, as recognized by Linux (sdb in my case). Use lsblk utility to find out the device name.
