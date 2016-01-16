@@ -30,7 +30,7 @@ Available options to configure:
  lists_dir          | "/var/lib/opkg/lists"  | Store package lists here
  lock_file          | "/var/run/opkg.lock"   | Lock file for shared access
  info_dir           | "/var/lib/opkg/info"   | Store package info files here
- status_file        | "/var/lib/opkg/status" | 
+ status_file        | "/var/lib/opkg/status" | Save package status here
  force_maintainer   | False                  | Overwrite preexisting config files
  ignore_maintainer  | False                  | Keep preexisting config files
  ignore_uid         | False                  | Ignore owner id when extracting package files
