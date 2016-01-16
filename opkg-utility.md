@@ -18,10 +18,10 @@ The following statements are available:
 * `dist name url` -- Add a source with Debian structure 
 * `dist/gz name url` -- Add a source with Debian structure, gzipped
 * `dest name path` -- Register destination with given path
-* `arch name priority` -- Extend the list of supported architectures 
+* `arch name priority` -- Register architecture with given priority 
 
 
-### `option` statement
+### Configuration options
 
 Available options to configure:
 
@@ -71,3 +71,14 @@ The format of destination lines is simply the keyword dest, followed by a name f
 opkg install somepackage -d destination_name
 ```
 By default, the only destination is "root", with path "/".
+
+
+### Adjust Architectures
+
+By default, opkg only allows packages with the architecture all (= architecture independent) and the architecture of the installed target (mipsel for example). In order to source packages from a foreign, but compatible target, the list of allowed architectures can be overrided in opkg.conf with the use of arch options. For example:
+```
+arch all 100
+arch mips32r2el 200
+arch mips64r2el 300
+```
+The number specifies a priority index which is used by opkg to determine which package to prefer in case it is available in multiple architectures.
