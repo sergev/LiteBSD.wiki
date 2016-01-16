@@ -17,7 +17,7 @@ The following statements are available:
 * `src/gz name url` -- Add a source with gzipped data 
 * `dist name url` -- Add a source with Debian structure 
 * `dist/gz name url` -- Add a source with Debian structure, gzipped
-* `dest`
+* `dest name path` -- Register destination with given path
 * `arch`
 
 ### `option` statement
