@@ -12,13 +12,13 @@ dest ram /tmp
 ```
 
 The following statements are available:
-* option
-* dist
-* dist/gz
-* src
-* src/gz
-* dest
-* arch
+* `option name value` -- Set value for an option
+* `src name url` -- Add a data source
+* `src/gz name url` -- Add a source with gzipped data 
+* `dist name url` -- Add a source with Debian structure 
+* `dist/gz name url` -- Add a source with Debian structure, gzipped
+* `dest`
+* `arch`
 
 ### `option` statement
 
