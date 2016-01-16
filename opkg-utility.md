@@ -67,7 +67,7 @@ Available options to configure:
 ### Installation Destinations
 
 The format of destination lines is simply the keyword dest, followed by a name for this destination (this can be anything), followed by a filesystem location. Any destination that has been thus configured can then be specified on the opkg command line like this:
-
+```
 opkg install somepackage -d destination_name
-
+```
 By default, the only destination is "root", with path "/".
