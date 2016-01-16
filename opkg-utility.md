@@ -52,16 +52,14 @@ Available options to configure:
  download_only      | False                  | No action, download only
  nodeps             | False                  | Do not follow dependencies
  no_install_recommends | False               | Do not install any recommended packages
- offline_root       | ---                    | Use this directory as the root for offline installation of packages
- overlay_root       | ---                    |
- proxy_passwd
- proxy_user
- query-all
- tmp_dir
- volatile_cache
- verbosity
- overwrite_no_owner
- combine
- cache_local_files
+ offline_root       | ---                    | Use this directory as the root for offline installation
+ overlay_root       | ---                    | Check this directory for free space, instead of root
+ query-all          | False                  | Query all packages not just those installed
+ tmp_dir            | "/tmp"                 | Use this directory for temporary files 
+ volatile_cache     | False                  | Clear cache directory on exit
+ verbosity          | 2                      | Verbosity level: 0-errors, 1-notice, 2-info, 3-debug, 4-debug2
+ overwrite_no_owner | False                  | Allowing un-owned files to be overwritten during package install
+ combine            | False                  | Combine upgrade and install operations
+ cache_local_files  | False                  | Copy local files into the cache when downloading
 
 TODO
