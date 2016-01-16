@@ -18,7 +18,8 @@ The following statements are available:
 * `dist name url` -- Add a source with Debian structure 
 * `dist/gz name url` -- Add a source with Debian structure, gzipped
 * `dest name path` -- Register destination with given path
-* `arch`
+* `arch name priority` -- Extend the list of supported architectures 
+
 
 ### `option` statement
 
@@ -62,4 +63,11 @@ Available options to configure:
  combine            | False                  | Combine upgrade and install operations
  cache_local_files  | False                  | Copy local files into the cache when downloading
 
-TODO
+
+### Installation Destinations
+
+The format of destination lines is simply the keyword dest, followed by a name for this destination (this can be anything), followed by a filesystem location. Any destination that has been thus configured can then be specified on the opkg command line like this:
+
+opkg install somepackage -d destination_name
+
+By default, the only destination is "root", with path "/".
