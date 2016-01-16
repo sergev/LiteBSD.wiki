@@ -12,13 +12,13 @@ dest ram /tmp
 ```
 
 The following statements are available:
-option
-dist
-dist/gz
-src
-src/gz
-dest
-arch
+* option
+* dist
+* dist/gz
+* src
+* src/gz
+* dest
+* arch
 
 
 TODO
