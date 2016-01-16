@@ -48,12 +48,12 @@ Available options to configure:
  http_proxy         | ---                    | Proxy for HTTP access
  https_proxy        | ---                    | Proxy for HTTPS access
  no_proxy           | ---                    | Set environment variable no_proxy 
- noaction
- download_only
- nodeps
- no_install_recommends
- offline_root
- overlay_root
+ noaction           | False                  | No action, test only
+ download_only      | False                  | No action, download only
+ nodeps             | False                  | Do not follow dependencies
+ no_install_recommends | False               | Do not install any recommended packages
+ offline_root       | ---                    | Use this directory as the root for offline installation of packages
+ overlay_root       | ---                    |
  proxy_passwd
  proxy_user
  query-all
