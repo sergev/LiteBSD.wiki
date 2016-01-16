@@ -23,9 +23,10 @@ The following statements are available:
 ### `option` statement
 
 Available options to configure:
+
     Option             | Default 
 -----------------------|--------
-    cache_dir
+    cache_dir          |
     lists_dir
     lock_file
     info_dir
