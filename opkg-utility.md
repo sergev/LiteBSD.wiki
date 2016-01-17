@@ -28,10 +28,10 @@ Available options to configure:
  Option             | Default                | Description
 --------------------|------------------------|----
  cache_dir          | "/var/cache/opkg"      | Store downloaded files here
- lists_dir          | "/var/lib/opkg/lists"  | Store package lists here
+ lists_dir          | "/var/lib/opkg/lists"  | Store package lists or remote repositories here
  lock_file          | "/var/run/opkg.lock"   | Lock file for shared access
- info_dir           | "/var/lib/opkg/info"   | Store package info files here
- status_file        | "/var/lib/opkg/status" | Save destination status here
+ info_dir           | "/var/lib/opkg/info"   | Store control files of installed packages here
+ status_file        | "/var/lib/opkg/status" | Keep a list of installed packages here
  force_maintainer   | False                  | Overwrite preexisting config files
  ignore_maintainer  | False                  | Keep preexisting config files
  ignore_uid         | False                  | Ignore owner id when extracting package files
