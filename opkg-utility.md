@@ -6,9 +6,13 @@ TODO
 
 A configuration is performed via a set of files `/etc/opkg/*.conf`. Typical configuration may look like this:
 ```
-src/gz snapshots http://downloads.openwrt.org/snapshots/trunk/ar71xx/packages
-dest root /
-dest ram /tmp
+src base http://packages.litebsd.org/mipsel/base
+option cache_dir "/var/cache/opkg"
+option lists_dir "/var/lib/opkg/lists"
+option info_dir "/var/lib/opkg/info"
+option status_file "/var/lib/opkg/status"
+option lock_file "/var/run/opkg.lock"
+option tmp_dir "/tmp"
 ```
 
 The following statements are available:
