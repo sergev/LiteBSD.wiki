@@ -1,4 +1,4 @@
-# opkg: package manager
+# opkg: Package Manager
 
 TODO
 
