@@ -1,4 +1,4 @@
-# opkg package managing utility
+# opkg: package manager
 
 TODO
 
