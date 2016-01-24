@@ -1,4 +1,4 @@
-![Whitecat](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/whitecat-board-new.jpg)
+![Whitecat](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/whitecat-board-x1.png)
 
 Citilab Whitecat board is a single-layer prototype board based on
 [Microchip PIC32MZ](http://www.microchip.com/wwwproducts/Devices.aspx?product=PIC32MZ2048ECG100)
