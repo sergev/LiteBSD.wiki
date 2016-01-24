@@ -28,70 +28,56 @@ A rich set of peripheral functions is available: UART, SPI, I2C, I2S, ADC, timer
 
 Pin # | Signal  | Function
 ------|---------|-----------
-   1  | RE5     | ETXEN
-   2  | RE6     | ETXD0
-   3  | RE7     | ETXD1
-   4  | RG6     | SCK2
-   5  | RG7     | SDA4, SDI2
-   6  | RG8     | SCL4, SDO2
-   7  | ---     | Ground
-   8  | ---     | +3.3V
-   9  | MCLR    |
-   10 | RG9     | SS2
-   11 | RB5     | LED1
-   12 | RB4     | LED2
-   13 | RB3     | LED3, CAN1RX
-   14 | RB2     | LED4
-   15 | RB1     | PGEC1
-   16 | RB0     | PGED1
-   17 | RB6     | PGEC2, U2TX
-   18 | RB7     | PGED2, U2RX
-   19 | ---     | +3.3V
-   20 | ---     | Ground
-   21 | RB8     | CAN2RX
-   22 | RB9     | CAN1TX
-   23 | RB10    | TMS
-   24 | RB11    | TDO
-   25 | ---     | Ground
-   26 | ---     | +3.3V
-   27 | RB12    | TCK
-   28 | RB13    | TDI
-   29 | RB14    | SCK3, CAN2TX
-   30 | RB15    | EMDC
-   31 | RC12    | OSCI
-   32 | RC15    | OSCO
-   33 | VBUS    |
-   34 | VUSB3V3 |
-   35 | ---     | Ground
-   36 | D-      |
-   37 | D+      |
-   38 | RF3     | USBID
-   39 | ---     | +3.3V
-   40 | ---     | Ground
-   41 | RF4     | SDA5, U1RX
-   42 | RF5     | SCL5, U1TX
-   43 | RD9     | SDA1
-   44 | RD10    | SCL1, SCK4
-   45 | RD11    |
-   46 | RD0     | INT0
-   47 | RC13    | SOSCI, U3RX
-   48 | RC14    | SOSCO, U3TX
-   49 | RD1     | EMDIO, SCK1
-   50 | RD2     | SDA3
-   51 | RD3     | SCL3
-   52 | RD4     | U4TX
-   53 | RD5     | U4RX
-   54 | ---     | +3.3V
-   55 | ---     | Ground
-   56 | RF0     |
-   57 | RF1     |
-   58 | RE0     | ERXD1
-   59 | ---     | Ground
-   60 | ---     | +3.3V
-   61 | RE1     | ERXD0
-   62 | RE2     | ERXDV
-   63 | RE3     | EREFCLK
-   64 | RE4     | ERXERR
+ P01  | ---     | 5V
+ P02  | ---     | GND
+ P03  | ---     | 3V3
+ P04  | ---     | GND
+ P05  | ---     | MCLR
+ P06  | RG8     | SDO2, SCL4
+ P07  | RG9     | SS2
+ P08  | RB5     |
+ P09  | RB4     |
+ P10  | RB3     |
+ P11  | RB2     |
+ P12  | RB1     | PGEC1
+ P13  | RB0     | PGED1
+ P14  | RB6     | U2TX, PGEC2
+ P15  | RB7     | U2RX, PGED2
+ P16  | RB8     |
+ P17  | RB15    |
+ P18  | RB13    | TDI
+ P19  | RB12    | TCK
+ P20  | RC15    | OSCO
+ P21  | RF3     | LED
+ P22  | ---     | 5V
+ P23  | ---     | D-
+ P24  | ---     | D+
+ P25  | ---     | GND
+ P26  | ---     | GND
+ P27  | RD9     | SDA1
+ P28  | RD10    | SCK4, SCL1
+ P29  | RD11    |
+ P30  | RD0     | INT0
+ P31  | RC13    | U3RX, SOSCI
+ P32  | RC14    | U3TX, SOSCO
+ P33  | ---     | CANH
+ P34  | ---     | CANL
+ P35  | RD4     | U4TX
+ P36  | RD5     | U4RX
+ P37  | RE0     |
+ P38  | RE1     |
+ P39  | RE2     |
+ P40  | RE3     |
+ P41  | RE4     |
+ P42  | RE5     |
+ P43  | RE6     |
+ P44  | RE7     |
+ P45  | RG6     | SCK2
+ P46  | RG7     | SDI2, SDA4
+ P47  | ---     | GND
+ P48  | ---     | 3V3
+ P49  | ---     | GND
+ P50  | ---     | 5V
 
 
 # Ethernet controller

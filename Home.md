@@ -14,7 +14,7 @@ Supported boards:
   * [chipKIT WiFire board](chipKIT WiFire board)
   * [Microchip Multimedia Expansion Board II](Microchip MEB II board)
   * [Majenko SDZL board](Majenko SDZL board)
-  * [Citilab Whitecat board](Citilab Whitecat board)
+  * [Citilab Whitecat board](Citilab Whitecat X1 board)
   * [Olimex HMZ144 board](Olimex HMZ144 board)
   * [SnadPIC MZ board](SnadPIC MZ board)
 
