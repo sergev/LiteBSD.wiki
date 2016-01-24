@@ -1,17 +1,18 @@
 ![Whitecat](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/whitecat-board-x1.png)
 
-Citilab Whitecat board is a single-layer prototype board based on
+Citilab Whitecat X1 is a development board based on
 [Microchip PIC32MZ](http://www.microchip.com/wwwproducts/Devices.aspx?product=PIC32MZ2048ECG100)
 microcontroller.
 
 Features:
  * PIC32MZ microcontroller 200 MHz (MIPS architecture, DSP)
- * 45 available i/o pins, 5V tolerant
- * 24 analog inputs, 0V to 3.3V voltage range
+ * 36 available i/o pins, 5V tolerant
+ * 12 analog inputs, 0V to 3.3V voltage range
+ * Serial port via USB convertor (Silabs CP2104)
  * Micro SD card connector at SPI2
+ * CAN interface
  * On-board oscillator 24 MHz
- * Four user LEDs
- * ICSP port
+ * One user LED
  * 3.3V operating voltage
  * Power input from mini-USB connector
 
@@ -19,13 +20,11 @@ Memory:
  * 2 Mbytes of program Flash memory
  * 160 kbytes of additional boot Flash memory
  * 512 kbytes of RAM
+ * 16 Mbytes of external serial Flash memory
 
 A rich set of peripheral functions is available: UART, SPI, I2C, I2S, ADC, timers.
-Two internal oscillators available: 8 MHz and 32 kHz.
 
 # Signals
-
-All PIC32 i/o signals are available on header pins.
 
 Pin # | Signal  | Function
 ------|---------|-----------
@@ -95,25 +94,14 @@ Pin # | Signal  | Function
    64 | RE4     | ERXERR
 
 
-# UART module
-
-Any 3.3V-compliant USB-to-TTL module can be used to connect to UART1 serial port.
-
-UART module | Whitecat serial connector | PIC32
-------------|---------------------------|----------
-  RXD       | RXD                       | RF5 (42)
-  TXD       | TXD                       | RF4 (41)
-  GND       | GND                       | ---
-
-
-# SPI Ethernet controller
+# Ethernet controller
 
 The [Digilent PmodNIC100 module](https://www.digilentinc.com/Products/Detail.cfm?NavPath=2,401,1003&Prod=PMOD-NIC100)
 ([manual](https://www.digilentinc.com/Data/Products/PMOD-NIC100/PmodNIC100_rm_RevA.pdf),
 [schematics](https://www.digilentinc.com/Data/Products/PMOD-NIC100/PmodNIC100_sch.pdf))
 can add Ethernet functionality to the Whitecat board. It features the
 [Microchip ENC424J600 Stand-Alone Ethernet Controller](http://www.microchip.com/wwwproducts/Devices.aspx?dDocName=en542414&redirects=ENC424J600)
-([data sheet](http://ww1.microchip.com/downloads/en/DeviceDoc/39935c.pdf)).
+([data sheet](http://ww1.microchip.com/downloads/en/DeviceDoc/39935c.pdf)) with SPI interface.
 
 ![PmodNIC100](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/pmodnic100.jpg)
 
