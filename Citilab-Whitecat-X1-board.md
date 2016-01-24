@@ -54,10 +54,10 @@ Pin # | Signal  | Function
  P24  | ---     | D+
  P25  | ---     | GND
  P26  | ---     | GND
- P27  | RD9     | SDA1
+ P27  | RD9     | SS4, SDA1
  P28  | RD10    | SCK4, SCL1
- P29  | RD11    |
- P30  | RD0     | INT0
+ P29  | RD11    | SDI4
+ P30  | RD0     | SDO4
  P31  | RC13    | U3RX, SOSCI
  P32  | RC14    | U3TX, SOSCO
  P33  | ---     | CANH
