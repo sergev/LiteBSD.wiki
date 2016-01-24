@@ -106,27 +106,25 @@ UART module | Whitecat serial connector | PIC32
   GND       | GND                       | ---
 
 
-# Ethernet module
+# SPI Ethernet controller
 
-The [Waveshare LAN8720 module](http://www.wvshare.com/product/LAN8720-ETH-Board.htm)
-([schematic](http://www.waveshare.com/w/upload/0/08/LAN8720-ETH-Board-Schematic.pdf))
-adds Ethernet functionality to the Whitecat board.
+The [Digilent PmodNIC100 module](https://www.digilentinc.com/Products/Detail.cfm?NavPath=2,401,1003&Prod=PMOD-NIC100)
+([manual](https://www.digilentinc.com/Data/Products/PMOD-NIC100/PmodNIC100_rm_RevA.pdf),
+[schematics](https://www.digilentinc.com/Data/Products/PMOD-NIC100/PmodNIC100_sch.pdf))
+can add Ethernet functionality to the Whitecat board. It features the
+[Microchip ENC424J600 Stand-Alone Ethernet Controller](http://www.microchip.com/wwwproducts/Devices.aspx?dDocName=en542414&redirects=ENC424J600)
+([data sheet](http://ww1.microchip.com/downloads/en/DeviceDoc/39935c.pdf)).
 
-![LAN8720](http://www.waveshare.com/w/thumb.php?f=LAN8720-ETH-Board_l.jpg&width=300)
+![PmodNIC100](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/pmodnic100.jpg)
 
-Connection:
+Proposed connection:
 
-LAN8720 | Name   | Whitecat | PIC32 | Description
---------|--------|----------|-------|-------------
-  1, 2  | VCC    | 8, 60    | ---   | +3.3V
-  3, 4  | GND    | 7, 59    | ---   | Ground
-  5     | MDC    | 30       | RB15  | EMDC
-  6     | MDIO   | 49       | RD1   | EMDIO
-  7     | CRS    | 62       | RE2   | ERXDV
-  8     | RETCLK | 63       | RE3   | EREFCLK
-  9     | RX1    | 58       | RE0   | ERXD1
-  10    | RX0    | 61       | RE1   | ERXD0
-  11    | TX0    | 2        | RE6   | ETXD0
-  12    | TX_EN  | 1        | RE5   | ETXEN
-  13    | n/c    | ---      | ---   | Not connected
-  14    | TX1    | 3        | RE7   | ETXD1
+PmodNIC100 | Name       |Whitecat| PIC32 | Description
+-----------|------------|--------|-------|-------------
+  1        | SS2        |   P07  | RG9   | Slave Select
+  2        | SDO2       |   P06  | RG8   | Master out/Slave in Data
+  3        | SDI2       |   P46  | RG7   | Master in/Slave out Data
+  4        | SCK2       |   P45  | RG6   | Serial Clock
+  5, 11    | GND        |   P47  | ---   | Ground
+  6, 12    | 3V3        |   P48  | ---   | Power Supply
+  7        | /INT2      |   P17  | RB15  | Interrupt Signal
