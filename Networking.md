@@ -23,10 +23,10 @@ en0: link up, 100Mbps, full duplex
 
 ### Startup and configuration
 
-When Ethernet interface en0 is present in the kernel, the startup script /etc/netstart activates it with predefined IP address 20.2.2.1:
+When Ethernet interface en0 is present in the kernel, the startup script /etc/netstart activates it with predefined IP address 10.0.2.15:
 ```
 if ifconfig en0 >/dev/null 2>&1; then
-    ifconfig en0 inet 20.2.2.1
+    ifconfig en0 inet 10.0.2.15
 fi
 ```
 You can modify the IP address or the whole script to match your desired configuration. By default, the following services are activated. See [file /etc/inetd.conf](https://github.com/sergev/LiteBSD/blob/master/etc/inetd.conf) for details.
@@ -44,25 +44,26 @@ telnet  | tcp 23  | /usr/libexec/telnetd
 
 In case your network is properly configured and Ethernet cable attached, you can test it with ping utility:
 ```
-# ping 20.2.2.2
-PING 20.2.2.2 (20.2.2.2): 56 data bytes
-64 bytes from 20.2.2.2: icmp_seq=0 ttl=64 time=1.082 ms
-64 bytes from 20.2.2.2: icmp_seq=1 ttl=64 time=0.554 ms
-64 bytes from 20.2.2.2: icmp_seq=2 ttl=64 time=0.559 ms
+# ping 10.0.2.2
+PING 10.0.2.2 (10.0.2.2): 56 data bytes
+64 bytes from 10.0.2.2: icmp_seq=0 ttl=255 time=2.104 ms
+64 bytes from 10.0.2.2: icmp_seq=1 ttl=255 time=0.194 ms
+64 bytes from 10.0.2.2: icmp_seq=2 ttl=255 time=0.169 ms
+64 bytes from 10.0.2.2: icmp_seq=3 ttl=255 time=0.14 ms
 ^C
---- 20.2.2.2 ping statistics ---
-3 packets transmitted, 3 packets received, 0% packet loss
-round-trip min/avg/max = 0.554/0.731/1.082 ms
+--- 10.0.2.2 ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max = 0.14/0.651/2.104 ms
 ```
 
 Use netstat utility to view the network interface statistics:
 ```
 # netstat -i
 Name  Mtu   Network     Address            Ipkts Ierrs    Opkts Oerrs  Coll
-en0   1500  <Link>      0.1e.c0.cb.28.35     221     0      233     0     0
-en0   1500  20          20.2.2.1             221     0      233     0     0
-lo0   1536  <Link>                            26     0       26     0     0
-lo0   1536  your-net    localhost             26     0       26     0     0
+en0   1500  <Link>      52.54.0.12.34.56       5     0        6     0     0
+en0   1500  10          10.0.2.15              5     0        6     0     0
+lo0   1536  <Link>                             0     0        0     0     0
+lo0   1536  your-net    127.0.0.1              0     0        0     0     0
 ```
 
 ### Telnet service
@@ -102,25 +103,16 @@ Don't login as root, use the su command.
 # _
 ```
 
-Outgoing connection to remote Linux CentOS machine:
+Outgoing connection to remote server:
 ```
-# telnet 20.2.2.2
-Trying 20.2.2.2...
-Connected to 20.2.2.2.
-Operating in obsolete linemode
-Local character echo
+# telnet rainmaker.wunderground.com
+Trying 38.102.137.140...
+Connected to rainmaker.wunderground.com.
 Escape character is '^]'.
-CentOS release 6.5 (Final)
-Kernel 2.6.32-431.20.3.el6.x86_64 on an x86_64
-login: sergev
-Password: ******
-Last login: Wed Mar 18 17:29:24 from 20.2.2.1
-(centos)$ uname
-Linux
-(centos)$ exit
-logout
-Connection closed by foreign host.
-# _
+------------------------------------------------------------------------------
+*               Welcome to THE WEATHER UNDERGROUND telnet service!           *
+------------------------------------------------------------------------------
+...
 ```
 
 ### FTP service
@@ -174,14 +166,17 @@ drwxrwxr-x  7 root  wheel   512 Mar  2 12:11 var
 ftp> _
 ```
 
-You can also make outgoing FTP connections (still buggy!):
+You can also make outgoing FTP connections:
 ```
-# ftp 20.2.2.2
-Connected to 20.2.2.2.
-220 (vsFTPd 2.2.2)
-Name (20.2.2.2:root): sergev
-331 Please specify the password.
-Password: ******
+# ftp ftp.gnu.org.
+Connected to ftp.gnu.org.
+220 GNU FTP server ready.
+Name (ftp.gnu.org.:root): ftp
+230-...
+230 Login successful.
+Remote system type is UNIX.
+Using binary mode to transfer files.
+ftp> 
 ```
 
 ### Application development
