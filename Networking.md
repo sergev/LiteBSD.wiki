@@ -70,9 +70,9 @@ lo0   1536  your-net    127.0.0.1              0     0        0     0     0
 
 You can make outgoing or incoming connections using Telnet protocol. An example of incoming connection from remote Linux workstation:
 ```
-$ telnet 20.2.2.1
-Trying 20.2.2.1...
-Connected to 20.2.2.1.
+$ telnet 10.0.2.15
+Trying 10.0.2.15...
+Connected to 10.0.2.15.
 Escape character is '^]'.
 
 
@@ -130,13 +130,13 @@ passwd: done
 
 Now you can connect from remote machine via FTP:
 ```
-$ ftp 20.2.2.1
-Connected to 20.2.2.1 (20.2.2.1).
+$ ftp 10.0.2.15
+Connected to 10.0.2.15 (10.0.2.15).
 220- 
 220- myname.my.domain -- Ftp server.
 220- 
 220 bsd.net FTP server (Version 6.00) ready.
-Name (20.2.2.1:sergev): ken
+Name (10.0.2.15:sergev): ken
 331 Password required for ken.
 Password:
 230- No directory! Logging in with home=/
