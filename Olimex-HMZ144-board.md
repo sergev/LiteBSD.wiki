@@ -4,7 +4,7 @@
 is a development board
 ([schematic](https://github.com/OLIMEX/PIC32-HMZ144/blob/master/PIC32-HMZ144_Rev_C.pdf))
 equipped with
-[Microchip PIC32MZ](http://www.microchip.com/wwwproducts/Devices.aspx?product=PIC32MZ2048ECG100)
+[Microchip PIC32MZ](http://www.microchip.com/wwwproducts/en/PIC32MZ2048ECG100)
 microcontroller.
 
 Features:
