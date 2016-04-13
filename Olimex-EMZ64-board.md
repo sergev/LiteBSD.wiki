@@ -78,6 +78,8 @@ Pin | Signal | Function
 
 # UEXT Connector
 
+Any of [Olimex UEXT modules](https://www.olimex.com/Products/Modules/), or custom modules with UART, SPI, I2C or GPIO interface can be attached to the UEXT connector.
+
 ![UEXT](https://www.olimex.com/Products/Modules/UEXT/images/thumbs/310x230/UEXT.jpg)
 
 Function | Signal | Pin | Pin | Signal | Function
