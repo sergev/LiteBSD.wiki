@@ -40,7 +40,7 @@ Pin | Signal | Function
 21  | RB8    | LED1 (output)
 22  | RB9    | LED2 (output)
 23  | RB10   | LED3 (output)
-24  | RB11   | ETH PHY reset (output)
+24  | RB11   | ETH PHY enable (output)
 27  | RB12   | BUT1 (input)
 28  | RB13   | BUT2 (input)
 29  | RB14   | BUT3 (input)
