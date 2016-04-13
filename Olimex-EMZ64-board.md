@@ -78,6 +78,8 @@ Pin | Signal | Function
 
 # UEXT Connector
 
+![UEXT](https://www.olimex.com/Products/Modules/UEXT/images/thumbs/310x230/UEXT.jpg)
+
 Function | Signal | Pin | Pin | Signal | Function
 ---------|--------|-----|-----|--------|---------
          | +3.3V  |  1  |  2  |  GND   |
