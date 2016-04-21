@@ -90,9 +90,9 @@ SCL4     | RG8    |  5  |  6  |  RG7   | SDA4
 SDI4     | RD11   |  7  |  8  |  RD5   | SDO4
 SCK4     | RD10   |  9  | 10  |  RD9   | #SS4
 
-# UART module
+# UART module as a console
 
-Any 3.3V-compliant USB-to-TTL module can be used to connect to serial UART port.
+Any 3.3V-compliant USB-to-TTL module can be used to connect to the serial port. UART4 is used as a console for LiteBSD, configured with 115200 bits/sec, 8 bits, 1 stop bit, no parity. 
 
 ![USB-to-Serial](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/usb-to-serial-adapter.png)
 
