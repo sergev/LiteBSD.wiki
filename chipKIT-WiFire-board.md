@@ -1,6 +1,6 @@
 ![WiFire](https://raw.githubusercontent.com/wiki/sergev/LiteBSD/chipkit-wifire-board.png)
 
-[Digilent chipKIT WF32 board](https://www.digilentinc.com/Products/Detail.cfm?NavPath=2,719,1265&Prod=CHIPKIT-WIFIRE)
+[Digilent chipKIT Wi-Fire board](https://www.digilentinc.com/Products/Detail.cfm?NavPath=2,719,1265&Prod=CHIPKIT-WIFIRE)
 ([schematics](https://digilentinc.com/Data/Products/CHIPKIT-WIFIRE/chipKIT-WiFire_sch.pdf),
 [manual](https://digilentinc.com/Data/Products/CHIPKIT-WIFIRE/chipKIT-WiFire_RM_RevB.pdf),
 [Eagle files](https://digilentinc.com/Data/Products/CHIPKIT-WIFIRE/chipKIT-WiFire.zip))
