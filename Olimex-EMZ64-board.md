@@ -84,7 +84,7 @@ Any of [Olimex UEXT modules](https://www.olimex.com/Products/Modules/), or custo
 
 Function | Signal | Pin | Pin | Signal | Function
 ---------|--------|-----|-----|--------|---------
-         | +3.3V  |  1  |  2  |  GND   |
+&nbsp;   | +3.3V  |  1  |  2  |  GND   |
 U4TX     | RD4    |  3  |  4  |  RD0   | U4RX
 SCL4     | RG8    |  5  |  6  |  RG7   | SDA4
 SDI4     | RD11   |  7  |  8  |  RD5   | SDO4
