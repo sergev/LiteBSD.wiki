@@ -32,9 +32,9 @@ Two internal oscillators available: 8 MHz and 32 kHz.
 
 Function    | PIC32 | Signal | Signal   | PIC32 | Function
 ------------|-------|--------|----------|-------|---------------------
-            |       |  5V    |  Vin     |       | Input power 6.2V-12V
-            |       |  GND   |  GND     |       |
-            |       |  3V3P  |  3V3     |       |
+.           |       |  5V    |  Vin     |       | Input power 6.2V-12V
+.           |       |  GND   |  GND     |       |
+.           |       |  3V3P  |  3V3     |       |
 SDA5        | RF4   |   0    |  CLK     |       | 24MHz
 SCL5        | RF5   |   1    |  28      | RC15  | CLKO
 SDA1        | RD9   |   2    |  A0      | RB15  | EMDC
